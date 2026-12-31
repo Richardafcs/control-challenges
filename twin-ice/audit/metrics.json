@@ -1,0 +1,2163 @@
+{
+  "hashes": {
+    "engine.js": "043319cefafdca758f2bd8d531363e9b238fe19a836912afda72f892ef125067",
+    "coach.js": "45c08631b06cb65c7ef023b1ae6fab924f4f9c0f5d3591dd95a9c94c3ab32dc3",
+    "bench.js": "3292989f97fc7c0abc9fa325ea03321f6a712915537c8ee8cf1f130f6bc40125"
+  },
+  "sampleHash": "5d6f7a836183d7f1da6ff01f6496358463bbba16c2831a8126dae2c2e37384ae",
+  "outcomesHash": "be698eebdc817a980ba6424cf0fc14ae57399e25a48da892a2e22d0659179dd8",
+  "nDistinct": 60000,
+  "nEvaluations": 1120000,
+  "results": [
+    {
+      "id": "base",
+      "stage": 1,
+      "n": 20000,
+      "wins": 20000,
+      "points": 1842762,
+      "failures": {},
+      "witness": {
+        "same": 0,
+        "other": 0,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 0,
+        "gained": 0
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 0,
+      "firstFailure": null,
+      "firstLoss": null,
+      "firstGain": null
+    },
+    {
+      "id": "swapAB",
+      "stage": 1,
+      "n": 20000,
+      "wins": 20000,
+      "points": 1842762,
+      "failures": {},
+      "witness": {
+        "same": 0,
+        "other": 0,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 0,
+        "gained": 0
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 0,
+      "firstFailure": null,
+      "firstLoss": null,
+      "firstGain": null
+    },
+    {
+      "id": "tails",
+      "stage": 1,
+      "n": 20000,
+      "wins": 20000,
+      "points": 1851990,
+      "failures": {},
+      "witness": {
+        "same": 0,
+        "other": 0,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 0,
+        "gained": 0
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 19997,
+      "firstFailure": null,
+      "firstLoss": null,
+      "firstGain": null
+    },
+    {
+      "id": "same",
+      "stage": 1,
+      "n": 20000,
+      "wins": 20000,
+      "points": 1849470,
+      "failures": {},
+      "witness": {
+        "same": 0,
+        "other": 0,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 0,
+        "gained": 0
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 20000,
+      "firstFailure": null,
+      "firstLoss": null,
+      "firstGain": null
+    },
+    {
+      "id": "grid16",
+      "stage": 1,
+      "n": 20000,
+      "wins": 20000,
+      "points": 1689790,
+      "failures": {},
+      "witness": {
+        "same": 0,
+        "other": 0,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 0,
+        "gained": 0
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 18738,
+      "firstFailure": null,
+      "firstLoss": null,
+      "firstGain": null
+    },
+    {
+      "id": "gain",
+      "stage": 1,
+      "n": 20000,
+      "wins": 20000,
+      "points": 1701081,
+      "failures": {},
+      "witness": {
+        "same": 0,
+        "other": 0,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 0,
+        "gained": 0
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 20000,
+      "firstFailure": null,
+      "firstLoss": null,
+      "firstGain": null
+    },
+    {
+      "id": "yaw",
+      "stage": 1,
+      "n": 20000,
+      "wins": 20000,
+      "points": 1575434,
+      "failures": {},
+      "witness": {
+        "same": 0,
+        "other": 0,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 0,
+        "gained": 0
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 20000,
+      "firstFailure": null,
+      "firstLoss": null,
+      "firstGain": null
+    },
+    {
+      "id": "static3",
+      "stage": 1,
+      "n": 20000,
+      "wins": 20000,
+      "points": 1840715,
+      "failures": {},
+      "witness": {
+        "same": 0,
+        "other": 0,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 0,
+        "gained": 0
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 20000,
+      "firstFailure": null,
+      "firstLoss": null,
+      "firstGain": null
+    },
+    {
+      "id": "after3",
+      "stage": 1,
+      "n": 20000,
+      "wins": 20000,
+      "points": 1719582,
+      "failures": {},
+      "witness": {
+        "same": 0,
+        "other": 0,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 0,
+        "gained": 0
+      },
+      "ref": "static3",
+      "vsRef": {
+        "lost": 0,
+        "gained": 0
+      },
+      "changedProbe": 0,
+      "changedCommands": 0,
+      "firstFailure": null,
+      "firstLoss": null,
+      "firstGain": null
+    },
+    {
+      "id": "static5",
+      "stage": 1,
+      "n": 20000,
+      "wins": 20000,
+      "points": 1828964,
+      "failures": {},
+      "witness": {
+        "same": 0,
+        "other": 0,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 0,
+        "gained": 0
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 20000,
+      "firstFailure": null,
+      "firstLoss": null,
+      "firstGain": null
+    },
+    {
+      "id": "after5",
+      "stage": 1,
+      "n": 20000,
+      "wins": 20000,
+      "points": 1589340,
+      "failures": {},
+      "witness": {
+        "same": 0,
+        "other": 0,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 0,
+        "gained": 0
+      },
+      "ref": "static5",
+      "vsRef": {
+        "lost": 0,
+        "gained": 0
+      },
+      "changedProbe": 0,
+      "changedCommands": 0,
+      "firstFailure": null,
+      "firstLoss": null,
+      "firstGain": null
+    },
+    {
+      "id": "static8",
+      "stage": 1,
+      "n": 20000,
+      "wins": 20000,
+      "points": 1787725,
+      "failures": {},
+      "witness": {
+        "same": 0,
+        "other": 0,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 0,
+        "gained": 0
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 20000,
+      "firstFailure": null,
+      "firstLoss": null,
+      "firstGain": null
+    },
+    {
+      "id": "after8",
+      "stage": 1,
+      "n": 20000,
+      "wins": 19475,
+      "points": 1352757,
+      "failures": {
+        "miss": 525
+      },
+      "witness": {
+        "same": 525,
+        "other": 0,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 525,
+        "gained": 0
+      },
+      "ref": "static8",
+      "vsRef": {
+        "lost": 525,
+        "gained": 0
+      },
+      "changedProbe": 0,
+      "changedCommands": 0,
+      "firstFailure": [
+        1,
+        3283403958,
+        1296579965,
+        1,
+        -1
+      ],
+      "firstLoss": [
+        1,
+        3283403958,
+        1296579965,
+        1,
+        -1
+      ],
+      "firstGain": null
+    },
+    {
+      "id": "static10",
+      "stage": 1,
+      "n": 20000,
+      "wins": 19905,
+      "points": 1739961,
+      "failures": {
+        "miss": 95
+      },
+      "witness": {
+        "same": 95,
+        "other": 0,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 95,
+        "gained": 0
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 20000,
+      "firstFailure": [
+        1,
+        2634701932,
+        537231926,
+        -1,
+        1
+      ],
+      "firstLoss": [
+        1,
+        2634701932,
+        537231926,
+        -1,
+        1
+      ],
+      "firstGain": null
+    },
+    {
+      "id": "after10",
+      "stage": 1,
+      "n": 20000,
+      "wins": 13008,
+      "points": 849301,
+      "failures": {
+        "miss": 6992
+      },
+      "witness": {
+        "same": 6992,
+        "other": 0,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 6992,
+        "gained": 0
+      },
+      "ref": "static10",
+      "vsRef": {
+        "lost": 6959,
+        "gained": 62
+      },
+      "changedProbe": 0,
+      "changedCommands": 0,
+      "firstFailure": [
+        1,
+        1376341049,
+        3042551428,
+        1,
+        -1
+      ],
+      "firstLoss": [
+        1,
+        1376341049,
+        3042551428,
+        1,
+        -1
+      ],
+      "firstGain": null
+    },
+    {
+      "id": "nonlinear",
+      "stage": 1,
+      "n": 20000,
+      "wins": 20000,
+      "points": 1764882,
+      "failures": {},
+      "witness": {
+        "same": 0,
+        "other": 0,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 0,
+        "gained": 0
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 16687,
+      "firstFailure": null,
+      "firstLoss": null,
+      "firstGain": null
+    },
+    {
+      "id": "gainFree",
+      "stage": 1,
+      "n": 20000,
+      "wins": 20000,
+      "points": 1823820,
+      "failures": {},
+      "witness": {
+        "same": 0,
+        "other": 0,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 0,
+        "gained": 0
+      },
+      "ref": "gain",
+      "vsRef": {
+        "lost": 0,
+        "gained": 0
+      },
+      "changedProbe": 0,
+      "changedCommands": 20000,
+      "firstFailure": null,
+      "firstLoss": null,
+      "firstGain": null
+    },
+    {
+      "id": "yawFree",
+      "stage": 1,
+      "n": 20000,
+      "wins": 20000,
+      "points": 1840458,
+      "failures": {},
+      "witness": {
+        "same": 0,
+        "other": 0,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 0,
+        "gained": 0
+      },
+      "ref": "yaw",
+      "vsRef": {
+        "lost": 0,
+        "gained": 0
+      },
+      "changedProbe": 0,
+      "changedCommands": 20000,
+      "firstFailure": null,
+      "firstLoss": null,
+      "firstGain": null
+    },
+    {
+      "id": "base",
+      "stage": 2,
+      "n": 20000,
+      "wins": 19976,
+      "points": 1689894,
+      "failures": {
+        "miss": 20,
+        "rock": 4
+      },
+      "witness": {
+        "same": 24,
+        "other": 0,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 0,
+        "gained": 0
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 0,
+      "firstFailure": [
+        2,
+        2986909252,
+        820658934,
+        1,
+        -1
+      ],
+      "firstLoss": null,
+      "firstGain": null
+    },
+    {
+      "id": "swapAB",
+      "stage": 2,
+      "n": 20000,
+      "wins": 19976,
+      "points": 1689894,
+      "failures": {
+        "miss": 20,
+        "rock": 4
+      },
+      "witness": {
+        "same": 24,
+        "other": 0,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 0,
+        "gained": 0
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 0,
+      "firstFailure": [
+        2,
+        2986909252,
+        820658934,
+        1,
+        -1
+      ],
+      "firstLoss": null,
+      "firstGain": null
+    },
+    {
+      "id": "tails",
+      "stage": 2,
+      "n": 20000,
+      "wins": 19924,
+      "points": 1706563,
+      "failures": {
+        "miss": 63,
+        "rock": 13
+      },
+      "witness": {
+        "same": 76,
+        "other": 0,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 73,
+        "gained": 21
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 19993,
+      "firstFailure": [
+        2,
+        2640459004,
+        818180801,
+        -1,
+        1
+      ],
+      "firstLoss": [
+        2,
+        2640459004,
+        818180801,
+        -1,
+        1
+      ],
+      "firstGain": [
+        2,
+        2986909252,
+        820658934,
+        1,
+        -1
+      ]
+    },
+    {
+      "id": "same",
+      "stage": 2,
+      "n": 20000,
+      "wins": 19968,
+      "points": 1701419,
+      "failures": {
+        "miss": 27,
+        "rock": 5
+      },
+      "witness": {
+        "same": 32,
+        "other": 0,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 17,
+        "gained": 9
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 20000,
+      "firstFailure": [
+        2,
+        2986909252,
+        820658934,
+        1,
+        -1
+      ],
+      "firstLoss": [
+        2,
+        2032198080,
+        2139968003,
+        1,
+        -1
+      ],
+      "firstGain": [
+        2,
+        657269452,
+        606993664,
+        -1,
+        1
+      ]
+    },
+    {
+      "id": "center",
+      "stage": 2,
+      "n": 20000,
+      "wins": 16655,
+      "points": 1342613,
+      "failures": {
+        "miss": 2806,
+        "rock": 539
+      },
+      "witness": {
+        "same": 3120,
+        "other": 225,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 3324,
+        "gained": 3
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 702,
+      "changedCommands": 12268,
+      "firstFailure": [
+        2,
+        2689845635,
+        3103298021,
+        -1,
+        1
+      ],
+      "firstLoss": [
+        2,
+        2689845635,
+        3103298021,
+        -1,
+        1
+      ],
+      "firstGain": [
+        2,
+        356628927,
+        1829824988,
+        -1,
+        1
+      ]
+    },
+    {
+      "id": "grid16",
+      "stage": 2,
+      "n": 20000,
+      "wins": 17210,
+      "points": 1248175,
+      "failures": {
+        "miss": 2584,
+        "rock": 206
+      },
+      "witness": {
+        "same": 2790,
+        "other": 0,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 2777,
+        "gained": 11
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 18720,
+      "firstFailure": [
+        2,
+        4189667167,
+        3809415524,
+        1,
+        1
+      ],
+      "firstLoss": [
+        2,
+        4189667167,
+        3809415524,
+        1,
+        1
+      ],
+      "firstGain": [
+        2,
+        657269452,
+        606993664,
+        -1,
+        1
+      ]
+    },
+    {
+      "id": "gain",
+      "stage": 2,
+      "n": 20000,
+      "wins": 17567,
+      "points": 1315697,
+      "failures": {
+        "probe": 1925,
+        "rock": 24,
+        "miss": 484
+      },
+      "witness": {
+        "same": 508,
+        "other": 1925,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 2422,
+        "gained": 13
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 18075,
+      "firstFailure": [
+        2,
+        287480879,
+        1988738841,
+        -1,
+        1
+      ],
+      "firstLoss": [
+        2,
+        287480879,
+        1988738841,
+        -1,
+        1
+      ],
+      "firstGain": [
+        2,
+        2986909252,
+        820658934,
+        1,
+        -1
+      ]
+    },
+    {
+      "id": "yaw",
+      "stage": 2,
+      "n": 20000,
+      "wins": 13761,
+      "points": 920261,
+      "failures": {
+        "miss": 4074,
+        "probe": 1188,
+        "rock": 977
+      },
+      "witness": {
+        "same": 5051,
+        "other": 1188,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 6220,
+        "gained": 5
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 18812,
+      "firstFailure": [
+        2,
+        2906747568,
+        480958404,
+        -1,
+        1
+      ],
+      "firstLoss": [
+        2,
+        2906747568,
+        480958404,
+        -1,
+        1
+      ],
+      "firstGain": [
+        2,
+        446750726,
+        103971060,
+        -1,
+        -1
+      ]
+    },
+    {
+      "id": "static3",
+      "stage": 2,
+      "n": 20000,
+      "wins": 19902,
+      "points": 1681093,
+      "failures": {
+        "miss": 24,
+        "probe": 70,
+        "rock": 4
+      },
+      "witness": {
+        "same": 28,
+        "other": 70,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 96,
+        "gained": 22
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 18316,
+      "firstFailure": [
+        2,
+        3631768137,
+        1127107964,
+        1,
+        -1
+      ],
+      "firstLoss": [
+        2,
+        3631768137,
+        1127107964,
+        1,
+        -1
+      ],
+      "firstGain": [
+        2,
+        2986909252,
+        820658934,
+        1,
+        -1
+      ]
+    },
+    {
+      "id": "after3",
+      "stage": 2,
+      "n": 20000,
+      "wins": 19628,
+      "points": 1478255,
+      "failures": {
+        "miss": 368,
+        "rock": 4
+      },
+      "witness": {
+        "same": 372,
+        "other": 0,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 349,
+        "gained": 1
+      },
+      "ref": "static3",
+      "vsRef": {
+        "lost": 368,
+        "gained": 94
+      },
+      "changedProbe": 0,
+      "changedCommands": 0,
+      "firstFailure": [
+        2,
+        2314685105,
+        372765816,
+        1,
+        1
+      ],
+      "firstLoss": [
+        2,
+        2314685105,
+        372765816,
+        1,
+        1
+      ],
+      "firstGain": [
+        2,
+        2285181574,
+        3889018300,
+        -1,
+        1
+      ]
+    },
+    {
+      "id": "static5",
+      "stage": 2,
+      "n": 20000,
+      "wins": 19707,
+      "points": 1646454,
+      "failures": {
+        "probe": 252,
+        "miss": 39,
+        "rock": 2
+      },
+      "witness": {
+        "same": 41,
+        "other": 252,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 292,
+        "gained": 23
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 19725,
+      "firstFailure": [
+        2,
+        3205976558,
+        460614903,
+        1,
+        -1
+      ],
+      "firstLoss": [
+        2,
+        3205976558,
+        460614903,
+        1,
+        -1
+      ],
+      "firstGain": [
+        2,
+        2986909252,
+        820658934,
+        1,
+        -1
+      ]
+    },
+    {
+      "id": "after5",
+      "stage": 2,
+      "n": 20000,
+      "wins": 14246,
+      "points": 967523,
+      "failures": {
+        "miss": 5750,
+        "rock": 4
+      },
+      "witness": {
+        "same": 5754,
+        "other": 0,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 5731,
+        "gained": 1
+      },
+      "ref": "static5",
+      "vsRef": {
+        "lost": 5654,
+        "gained": 193
+      },
+      "changedProbe": 0,
+      "changedCommands": 0,
+      "firstFailure": [
+        2,
+        2689845635,
+        3103298021,
+        -1,
+        1
+      ],
+      "firstLoss": [
+        2,
+        2689845635,
+        3103298021,
+        -1,
+        1
+      ],
+      "firstGain": [
+        2,
+        2285181574,
+        3889018300,
+        -1,
+        1
+      ]
+    },
+    {
+      "id": "static8",
+      "stage": 2,
+      "n": 20000,
+      "wins": 18160,
+      "points": 1491766,
+      "failures": {
+        "miss": 1095,
+        "probe": 739,
+        "rock": 6
+      },
+      "witness": {
+        "same": 1101,
+        "other": 739,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 1828,
+        "gained": 12
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 19261,
+      "firstFailure": [
+        2,
+        2689845635,
+        3103298021,
+        -1,
+        1
+      ],
+      "firstLoss": [
+        2,
+        2689845635,
+        3103298021,
+        -1,
+        1
+      ],
+      "firstGain": [
+        2,
+        2986909252,
+        820658934,
+        1,
+        -1
+      ]
+    },
+    {
+      "id": "after8",
+      "stage": 2,
+      "n": 20000,
+      "wins": 1169,
+      "points": 73784,
+      "failures": {
+        "miss": 18828,
+        "rock": 3
+      },
+      "witness": {
+        "same": 18831,
+        "other": 0,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 18807,
+        "gained": 0
+      },
+      "ref": "static8",
+      "vsRef": {
+        "lost": 17052,
+        "gained": 61
+      },
+      "changedProbe": 0,
+      "changedCommands": 0,
+      "firstFailure": [
+        2,
+        2689845635,
+        3103298021,
+        -1,
+        1
+      ],
+      "firstLoss": [
+        2,
+        2689845635,
+        3103298021,
+        -1,
+        1
+      ],
+      "firstGain": null
+    },
+    {
+      "id": "static10",
+      "stage": 2,
+      "n": 20000,
+      "wins": 16241,
+      "points": 1330824,
+      "failures": {
+        "probe": 1203,
+        "miss": 2552,
+        "rock": 4
+      },
+      "witness": {
+        "same": 2556,
+        "other": 1203,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 3743,
+        "gained": 8
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 18797,
+      "firstFailure": [
+        2,
+        287480879,
+        1988738841,
+        -1,
+        1
+      ],
+      "firstLoss": [
+        2,
+        287480879,
+        1988738841,
+        -1,
+        1
+      ],
+      "firstGain": [
+        2,
+        3963933621,
+        3439914372,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "after10",
+      "stage": 2,
+      "n": 20000,
+      "wins": 11,
+      "points": 672,
+      "failures": {
+        "miss": 19986,
+        "rock": 3
+      },
+      "witness": {
+        "same": 19989,
+        "other": 0,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 19965,
+        "gained": 0
+      },
+      "ref": "static10",
+      "vsRef": {
+        "lost": 16230,
+        "gained": 0
+      },
+      "changedProbe": 0,
+      "changedCommands": 0,
+      "firstFailure": [
+        2,
+        2689845635,
+        3103298021,
+        -1,
+        1
+      ],
+      "firstLoss": [
+        2,
+        2689845635,
+        3103298021,
+        -1,
+        1
+      ],
+      "firstGain": null
+    },
+    {
+      "id": "nonlinear",
+      "stage": 2,
+      "n": 20000,
+      "wins": 18274,
+      "points": 1346055,
+      "failures": {
+        "miss": 1721,
+        "rock": 5
+      },
+      "witness": {
+        "same": 1726,
+        "other": 0,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 1715,
+        "gained": 13
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 10605,
+      "firstFailure": [
+        2,
+        2906747568,
+        480958404,
+        -1,
+        1
+      ],
+      "firstLoss": [
+        2,
+        2906747568,
+        480958404,
+        -1,
+        1
+      ],
+      "firstGain": [
+        2,
+        3963933621,
+        3439914372,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "gainFree",
+      "stage": 2,
+      "n": 20000,
+      "wins": 17886,
+      "points": 1472058,
+      "failures": {
+        "probe": 1925,
+        "rock": 26,
+        "miss": 163
+      },
+      "witness": {
+        "same": 189,
+        "other": 1925,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 2104,
+        "gained": 14
+      },
+      "ref": "gain",
+      "vsRef": {
+        "lost": 25,
+        "gained": 344
+      },
+      "changedProbe": 0,
+      "changedCommands": 18075,
+      "firstFailure": [
+        2,
+        287480879,
+        1988738841,
+        -1,
+        1
+      ],
+      "firstLoss": [
+        2,
+        287480879,
+        1988738841,
+        -1,
+        1
+      ],
+      "firstGain": [
+        2,
+        2986909252,
+        820658934,
+        1,
+        -1
+      ]
+    },
+    {
+      "id": "yawFree",
+      "stage": 2,
+      "n": 20000,
+      "wins": 18618,
+      "points": 1560672,
+      "failures": {
+        "probe": 1188,
+        "miss": 188,
+        "rock": 6
+      },
+      "witness": {
+        "same": 194,
+        "other": 1188,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 1368,
+        "gained": 10
+      },
+      "ref": "yaw",
+      "vsRef": {
+        "lost": 138,
+        "gained": 4995
+      },
+      "changedProbe": 0,
+      "changedCommands": 18812,
+      "firstFailure": [
+        2,
+        3205976558,
+        460614903,
+        1,
+        -1
+      ],
+      "firstLoss": [
+        2,
+        3205976558,
+        460614903,
+        1,
+        -1
+      ],
+      "firstGain": [
+        2,
+        2986909252,
+        820658934,
+        1,
+        -1
+      ]
+    },
+    {
+      "id": "base",
+      "stage": 3,
+      "n": 20000,
+      "wins": 19992,
+      "points": 1623042,
+      "failures": {
+        "miss": 1,
+        "rock": 7
+      },
+      "witness": {
+        "same": 2,
+        "other": 6,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 0,
+        "gained": 0
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 0,
+      "firstFailure": [
+        3,
+        3637642478,
+        2073841348,
+        -1,
+        -1
+      ],
+      "firstLoss": null,
+      "firstGain": null
+    },
+    {
+      "id": "swapAB",
+      "stage": 3,
+      "n": 20000,
+      "wins": 19992,
+      "points": 1623042,
+      "failures": {
+        "miss": 1,
+        "rock": 7
+      },
+      "witness": {
+        "same": 2,
+        "other": 6,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 0,
+        "gained": 0
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 0,
+      "firstFailure": [
+        3,
+        3637642478,
+        2073841348,
+        -1,
+        -1
+      ],
+      "firstLoss": null,
+      "firstGain": null
+    },
+    {
+      "id": "order",
+      "stage": 3,
+      "n": 20000,
+      "wins": 13054,
+      "points": 1061533,
+      "failures": {
+        "rock": 6934,
+        "miss": 12
+      },
+      "witness": {
+        "same": 0,
+        "other": 6946,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 6939,
+        "gained": 1
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 9672,
+      "changedCommands": 9672,
+      "firstFailure": [
+        3,
+        74315049,
+        1079473272,
+        1,
+        1
+      ],
+      "firstLoss": [
+        3,
+        74315049,
+        1079473272,
+        1,
+        1
+      ],
+      "firstGain": [
+        3,
+        3637642478,
+        2073841348,
+        -1,
+        -1
+      ]
+    },
+    {
+      "id": "tails",
+      "stage": 3,
+      "n": 20000,
+      "wins": 19948,
+      "points": 1661711,
+      "failures": {
+        "rock": 48,
+        "miss": 3,
+        "probe": 1
+      },
+      "witness": {
+        "same": 7,
+        "other": 45,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 45,
+        "gained": 1
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 19989,
+      "firstFailure": [
+        3,
+        623677661,
+        2469898302,
+        1,
+        1
+      ],
+      "firstLoss": [
+        3,
+        623677661,
+        2469898302,
+        1,
+        1
+      ],
+      "firstGain": [
+        3,
+        3637642478,
+        2073841348,
+        -1,
+        -1
+      ]
+    },
+    {
+      "id": "same",
+      "stage": 3,
+      "n": 20000,
+      "wins": 19995,
+      "points": 1638086,
+      "failures": {
+        "miss": 1,
+        "rock": 4
+      },
+      "witness": {
+        "same": 1,
+        "other": 4,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 0,
+        "gained": 3
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 20000,
+      "firstFailure": [
+        3,
+        3637642478,
+        2073841348,
+        -1,
+        -1
+      ],
+      "firstLoss": null,
+      "firstGain": [
+        3,
+        3581477612,
+        316611071,
+        1,
+        -1
+      ]
+    },
+    {
+      "id": "grid16",
+      "stage": 3,
+      "n": 20000,
+      "wins": 12150,
+      "points": 849465,
+      "failures": {
+        "miss": 7833,
+        "rock": 17
+      },
+      "witness": {
+        "same": 7844,
+        "other": 6,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 7843,
+        "gained": 1
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 18705,
+      "firstFailure": [
+        3,
+        74315049,
+        1079473272,
+        1,
+        1
+      ],
+      "firstLoss": [
+        3,
+        74315049,
+        1079473272,
+        1,
+        1
+      ],
+      "firstGain": [
+        3,
+        3581477612,
+        316611071,
+        1,
+        -1
+      ]
+    },
+    {
+      "id": "gain",
+      "stage": 3,
+      "n": 20000,
+      "wins": 16831,
+      "points": 1194961,
+      "failures": {
+        "miss": 3149,
+        "rock": 18,
+        "probe": 2
+      },
+      "witness": {
+        "same": 3149,
+        "other": 20,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 3161,
+        "gained": 0
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 19998,
+      "firstFailure": [
+        3,
+        2658525246,
+        885337957,
+        -1,
+        -1
+      ],
+      "firstLoss": [
+        3,
+        2658525246,
+        885337957,
+        -1,
+        -1
+      ],
+      "firstGain": null
+    },
+    {
+      "id": "yaw",
+      "stage": 3,
+      "n": 20000,
+      "wins": 5540,
+      "points": 356512,
+      "failures": {
+        "miss": 14002,
+        "rock": 456,
+        "probe": 2
+      },
+      "witness": {
+        "same": 14344,
+        "other": 116,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 14452,
+        "gained": 0
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 19998,
+      "firstFailure": [
+        3,
+        419045824,
+        2967043329,
+        1,
+        -1
+      ],
+      "firstLoss": [
+        3,
+        419045824,
+        2967043329,
+        1,
+        -1
+      ],
+      "firstGain": null
+    },
+    {
+      "id": "static3",
+      "stage": 3,
+      "n": 20000,
+      "wins": 19991,
+      "points": 1617752,
+      "failures": {
+        "rock": 8,
+        "miss": 1
+      },
+      "witness": {
+        "same": 4,
+        "other": 5,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 4,
+        "gained": 3
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 18888,
+      "firstFailure": [
+        3,
+        2826287694,
+        1842932659,
+        1,
+        -1
+      ],
+      "firstLoss": [
+        3,
+        2826287694,
+        1842932659,
+        1,
+        -1
+      ],
+      "firstGain": [
+        3,
+        3637642478,
+        2073841348,
+        -1,
+        -1
+      ]
+    },
+    {
+      "id": "after3",
+      "stage": 3,
+      "n": 20000,
+      "wins": 16928,
+      "points": 1214748,
+      "failures": {
+        "miss": 3065,
+        "rock": 7
+      },
+      "witness": {
+        "same": 3066,
+        "other": 6,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 3064,
+        "gained": 0
+      },
+      "ref": "static3",
+      "vsRef": {
+        "lost": 3067,
+        "gained": 4
+      },
+      "changedProbe": 0,
+      "changedCommands": 0,
+      "firstFailure": [
+        3,
+        419045824,
+        2967043329,
+        1,
+        -1
+      ],
+      "firstLoss": [
+        3,
+        419045824,
+        2967043329,
+        1,
+        -1
+      ],
+      "firstGain": null
+    },
+    {
+      "id": "static5",
+      "stage": 3,
+      "n": 20000,
+      "wins": 19839,
+      "points": 1586746,
+      "failures": {
+        "miss": 154,
+        "rock": 7
+      },
+      "witness": {
+        "same": 155,
+        "other": 6,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 155,
+        "gained": 2
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 20000,
+      "firstFailure": [
+        3,
+        324737318,
+        2509358156,
+        1,
+        -1
+      ],
+      "firstLoss": [
+        3,
+        324737318,
+        2509358156,
+        1,
+        -1
+      ],
+      "firstGain": [
+        3,
+        3581477612,
+        316611071,
+        1,
+        -1
+      ]
+    },
+    {
+      "id": "after5",
+      "stage": 3,
+      "n": 20000,
+      "wins": 6857,
+      "points": 456592,
+      "failures": {
+        "miss": 13137,
+        "rock": 6
+      },
+      "witness": {
+        "same": 13137,
+        "other": 6,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 13135,
+        "gained": 0
+      },
+      "ref": "static5",
+      "vsRef": {
+        "lost": 13043,
+        "gained": 61
+      },
+      "changedProbe": 0,
+      "changedCommands": 0,
+      "firstFailure": [
+        3,
+        419045824,
+        2967043329,
+        1,
+        -1
+      ],
+      "firstLoss": [
+        3,
+        419045824,
+        2967043329,
+        1,
+        -1
+      ],
+      "firstGain": null
+    },
+    {
+      "id": "static8",
+      "stage": 3,
+      "n": 20000,
+      "wins": 17480,
+      "points": 1385886,
+      "failures": {
+        "miss": 2514,
+        "rock": 6
+      },
+      "witness": {
+        "same": 2515,
+        "other": 5,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 2517,
+        "gained": 5
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 20000,
+      "firstFailure": [
+        3,
+        2475845692,
+        3985470410,
+        1,
+        1
+      ],
+      "firstLoss": [
+        3,
+        2475845692,
+        3985470410,
+        1,
+        1
+      ],
+      "firstGain": [
+        3,
+        3637642478,
+        2073841348,
+        -1,
+        -1
+      ]
+    },
+    {
+      "id": "after8",
+      "stage": 3,
+      "n": 20000,
+      "wins": 101,
+      "points": 6264,
+      "failures": {
+        "miss": 19895,
+        "rock": 4
+      },
+      "witness": {
+        "same": 19893,
+        "other": 6,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 19891,
+        "gained": 0
+      },
+      "ref": "static8",
+      "vsRef": {
+        "lost": 17381,
+        "gained": 2
+      },
+      "changedProbe": 0,
+      "changedCommands": 0,
+      "firstFailure": [
+        3,
+        419045824,
+        2967043329,
+        1,
+        -1
+      ],
+      "firstLoss": [
+        3,
+        419045824,
+        2967043329,
+        1,
+        -1
+      ],
+      "firstGain": null
+    },
+    {
+      "id": "static10",
+      "stage": 3,
+      "n": 20000,
+      "wins": 15489,
+      "points": 1228033,
+      "failures": {
+        "miss": 4502,
+        "rock": 8,
+        "probe": 1
+      },
+      "witness": {
+        "same": 4503,
+        "other": 8,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 4508,
+        "gained": 5
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 19999,
+      "firstFailure": [
+        3,
+        4278520451,
+        1087715769,
+        -1,
+        1
+      ],
+      "firstLoss": [
+        3,
+        4278520451,
+        1087715769,
+        -1,
+        1
+      ],
+      "firstGain": [
+        3,
+        3581477612,
+        316611071,
+        1,
+        -1
+      ]
+    },
+    {
+      "id": "after10",
+      "stage": 3,
+      "n": 20000,
+      "wins": 0,
+      "points": 0,
+      "failures": {
+        "miss": 19996,
+        "rock": 4
+      },
+      "witness": {
+        "same": 19994,
+        "other": 6,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 19992,
+        "gained": 0
+      },
+      "ref": "static10",
+      "vsRef": {
+        "lost": 15489,
+        "gained": 0
+      },
+      "changedProbe": 0,
+      "changedCommands": 0,
+      "firstFailure": [
+        3,
+        419045824,
+        2967043329,
+        1,
+        -1
+      ],
+      "firstLoss": [
+        3,
+        419045824,
+        2967043329,
+        1,
+        -1
+      ],
+      "firstGain": null
+    },
+    {
+      "id": "nonlinear",
+      "stage": 3,
+      "n": 20000,
+      "wins": 12830,
+      "points": 914868,
+      "failures": {
+        "miss": 7166,
+        "rock": 4
+      },
+      "witness": {
+        "same": 7166,
+        "other": 4,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 7164,
+        "gained": 2
+      },
+      "ref": null,
+      "vsRef": null,
+      "changedProbe": 0,
+      "changedCommands": 11744,
+      "firstFailure": [
+        3,
+        882540035,
+        1310824350,
+        1,
+        -1
+      ],
+      "firstLoss": [
+        3,
+        882540035,
+        1310824350,
+        1,
+        -1
+      ],
+      "firstGain": [
+        3,
+        3581477612,
+        316611071,
+        1,
+        -1
+      ]
+    },
+    {
+      "id": "gainFree",
+      "stage": 3,
+      "n": 20000,
+      "wins": 19976,
+      "points": 1571558,
+      "failures": {
+        "miss": 5,
+        "rock": 17,
+        "probe": 2
+      },
+      "witness": {
+        "same": 5,
+        "other": 19,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 17,
+        "gained": 1
+      },
+      "ref": "gain",
+      "vsRef": {
+        "lost": 3,
+        "gained": 3148
+      },
+      "changedProbe": 0,
+      "changedCommands": 19998,
+      "firstFailure": [
+        3,
+        4225455540,
+        1945846836,
+        -1,
+        -1
+      ],
+      "firstLoss": [
+        3,
+        4225455540,
+        1945846836,
+        -1,
+        -1
+      ],
+      "firstGain": [
+        3,
+        3637642478,
+        2073841348,
+        -1,
+        -1
+      ]
+    },
+    {
+      "id": "yawFree",
+      "stage": 3,
+      "n": 20000,
+      "wins": 19869,
+      "points": 1604732,
+      "failures": {
+        "rock": 118,
+        "miss": 11,
+        "probe": 2
+      },
+      "witness": {
+        "same": 23,
+        "other": 108,
+        "unknown": 0
+      },
+      "vsBase": {
+        "lost": 124,
+        "gained": 1
+      },
+      "ref": "yaw",
+      "vsRef": {
+        "lost": 1,
+        "gained": 14330
+      },
+      "changedProbe": 0,
+      "changedCommands": 19998,
+      "firstFailure": [
+        3,
+        2965869307,
+        719683946,
+        1,
+        -1
+      ],
+      "firstLoss": [
+        3,
+        2965869307,
+        719683946,
+        1,
+        -1
+      ],
+      "firstGain": [
+        3,
+        3637642478,
+        2073841348,
+        -1,
+        -1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.gif binary
+*.gz binary
+*.mp4 binary
+*.csv text eol=lf
+*.html -text -diff linguist-generated=true
+twin-ice/results/cases.json -diff linguist-generated=true
+twin-ice/audit/metrics.json linguist-generated=true

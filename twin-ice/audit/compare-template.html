@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双生冰壶 · 泛化检验</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--sky:#70e7f2;--dim:#b0cbdb;--gold:#ffdd82;--pass:#7cf1cb;--lose:#ff9978}
+body{margin:0;background:radial-gradient(ellipse 90% 55% at 45% 0,#153f59,transparent),#081d30;color:#f4fcff;font:15px/1.7 'PingFang SC','Microsoft Yahei','Noto Sans CJK SC',system-ui,sans-serif}
+main{width:min(1220px,93vw);margin:auto;padding:34px 0 50px}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,40px);line-height:1.35;letter-spacing:.015em}h2{font-size:21px}
+p{color:var(--dim)}.top{color:var(--sky);font-size:13px;font-weight:800;letter-spacing:.1em;margin-bottom:10px}
+.top span{font:italic 900 14px Arial,sans-serif;letter-spacing:.27em;margin-right:15px}
+.intro{margin:9px 0 19px}
+.tools,nav,.line,.legend,.head,.row{display:flex;align-items:center;gap:10px}
+.tools,.line,.head{justify-content:space-between}
+button{font:inherit;font-weight:650;font-size:14px;border:none;border-radius:10px;color:#c6e0ef;background:transparent;cursor:pointer;padding:8px 14px}
+button:hover{color:white;background:#225069}button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button[aria-pressed=true]{background:#ccf8fa;color:#0c3042}
+nav{background:#092339;border:1px solid #35576e;border-radius:14px;padding:4px;gap:4px}
+#next{border:1px solid #557488;font-weight:500}
+#page{font-variant-numeric:tabular-nums;color:var(--dim);font-size:13px}
+.legend{font-size:13px;gap:18px}
+.boards,.bars{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:15px 0 12px}
+article{background:#12334c;border:1px solid #385b72;border-radius:20px;padding:15px 16px}
+.line{padding:0 3px;margin-bottom:11px}
+.line b{font-size:17px}.pass,.fail{font-size:14px;font-weight:700;border-radius:10px;padding:3px 10px}
+.pass{color:var(--pass);background:#154952}.fail{color:var(--lose);background:#462f38}
+.rink{width:100%;height:auto;display:block}
+.rink .targetTitle{display:none}
+article p{display:flex;justify-content:space-between;color:#c6e0ed;font-size:13px;margin:10px 3px 0}
+article strong{font-size:15px;color:white}.legend b{color:var(--gold)}
+mark{background:transparent;color:var(--gold);font-weight:bold}
+#why{border-left:3px solid var(--gold);color:#e4f0f6;padding:3px 13px;margin:17px 0 9px}
+#meta{font-size:13px}.spacer{padding:0 5px}
+section{margin-top:28px;border-top:1px solid #36556b;padding-top:22px}
+section p{font-size:14px;margin:9px 0}
+.bars{margin-top:18px;gap:24px}
+.bar{background:#25435a;border-radius:4px;overflow:hidden;height:13px}
+.bar i{display:block;height:100%;background:var(--sky);border-radius:4px;transition:width .24s}
+#late{background:var(--lose)}
+.head em{font-size:22px;font-style:normal;font-weight:800;color:white;font-variant-numeric:tabular-nums}
+.head{color:#cde3ee;margin:0 0 7px;font-size:14px}
+footer{margin-top:26px;color:#91aec1;font-size:13px}
+@media(max-width:780px){main{padding-top:22px}body{font-size:14px}.boards{grid-template-columns:1fr;gap:12px;margin:10px 0}.tools{flex-wrap:wrap;gap:8px}.head{gap:5px}.head em{font-size:18px}.legend{gap:8px;font-size:12px}article{padding:11px;border-radius:14px}.line{margin-bottom:6px}.line b{font-size:15px}.pass,.fail{font-size:12px}article p{margin-top:5px;font-size:12px}article strong{font-size:13px}button{padding:6px 9px;font-size:13px}h2{font-size:18px}.bars{grid-template-columns:1fr;gap:10px}.intro{margin:7px 0 12px}#labels{width:100%;justify-content:space-between}nav#methods{width:100%}nav#methods button{flex:auto}#next{padding:4px 9px}#why{font-size:13px}.stack{flex-direction:column;align-items:start}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs id="art"></defs></svg>
+<main>
+<div id="example">
+<div class="top"><span>TWIN ICE</span>双生冰壶　/　泛化检验</div>
+<h1>两块冰礁都没动，为什么撞了？</h1>
+<p class="intro">同一局，冰况和目标完全相同。「列表倒序」只调换了两块冰礁在输入列表里的顺序。图中黄色数字标出列表次序。</p>
+<div class="tools">
+<nav id="methods" aria-label="试推选法">
+ <button id="original" aria-pressed="true">原版 · 看第一块</button><button id="fixed" aria-pressed="false">对照 · 看哪块靠边</button>
+</nav>
+<div class="legend" id="labels"><span id="page"></span><button id="next">下一个反例　→</button></div>
+</div>
+<div class="boards"><article id="left"></article><article id="right"></article></div>
+<p id="why" aria-live="polite"></p>
+<p id="meta"></p>
+</div>
+<section>
+<div class="tools stack"><h2>同样的变化，发生在试推前还是试推后？</h2>
+<nav id="shifts" aria-label="滑距倍数的变化幅度"></nav></div>
+<p>每组 60,000 局，两只壶各自随机增减指定比例。两组最终的滑距倍数逐局相同，只有前一组可以在试推时测到变化。</p>
+<div class="bars" aria-live="polite">
+<div><div class="head">试推前已变化<em id="before"></em></div><div class="bar"><i id="early"></i></div></div>
+<div><div class="head">试推后才变化<em id="after"></em></div><div class="bar"><i id="late"></i></div></div>
+</div><p id="gap"></p>
+</section>
+<footer>上方按抽样顺序展示最早的八个由成功转为失败的例子。通过率使用全部适用样本。所有结果仅限本地二维仿真。</footer>
+</main>
+<script>
+'use strict';
+const Ice={dist:(p,q)=>Math.hypot(p.x-q.x,p.y-q.y),clamp:(x,a,b)=>Math.max(a,Math.min(b,x)),rad:Math.PI/180};
+</script>
+<script>/*ART*/</script>
+<script>
+const data=/*DATA*/null;
+const $=id=>document.getElementById(id),A=Art;
+let idx=0,fix=false;
+$('art').innerHTML=A.defs;
+function panel(el,swap) {
+  const v=data.cases[idx],b=v.board,run=swap&&!fix?v.flip:v.base;
+  const pts=run.end.map(p=>p.stop);
+  let ink=A.board(b);
+  run.probe.forEach((p,i)=>ink+=A.trail(p,i,5,.93,'7 9')+A.circle(p.stop,9,'white',`stroke="${A.colors[i]}" stroke-width="4"`));
+  run.end.forEach((p,i)=>ink+=A.trail(p,i,5.5,1));
+  ink+=A.pair(pts);
+  b.rocks.forEach((o,i)=>{
+    ink+=A.circle(o,24,'#102d44','stroke="#ffdf7c" stroke-width="3"')+A.text(o.x,o.y+10,swap?2-i:i+1,29,'#ffdf7c',850);
+  });
+  const pass=run.score>0;
+  const desc=pass?'双壶进圈 · '+run.score+' 分':run.reason==='rock'?'终推撞礁':'未进圈';
+  $(el).innerHTML=`<div class="line"><b>${swap?'列表倒序':'原始顺序'}</b><span class="${pass?'pass':'fail'}">${desc}</span></div><svg class="rink" viewBox="-24 -24 1048 472" aria-label="${desc}">${ink}</svg><p><strong>试推向${run.a<0?'上':'下'} ${Math.abs(run.a)}°</strong><span>虚线为试推　实线为终推</span></p>`;
+}
+function show() {
+ const v=data.cases[idx];
+ panel('left',false);panel('right',true);
+ $('page').textContent='反例 '+(idx+1)+' / '+data.cases.length;
+ $('fixed').setAttribute('aria-pressed',fix);
+ $('original').setAttribute('aria-pressed',!fix);
+ $('why').innerHTML=fix?'改按位置选靠边的冰礁后，两个顺序给出了相同的动作。另抽 20,000 局，两个顺序的通过率都是 <mark>99.98%</mark>。':'原版默认列表第一块冰礁靠边。第三关 20,000 局中，有 9,672 局因此反转试推方向。通过率从 <mark>99.96%</mark> 降到 <mark>65.27%</mark>。';
+ $('meta').textContent='几何种子 '+v.row[1]+'　·　冰况种子 '+v.row[2]+'　·　'+(fix?'仅替换试推选礁方式，未改动原程序。':'点击「对照」查看按几何位置选礁的结果。');
+}
+function bars(which) {
+  const [pct,early,late]=data.drift[which];
+  $('before').textContent=early.toFixed(3)+'%';$('after').textContent=late.toFixed(3)+'%';
+  $('early').style.width=early+'%';$('late').style.width=late+'%';
+  $('gap').innerHTML='变化幅度为 ±'+pct+'% 时，试推后才发生变化的一组低了 <mark>'+(early-late).toFixed(3)+' 个百分点</mark>。试推既提供测量信息，也会改变第二推的起点。';
+  Array.from($('shifts').children).forEach((v,i)=>v.setAttribute('aria-pressed',i===which));
+}
+$('shifts').innerHTML=data.drift.map(([k])=>'<button>±'+k+'%</button>').join('');
+Array.from($('shifts').children).forEach((v,i)=>v.onclick=()=>bars(i));
+$('next').onclick=()=>{idx=(idx+1)%data.cases.length;show()};
+$('original').onclick=()=>{fix=false;show()};
+$('fixed').onclick=()=>{fix=true;show()};
+show();bars(1);
+</script>
+</body></html>

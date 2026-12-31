@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f34">
+<title>双生冰壶 · Twin Ice</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--fg:#f2faff;--dim:#aac4d7;--blue:#77e4ff;--a:#50d5f6;--b:#ff986b;--cta:#ffe275;--line:#305069;--deep:#091c2e;--accent:var(--blue)}
+body{margin:0;background:#081b2d;color:var(--fg);font:15px/1.5 'PingFang SC','Microsoft Yahei','Noto Sans CJK SC',system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;isolation:isolate}
+.sky{position:absolute;z-index:-1;top:0;width:100%;height:max(630px,100vh);pointer-events:none;overflow:hidden;background:linear-gradient(180deg,#0b2945,transparent 95%)}
+.sky>svg{display:block;width:100%;height:100%;object-fit:cover}
+button,input{font:inherit;-webkit-tap-highlight-color:transparent}
+button{border:0;color:inherit;font-weight:600;cursor:pointer;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0;line-height:1.4;white-space:nowrap;transition:background .16s,color .16s,transform .16s,box-shadow .16s}
+button:disabled{cursor:default;opacity:.55}
+button:not(:disabled):active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--cta);outline-offset:4px}
+button svg,.require svg,.tip svg,footer svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button:not(:disabled):hover, .roundBtns button:not(:disabled):hover{color:white}
+[hidden]{display:none!important}
+main{max-width:1370px;width:94%;margin:auto;padding:clamp(26px,5.3vh,72px) 0 28px}
+header,.brand,.headerBtns,.navrow,.roundBtns,.arenaTop,.require,.arenaBottom,.legend,.tip,.progress,.range,#assist,footer,footer div,.modalhead{display:flex;align-items:center}
+header{gap:30px;margin-bottom:clamp(28px,5vh,55px)}
+.brand{gap:14px}
+.logo{width:72px;height:67px;filter:drop-shadow(1px 3px 5px #04132266)}
+h1,h2,p{margin:0}
+h1{font-size:38px;letter-spacing:.07em;line-height:1.16;font-weight:900;white-space:nowrap;font-style:italic;text-shadow:0 3px 0 #265470}
+.kicker{font:900 italic 13px/1.2 Arial,sans-serif;letter-spacing:.57em;margin-top:9px;color:var(--blue);padding-left:2px}
+.subtitle{padding-left:26px;border-left:1px solid #addbeb55;line-height:1.75;letter-spacing:.055em;font-size:14px;color:#c6e4f2;text-shadow:0 2px 6px #0a2949}
+.subtitle b{color:white;font-weight:600}
+.headerBtns{margin-left:auto;gap:10px}
+.glass{font-size:14px;padding:11px 16px;background:#0b2941ab;border:1px solid #acd8f04d;border-radius:24px;box-shadow:inset 0 1px #fff1;color:#e9f8ff;backdrop-filter:blur(8px)}
+.glass:hover{background:#21536e}
+.navrow,.arenaTop,.arenaBottom,footer,.modalhead{justify-content:space-between}
+.navrow{margin-bottom:16px;gap:16px}
+nav{display:flex;gap:5px;align-items:center;background:#0a2137d9;border:1px solid #72a9c94d;border-radius:15px;padding:5px;backdrop-filter:blur(10px)}
+nav button{min-height:40px;padding:0 18px;border-radius:10px;font-size:14px;color:#c4daea;gap:9px}
+nav button span{font:700 13px/1.1 ui-monospace,Consolas,monospace;color:#80abc7}
+nav button[aria-pressed=false]:hover{background:#20405b}
+nav button[aria-pressed=true],nav button[aria-pressed=true]:hover{background:#d8f6fc;color:#0d3045;box-shadow:0 1px 3px #07192977}
+nav button[aria-pressed=true] span{color:#217089}
+#save{color:var(--cta)}
+#save[aria-pressed=true]{background:var(--cta);color:#382e1a}
+.roundBtns{gap:15px;padding-right:6px}
+#seed{font:600 13px ui-monospace,monospace;letter-spacing:.08em;color:#b3d6e6}
+.roundBtns button,#retry,footer button,#replay{color:#cee8f7;font-size:14px;gap:6px}
+.game{display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,25.3vw,350px);gap:18px;align-items:stretch}
+.arena,aside{border:1px solid #41617a;border-radius:23px;background:linear-gradient(145deg,#153550,#112b44 45%,#0e253c);box-shadow:inset 0 1px #ffffff0a,0 16px 38px #020e1b33}
+.arena{padding:0 18px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#163951,#102c44 55%,#123149)}
+.arenaTop{padding:16px 7px 13px;gap:12px}
+.require{gap:9px;color:#e5f6ff;font-size:15px}
+.require svg{color:var(--blue);width:20px;height:20px}
+.require strong{font-weight:600}
+#retry{padding:5px}
+.rinkwrap{position:relative;min-width:0;display:flex;align-items:center;justify-content:center;width:100%}
+#rink{width:100%;height:auto;overflow:visible;display:block;user-select:none;-webkit-user-select:none;touch-action:none;cursor:crosshair;filter:drop-shadow(0 5px 4px #00122277)}
+#rink.locked{cursor:default;touch-action:auto}
+#announce{position:absolute;pointer-events:none;top:7.5%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#0b213dea;color:white;border-radius:10px;font-weight:700;font-size:14px;letter-spacing:.04em;padding:8px 20px;box-shadow:0 3px 10px #08214130}
+.arenaBottom{color:#c0d8e6;padding:17px 7px 19px;gap:12px;font-size:13px}
+.legend{gap:7px;white-space:nowrap}
+.legend b:nth-child(2){margin-left:12px}
+.a,.b{display:inline-grid;place-items:center;color:#041c32;background:var(--a);font:bold 13px/1 'Arial',sans-serif;border-radius:50%;width:22px;height:22px;flex:none}
+.b{background:var(--b)}
+.tip{gap:7px;color:#c0d8e6;text-align:right}
+.tip svg{width:16px;height:16px;color:#8dc5dc}
+aside{padding:23px 23px 21px;display:flex;flex-direction:column;gap:16px;min-width:0;position:relative}
+.progress{justify-content:space-between;gap:9px;color:#93afc4;font-weight:600;font-size:13px}
+.progress i{height:2px;flex:auto;background:#35536c;border-radius:3px}
+.progress span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;vertical-align:middle;background:#6b889f;margin:0 7px 2px 0}
+.progress span.active{color:var(--blue)}
+.progress span.active::before{background:var(--blue);box-shadow:0 0 0 4px #77e4ff1c}
+.progress span.done::before{background:#85ddc8}
+#controls{display:flex;flex-direction:column;gap:16px;justify-content:space-evenly;flex:1}
+#intro h2,#outcome h2{font-size:24px;line-height:1.35;font-weight:750;letter-spacing:.03em}
+#intro p,#outcome p{font-size:14px;line-height:1.7;color:#bbd3e4;margin-top:7px;text-wrap:pretty}
+.param>div:first-child{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;line-height:1.25;margin-bottom:9px}
+output{font:700 19px/1.2 ui-monospace,'SF Mono',Consolas,monospace;color:var(--accent);white-space:nowrap}
+output small{font-weight:500;font-size:13px}
+.range{gap:11px}
+.range button{width:29px;height:29px;background:#284760;border-radius:8px;color:#e2f0fc;flex:none;font:500 20px/1 Arial}
+.range button:hover{background:#3b627d}
+input[type=range]{--fill:50%;appearance:none;-webkit-appearance:none;flex:auto;min-width:0;width:0;margin:0;height:30px;background:linear-gradient(to right,var(--accent) 0 var(--fill),#3e5c72 var(--fill) 100%) no-repeat center/100% 5px;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:white;border:4px solid var(--accent);box-shadow:0 1px 5px #031a2a99}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:4px solid var(--accent)}
+#assist{justify-content:space-between;gap:4px;font-size:12px;color:#a7c6d8}
+#aidWrap{color:#e0f3fc;display:flex;align-items:center;cursor:pointer;gap:7px;position:relative;white-space:nowrap}
+#aid{position:absolute;width:1px;height:1px;opacity:0}
+#aidWrap i{display:block;width:28px;height:16px;border-radius:12px;background:#507087;padding:3px}
+#aidWrap i::after{content:"";display:block;background:#fff;width:10px;height:10px;border-radius:50%;transition:transform .2s}
+#aid:checked+i{background:#2fb8c0}
+#aid:checked+i::after{transform:translateX(12px)}
+#aid:focus-visible+i{outline:2px solid #ffe275;outline-offset:4px}
+#twins{display:flex;gap:8px}
+.twin{flex:1;border-radius:12px;padding:9px 6px;background:#0a243a;border:1px solid #375975;gap:8px;line-height:1.4;text-align:left}
+.twin[aria-pressed=true]{background:#19415b;border-color:var(--accent)}
+.twin span{font-size:12px;color:#e2f4fc}
+.twin small{display:block;font-size:11px;font-weight:400;color:#bfd4e1}
+.go{background:var(--cta);color:#1c2a32!important;min-height:52px;width:100%;flex:none;font-weight:800;font-size:17px;letter-spacing:.04em;border-radius:13px;box-shadow:0 3px 0 #b99942,0 4px 12px #04172466;gap:12px;margin-bottom:3px}
+.go:not(:disabled):hover{background:#ffeb98}
+.go:not(:disabled):active{box-shadow:0 1px 0 #b99942;transform:translateY(2px)}
+.go svg{stroke-width:2.3;width:21px;height:21px}
+#panel[data-phase=aim] #controls{gap:12px}
+#panel[data-phase=aim] #intro h2{font-size:21px}
+#panel[data-phase=aim] #intro p{margin-top:4px;font-size:13px}
+#outcome{flex:1;display:flex;flex-direction:column;justify-content:center;gap:15px}
+#outcome .points{color:var(--cta);font:800 56px/1.15 'Arial',sans-serif}
+.points small{font-size:20px;margin-left:7px}
+#outcome section{border-radius:12px;padding:9px 12px;display:grid;gap:12px;background:#082137b3}
+.stat{display:flex;gap:8px;align-items:center;font-size:14px}
+.stat em{margin-left:auto;font-style:normal;font-weight:600;color:#89f3d9}
+.stat em.negative{color:#ffac8a}
+footer{padding:19px 5px 0;color:#9ebdd1;font-size:13px;gap:16px}
+footer div{gap:9px}
+footer div svg{color:#93bfd8}
+footer button{color:#b7ddef;font-size:13px}
+dialog{max-width:min(505px,92vw);max-height:91dvh;padding:25px 27px;border-radius:23px;background:#122e48;border:1px solid #4d6e85;color:#fff;box-shadow:0 18px 120px #0008}
+dialog::backdrop{background:#02111ed1;backdrop-filter:blur(4px)}
+.modalhead h2{font-size:23px}
+#close{height:32px;width:32px;background:#25455e;border-radius:50%}
+#copy{margin:20px 0 24px;line-height:1.8;color:#c7dceb;font-size:14px}
+#copy p+p{margin-top:13px}
+#copy strong{color:#fff}
+#copy b{color:var(--blue)}
+#copy table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:12px 0}
+#copy th,#copy td{text-align:right;padding:6px 3px;border-bottom:1px solid #3b5870}
+#copy th:first-child,#copy td:first-child{text-align:left}
+#copy tr:last-child td{color:var(--cta)}
+@media(min-width:1500px){main{padding-top:7vh}.game{gap:24px}aside{padding:26px}header{margin-bottom:6vh}}
+@media(max-width:1170px){.game{grid-template-columns:minmax(0,1fr) 295px;gap:14px}aside{padding:18px;gap:14px}.arena{padding:0 11px}.arenaBottom{font-size:12px}.arenaTop{padding:12px 6px}.tip svg{display:none}#controls{gap:12px}nav button{padding:0 13px}.progress{font-size:12px}.legend b:nth-child(2){margin-left:5px}}
+@media(max-width:970px){
+ main{width:min(94%,810px);padding-top:26px}
+ header{gap:20px;margin-bottom:26px}.subtitle{padding-left:16px;font-size:13px}.brand{gap:9px}h1{font-size:30px}.logo{width:55px;height:52px}.kicker{margin-top:6px;font-size:11px;letter-spacing:.5em}
+ .glass{padding:9px 12px}.headerBtns{gap:7px}
+ .game{grid-template-columns:1fr;gap:12px}
+ nav button{padding:0 10px;gap:5px;font-size:13px}#seed{display:none}
+ .arenaBottom{padding:12px 7px}.arenaTop{padding:10px 7px}.tip svg{display:block}
+ aside{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:14px 22px;padding:18px 22px 21px}
+ #controls{display:contents}.progress{grid-column:1/3;max-width:365px;width:100%}
+ #intro{grid-column:1/3}#intro h2,#panel[data-phase=aim] #intro h2{font-size:20px}
+ #intro p{margin-top:4px;font-size:13px}
+ #twins{grid-column:1/3}
+ .twin{padding:8px}.twin small{display:inline;margin-left:8px}
+ #outcome{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px}
+ #outcome .points{font-size:39px;justify-self:end}#outcome p{margin-top:3px}
+ #outcome section{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+ #panel[data-phase=done] .go{grid-area:4/2/5/3}#replay{grid-area:4/1/5/2}
+ .go{min-height:45px;font-size:16px}
+ #assist{gap:6px;flex-wrap:wrap}
+}
+@media(max-width:740px){
+ main{width:95%;padding-top:20px}.subtitle{display:none}.navrow{gap:8px;margin-bottom:10px}.roundBtns{padding-right:0}
+ .roundBtns button{font-size:12px;gap:4px}nav{flex:1;gap:3px;border-radius:12px;padding:4px}nav button{flex:1;padding:0 6px;font-size:13px;min-height:36px;border-radius:8px}nav button span{display:none}
+ .require{font-size:13px}#retry{font-size:12px}.arenaTop{padding:7px}.arenaBottom{padding:9px 7px}
+ footer{padding:14px 3px;gap:8px;align-items:flex-start;font-size:12px;flex-wrap:wrap}footer button{font-size:12px}footer div{gap:5px}
+}
+@media(max-width:560px){
+ main{padding:15px 0 20px}
+ header{gap:6px;margin:0 3px 19px}.logo{width:43px;height:41px}h1{font-size:23px;letter-spacing:.035em}
+ .kicker{font-size:8px;letter-spacing:.56em;margin-top:5px}.brand{gap:6px}
+ .glass{padding:8px 9px;font-size:12px;gap:4px}.glass svg{width:15px;height:15px}
+ .headerBtns{gap:5px}.navrow{gap:7px}
+ nav button{padding:0 4px;font-size:12px;gap:3px;min-height:34px}#save svg{display:none}
+ #new{font-size:0;gap:0;padding:9px;border-radius:12px;background:#183f59;border:1px solid #93cafd44}#new svg{width:16px;height:16px}
+ .arena,aside{border-radius:17px}.arena{padding:0 5px}
+ .arenaTop{padding:6px 5px 4px 7px}.require{gap:6px;font-size:12px}.require svg{width:15px;height:15px}#retry svg{width:14px;height:14px}
+ .arenaBottom{font-size:11px;padding:8px 6px 10px;gap:4px}.legend{gap:4px}.legend b{width:16px;height:16px;font-size:10px}
+ .tip svg{display:none}#announce{font-size:11px;padding:4px 12px}
+ aside{gap:12px 16px;padding:16px}.param{grid-column:1/3}
+ .param>div:first-child{margin-bottom:5px;font-size:13px}.range button{width:32px;height:30px}
+ #intro h2,#panel[data-phase=aim] #intro h2{font-size:18px}
+ #intro p,#panel[data-phase=aim] #intro p{font-size:12px;line-height:1.6}
+ #assist{font-size:11px}#hint{line-height:1.5}.twin small{display:block;margin:0}.twin{padding:5px 8px}.twin span{font-size:11px}
+ #outcome h2{font-size:19px}#outcome{grid-template-columns:1fr auto}#outcome p{font-size:12px}#outcome section{grid-template-columns:1fr;gap:8px}#outcome .points{font-size:34px}
+ footer div{line-height:1.6}
+ .go{min-height:46px}
+ dialog{padding:20px}#copy{font-size:13px}
+}
+@media(max-width:375px){.glass{padding:8px}.glass svg{display:none}.logo{width:36px}nav button{font-size:11px;padding:0 1px}#intro p{font-size:12px}.arenaBottom{font-size:10px}#assist{font-size:10px}.tip{max-width:60%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+#rink.aiming .targetTitle{display:none}
+#rink.aiming:not(.locked){cursor:grab}
+#rink.aiming:not(.locked):active{cursor:grabbing}
+#seed{color:#d3ecf6}
+@media(min-width:971px){
+ .roundBtns{background:#0b263dc7;border:1px solid #95cbe547;border-radius:22px;padding:9px 15px;backdrop-filter:blur(8px)}
+}
+@media(min-width:971px) and (max-height:795px){
+ main{padding:22px 0 13px}
+ header{margin-bottom:23px}
+ .navrow{margin-bottom:12px}
+ footer{padding-top:14px}
+ .arenaTop{padding:12px 6px 10px}
+ .arenaBottom{padding:14px 7px 15px}
+}
+@media(max-width:560px){
+ .range button{width:35px;height:33px}
+ .range{gap:13px}
+ #panel[data-phase="test"] #hint{max-width:135px}
+ .arenaBottom{min-height:34px}
+}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3.1 3.1 0 1 1 4 3c-.8.3-1 .8-1 1.8M12 17h.02"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4.7c0-.8.9-1.3 1.6-.9l12.1 7.4a1 1 0 0 1 0 1.7L7.6 20.2c-.7.4-1.6-.1-1.6-.9Z"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 5v6h6M3.4 10.6A9 9 0 1 1 5 18"/></symbol>
+  <symbol id="i-change" viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3.3-1.2 5-3.4M14 9c1.6-2.1 2.9-3 5-3h2m-3-3 3 3-3 3"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><path d="M8 5.5h8c3.2 0 5 2 5 5v5c0 2.5-1.8 4.5-4 4.5H7a4.5 4.5 0 0 1-4-4.5v-5C3 7.5 4.8 5.5 8 5.5ZM12 5V2m-4 9v3m8-3v3M1 11v3m22-3v3"/></symbol>
+  <symbol id="i-aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M2 12h5m10 0h5M12 2v5m0 10v5"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><path d="M2 12h20m-3-3 3 3-3 3M5 9l-3 3 3 3m7-13v20m-3-3 3 3 3-3M9 5l3-3 3 3"/></symbol>
+  <symbol id="i-ice" viewBox="0 0 24 24"><path d="M12 1.5v21M3 6.75l18 10.5M3 17.25l18-10.5M9 3l3 3 3-3m-6 18 3-3 3 3M3 10l4-1-1-4m12 14-1-4 4-1M3 14l4 1-1 4M18 5l-1 4 4 1"/></symbol>
+ </defs>
+</svg>
+<div class="sky" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 940" preserveAspectRatio="xMidYMin slice" fill="none">
+ <defs>
+  <linearGradient id="night" x2="0" y2="1">
+    <stop stop-color="#0a263f"/><stop offset=".3" stop-color="#235c78"/><stop offset=".49" stop-color="#547f99"/><stop offset=".82" stop-color="#092037"/><stop offset="1" stop-color="#081b2d"/>
+  </linearGradient>
+  <linearGradient id="aur" x1="0" y1=".6" x2=".1" y2=".13">
+    <stop stop-color="#217597" stop-opacity="0"/><stop offset=".25" stop-color="#42e7cb" stop-opacity=".65"/><stop offset=".44" stop-color="#61f5d7" stop-opacity=".32"/><stop offset="1" stop-color="#429def" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="lunar"><stop stop-color="#b6fff7" stop-opacity=".32"/><stop offset="1" stop-color="#c4fff7" stop-opacity="0"/></radialGradient>
+  <linearGradient id="fade" x2="0" y2="1"><stop stop-color="#0a223a" stop-opacity="0"/><stop offset="1" stop-color="#081b2d"/></linearGradient>
+  <filter id="mist"><feGaussianBlur stdDeviation="16"/></filter>
+  <pattern id="stars" width="370" height="210" patternUnits="userSpaceOnUse">
+   <path d="M24 31h.1M275 177h.1M120 151h.1M33 180h.1M155 42h.1M331 59h.1M201 89h.1M214 14h.1M354 103h.1M47 92h.1M95 112h.1M280 81h.1M147 71h.1M144 135h.1M242 40h.1M270 108h.1M318 198h.1" stroke="#e9fffa" stroke-linecap="round" stroke-opacity=".6" stroke-width="1.7"/>
+   <path d="M75 48v8m-4-4h8m96 119v6m-3-3h6" stroke="#d9f4ff" stroke-opacity=".63" stroke-width="1.6"/>
+  </pattern>
+ </defs>
+ <rect width="1600" height="940" fill="url(#night)"/>
+ <g filter="url(#mist)" opacity=".84">
+  <path d="M-200-220H1800V135C1430 246 1472 17 1274 9S950 206 676 193 331 74-175 247Z" fill="url(#aur)"/>
+  <path d="M-200 -240H1600V-170C1130-86 962 224 750 185S350 -94-45 179Z" fill="url(#aur)" opacity=".68"/>
+  <path d="M-220-240H1860V152C1305 166 1194-129 975 137S346 23-220 324Z" fill="url(#aur)" opacity=".43"/>
+ </g>
+ <rect width="1600" height="435" fill="url(#stars)"/>
+ <circle cx="992" cy="93" r="137" fill="url(#lunar)"/>
+ <circle cx="992" cy="93" r="31" fill="#e2faf6"/>
+ <path d="M974 86q10 2 13-10t11-10q-25-2-33 19Z" fill="#c8efed"/>
+ <path d="M0 250 92 127l75 64 46-5 75 66 88-70 29 8 32-25 56 39 33-18 95 55 69-40 50 17 110-76 37 18 67-45 95 69 27-31 42 19 129-76 63 75 35-23 95 79 122-90 48 42v406H0Z" fill="#457690"/>
+ <path d="m0 250 92-123-45 100ZM92 127l75 64-37-13 9 24-29-37-15 9ZM376 182l-42 57 15-12-1 19-12 20-53-2ZM437 165l56 39-48-21-24 12ZM850 142l-45 53 4-16 17-16-42 23ZM954 115l-29 50 7-25-36 16ZM954 115l94 69-71-33-8-13-6 3ZM1247 96l-32 65-54 24 37-36-57 18ZM1247 96l63 75-24-11-17-23 3 14ZM1532 137l-19 51-35 15 12-21-69 53Z" fill="#97bac7" opacity=".79"/>
+ <path d="M0 225 77 182l67 98 142-77 95 87 91-83 72 33 86-81 65 74 42-34 80 92 66-55 61-15 79-55 127 71 96-19 63 38 90-78 92 55 34-23 123 55 52-40v440H0Z" fill="#24526e"/>
+ <path d="m0 224 77-42-21 42-24-2-32 27ZM77 182l67 98-41-33-12-25-8-3ZM630 159l-59 100 4-25-30 7ZM1023 166l-36 53 5-19-48 21ZM1359 178l-27 45-21 3-19 33-58 20ZM1359 178l92 55-58-20Z" fill="#6894ac"/>
+ <path d="M0 300 97 252l46 38 50-8 48 25 51-17 158 37 100-47 140 8 110-25 150 55 200-36 179 11 111-41 75 36 85-53v705H0Z" fill="#143751"/>
+ <path d="M0 357 134 302l118 65 104-27 130 65 277-17 205 28 202-54 220-22 101 25 109-81v656H0Z" fill="#0d2b43"/>
+ <rect y="190" width="1600" height="750" fill="url(#fade)"/>
+</svg>
+</div>
+<main>
+ <header>
+   <div class="brand">
+     <svg class="logo" viewBox="0 0 82 74" fill="none" aria-hidden="true">
+       <g transform="rotate(-16 38 39)">
+         <path d="M18 16h24c6 0 12 6 12 12s-6 11-12 11H18a12 12 0 0 1 0-23Z" fill="#72f0df"/>
+         <path d="M7 27q1 8 11 8h24q7 0 11-6" stroke="#169caa" stroke-width="5"/>
+         <path d="M17 9h18q6 0 6 8l-1 3H26l1-7H17Z" stroke="#72f0df" stroke-width="3.5" stroke-linejoin="round"/>
+         <path d="M12 44h13M4 51h14M48 12h16m-4 7h14" stroke="#d6fbff" stroke-width="3.4" stroke-linecap="round"/>
+         <path d="M38 43h25c6 0 12 5 12 11s-6 12-12 12H38a12 12 0 0 1 0-23Z" fill="#ff9969" stroke="#0a263b" stroke-width="3.6"/>
+         <path d="M28 55q2 8 11 8h23q9 0 11-7" stroke="#e06444" stroke-width="4"/>
+         <path d="M36 36h20q6 0 6 8l-1 3H47l1-7H36Z" stroke="#0d2c43" stroke-width="8" stroke-linejoin="round"/>
+         <path d="M36 36h20q6 0 6 8l-1 3H47l1-7H36Z" stroke="#ff9969" stroke-width="3.5" stroke-linejoin="round"/>
+       </g>
+     </svg>
+     <div><h1>双生冰壶</h1><div class="kicker">TWIN ICE</div></div>
+   </div>
+   <p class="subtitle">同一推，两条轨迹。<br><b>两只壶都进圈，才算赢。</b></p>
+   <div class="headerBtns">
+     <button class="glass" id="help"><svg><use href="#i-help"/></svg>玩法说明</button>
+     <button class="glass" id="demo"><svg><use href="#i-bot"/></svg>机器人试打</button>
+   </div>
+ </header>
+ <div class="navrow">
+   <nav aria-label="选择关卡">
+    <button data-level="1" aria-pressed="true"><span>01</span>开阔冰面</button>
+    <button data-level="2" aria-pressed="false"><span>02</span>绕过冰礁</button>
+    <button data-level="3" aria-pressed="false"><span>03</span>借边反弹</button>
+    <button data-level="4" id="save" aria-pressed="false"><svg><use href="#i-flag"/></svg>救场挑战</button>
+   </nav>
+   <div class="roundBtns"><span id="seed"></span><button id="new" aria-label="换一局"><svg><use href="#i-change"/></svg>换一局</button></div>
+ </div>
+ <section class="game" aria-label="双生冰壶游戏">
+  <div class="arena">
+   <div class="arenaTop">
+     <div class="require"><svg><use href="#i-aim"/></svg><strong id="objective"></strong></div>
+     <button id="retry"><svg><use href="#i-reset"/></svg>重来</button>
+   </div>
+   <div class="rinkwrap">
+    <svg id="rink" viewBox="-24 -24 1048 472" role="img" aria-label="冰壶赛场，左边发球，右边是靶圈。可以拖动瞄准，也可以使用下方滑杆。">
+     <defs id="art"></defs><g id="surface"></g><g id="paths"></g><g id="stones"></g>
+    </svg>
+    <div id="announce" hidden></div>
+   </div>
+   <div class="arenaBottom">
+    <div class="legend"><b class="a">A</b>蓝壶 <b class="b">B</b>橙壶</div>
+    <div class="tip"><svg><use href="#i-move"/></svg><span id="dragTip"></span></div>
+   </div>
+  </div>
+  <aside id="panel">
+    <div class="progress"><span data-step="0">同步试推</span><i></i><span data-step="1">分开瞄准</span><i></i><span data-step="2">结算</span></div>
+    <div id="controls">
+     <div id="intro" aria-live="polite"><h2 id="heading"></h2><p id="guide"></p></div>
+     <div id="twins" hidden>
+       <button id="blue" class="twin"><b class="a">A</b><span></span></button>
+       <button id="orange" class="twin"><b class="b">B</b><span></span></button>
+     </div>
+     <div class="param">
+       <div><label for="angle">出手角度</label><output id="av" for="angle"></output></div>
+       <div class="range"><button data-adjust="a-" aria-label="角度减小半度">−</button><input type="range" id="angle" min="-76" max="76" step="0.1" value="0"><button data-adjust="a+" aria-label="角度增加半度">+</button></div>
+     </div>
+     <div class="param">
+       <div><label for="length">标准滑距</label><output id="dv" for="length"></output></div>
+       <div class="range"><button data-adjust="d-" aria-label="滑距减小一厘米">−</button><input type="range" id="length" min="0" max="260" step="1" value="220"><button data-adjust="d+" aria-label="滑距增加一厘米">+</button></div>
+     </div>
+     <div id="assist"><span id="hint"></span><label id="aidWrap" hidden><input type="checkbox" id="aid" checked><i></i>预测线</label></div>
+    </div>
+    <div id="outcome" aria-live="polite" hidden></div>
+    <button id="go" class="go"><span></span><svg><use href="#i-right"/></svg></button>
+    <button id="replay" hidden><svg><use href="#i-play"/></svg>回放这一局</button>
+  </aside>
+ </section>
+ <footer>
+   <div><svg><use href="#i-ice"/></svg><span id="note"></span></div>
+   <button id="lab">查看机器人战绩 <svg><use href="#i-right"/></svg></button>
+ </footer>
+</main>
+<dialog id="modal" aria-labelledby="mtitle">
+ <div class="modalhead"><h2 id="mtitle"></h2><button id="close" aria-label="关闭"><svg><use href="#i-cross"/></svg></button></div>
+ <div id="copy"></div>
+ <button id="okay" class="go">明白了</button>
+</dialog>
+<noscript>请用支持 JavaScript 的浏览器打开这个离线文件。</noscript>
+<script>'use strict';
+// Twin Ice. All positions and nominal distances are centimetres. Positive y is down.
+const Ice = (() => {
+  const W=1000, H=424, R=17, GRID=8, MAX=1240, PROBE=260;
+  const rad=Math.PI/180, eps=1e-8;
+  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+  function rng(seed) {
+    let a=seed>>>0;
+    return () => {
+      a=(a+0x6D2B79F5)>>>0;
+      let t=Math.imul(a^(a>>>15),1|a);
+      t=(t+Math.imul(t^(t>>>7),61|t))^t;
+      return ((t^(t>>>14))>>>0)/4294967296;
+    };
+  }
+  function make(seed,stage=1,iceSeed=(Math.imul(seed,0x9e3779b1)+0x3c6ef35f)>>>0) {
+    if(![seed,iceSeed].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=4294967295)||![1,2,3].includes(stage))
+      throw new Error('Invalid seed or stage');
+    const r=rng(seed), pick=(a,b)=>Math.round(a+(b-a)*r()), sign=()=>r()<.5?-1:1;
+    const start={x:pick(102,134),y:pick(189,235)}, goal={x:pick(818,867),y:pick(166,258)};
+    const rocks=[];
+    if(stage===2) {
+      const x=pick(420,503);
+      const y=Math.round(start.y+(goal.y-start.y)*(x-start.x)/(goal.x-start.x));
+      rocks.push({x,y:y+sign()*pick(20,42),r:pick(33,45)});
+    } else if(stage===3) {
+      const side=sign();
+      rocks.push({x:pick(425,610),y:212+side*pick(129,149),r:pick(40,53)});
+      rocks.push({x:pick(435,565),y:212-side*pick(-18,16),r:pick(48,62)});
+    }
+    const board={stage,W,H,R,start,goal,rocks,radius:[0,56,43,36][stage],banks:stage===3?1:0,
+                 grid:GRID,probeLimit:PROBE,limit:MAX};
+    // Benchmarks choose a separate iceSeed, independent of the geometry.
+    const z=rng(iceSeed);
+    const side=z()<.5?-1:1;
+    const twins=[{gain:.74+.17*z(),yaw:side*(5.5+8*z())},
+                 {gain:1.09+.20*z(),yaw:-side*(5.5+8*z())}];
+    if(z()<.5)twins.reverse();
+    return {board,twins};
+  }
+  function command(c,limit=MAX) {
+    if(!c||!Number.isFinite(c.d)||!Number.isFinite(c.a)||c.d<0||c.d>limit||Math.abs(c.a)>76)
+      throw new Error('Invalid command (d in [0,'+limit+'], a in [-76,76])');
+    return {d:c.d,a:c.a};
+  }
+  function move(b,start,c,ice,allowed=0) {
+    // v0 = sqrt(2 a0 d), |dv/dt| = a0 / gain. Exact distance is gain*d.
+    // Reflect velocity on a permitted horizontal cushion. Intersect swept disks analytically.
+    let left=c.d*ice.gain, theta=(c.a+ice.yaw)*rad, vx=Math.cos(theta),vy=Math.sin(theta);
+    let p={...start},points=[p],hit=null,banks=0,travel=0;
+    while(left>eps) {
+      const tx=Math.abs(vx)<eps?Infinity:((vx>0?b.W-b.R:b.R)-p.x)/vx;
+      const ty=Math.abs(vy)<eps?Infinity:((vy>0?b.H-b.R:b.R)-p.y)/vy;
+      let t=Math.min(tx,ty),event=tx<=ty?'end':'side';
+      for(const o of b.rocks) {
+        const x=p.x-o.x,y=p.y-o.y, dot=vx*x+vy*y;
+        const h=(o.r+b.R)**2-(x*vy-y*vx)**2;
+        if(dot<0&&h>=-eps) {
+          const near=-dot-Math.sqrt(Math.max(0,h));
+          if(near<t) {t=Math.max(0,near);event='rock'}
+        }
+      }
+      if(t>left+eps) { t=left;event=null }
+      t=clamp(t,0,left);
+      p={x:p.x+t*vx,y:p.y+t*vy}; points.push(p);travel+=t;left-=t;
+      if(!event)break;
+      if(event==='side'&&banks<allowed&&left>eps) {vy=-vy;banks++}
+      else {hit=event;break}
+    }
+    return {points,stop:p,travel,hit,banks};
+  }
+  function observe(p) {
+    return {x:Math.round(p.x/GRID)*GRID,y:Math.round(p.y/GRID)*GRID};
+  }
+  function probe(world,action) {
+    const b=world.board,c=command(action,b.probeLimit);
+    const paths=world.twins.map(t=>move(b,b.start,c,t,0));
+    const seen=paths.map(p=>c.d===0?{...b.start}:observe(p.stop));
+    return {action:c,paths,seen,failed:paths.some(p=>p.hit)};
+  }
+  function finish(world,first,actions) {
+    const b=world.board;
+    if(first.failed)return {win:false,score:0,paths:[],reason:'probe'};
+    if(!Array.isArray(actions)||actions.length!==2)throw new Error('Two final commands are required');
+    const paths=world.twins.map((t,i)=>{
+      const p=move(b,first.paths[i].stop,command(actions[i]),t,b.banks);
+      const error=dist(p.stop,b.goal);
+      const reason=p.hit||(p.banks!==b.banks?'bank':error>b.radius+eps?'miss':null);
+      return {...p,error,reason,ok:!reason};
+    });
+    const win=paths.every(p=>p.ok),worst=Math.max(...paths.map(p=>p.error));
+    return {paths,win,worst,score:win?Math.round(100-40*worst/b.radius):0,
+            reason:paths.find(p=>p.reason)?.reason||null};
+  }
+  function play(world,policy) {
+    // Fresh JSON copies prevent an accidental mutation of the evaluator's data.
+    const copy=x=>JSON.parse(JSON.stringify(x));
+    const first=probe(world,policy.probe(copy(world.board)));
+    const actions=first.failed?null:policy.shoot(copy(world.board),copy(first.action),copy(first.seen));
+    const result=finish(world,first,actions);
+    return {first,actions,result};
+  }
+  function at(path,f) {
+    // Arc length for dry friction. f is elapsed time / free stopping time.
+    return byLength(path,path.travel*(2*f-f*f));
+  }
+  function byLength(path,s) {
+    const pts=path.points;
+    for(let i=1;i<pts.length;i++){
+      const p=pts[i-1],q=pts[i],d=dist(p,q);
+      if(s<=d&&d>eps)return {x:p.x+(q.x-p.x)*s/d,y:p.y+(q.y-p.y)*s/d};
+      s-=d;
+    }
+    return path.stop;
+  }
+  return {make,move,probe,finish,play,command,dist,clamp,at,byLength,observe,rad};
+})();
+if(typeof module!=='undefined')module.exports=Ice;
+</script>
+<script>'use strict';
+// The robot uses only the board, its previous command and two rounded stops.
+const Coach = (() => {
+  const rad=Math.PI/180;
+  const dist=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
+  const dir=(p,q)=>Math.atan2(q.y-p.y,q.x-p.x)/rad;
+  const clip=(v,l,h)=>Math.min(h,Math.max(l,v));
+
+  function probe(b) {
+    const p=b.start,g=b.goal,o=b.rocks[0],a=dir(p,g);
+    if(b.stage===1)return {a,d:b.probeLimit};
+    const side=Math.sign(a-dir(p,o))||1;
+    if(b.stage===3)return {a:side*27,d:190};
+    // The first stroke should create clearance as well as measure the ice.
+    // Bound the most slippery, most deflected trajectory by the near cushion.
+    const room=(side>0?b.H-p.y:p.y)-b.R-2;
+    const tilt=46;
+    return {a:tilt*side,d:Math.min(b.probeLimit,room/1.29/Math.sin((tilt+13.5)*rad))};
+  }
+  function measure(b,c,p) {
+    if(c.d<12)return {gain:1,yaw:0};
+    return {gain:clip(dist(b.start,p)/c.d,.74,1.29),
+            yaw:clip(dir(b.start,p)-c.a,-13.5,13.5)};
+  }
+  function space(b,p,q) {
+    let s=Infinity;
+    const dx=q.x-p.x,dy=q.y-p.y;
+    for(const o of b.rocks) {
+      const t=clip(((o.x-p.x)*dx+(o.y-p.y)*dy)/(dx*dx+dy*dy||1),0,1);
+      s=Math.min(s,Math.hypot(p.x+t*dx-o.x,p.y+t*dy-o.y)-o.r-b.R);
+    }
+    return s;
+  }
+  function plan(b,p,ice) {
+    let best=Infinity,shot;
+    const walls=b.banks?[b.R,b.H-b.R]:[null];
+    for(const wall of walls) {
+      for(let i=0;i<=24;i++) {
+        const dy=Math.ceil(i/2)*(i%2?1:-1)*b.radius/13;
+        const q={x:b.goal.x,y:b.goal.y+dy};
+        const image={x:q.x,y:wall===null?q.y:2*wall-q.y};
+        const raw={a:dir(p,image)-ice.yaw,d:dist(p,image)/ice.gain};
+        const c={a:clip(raw.a,-76,76),d:clip(raw.d,0,b.limit)};
+        let clearance=space(b,p,q);
+        if(wall!==null) {
+          const k=(wall-p.y)/(image.y-p.y);
+          const bounce={x:p.x+k*(q.x-p.x),y:wall};
+          clearance=Math.min(space(b,p,bounce),space(b,bounce,q));
+        }
+        const penalty=Math.abs(dy)+3*Math.max(0,15-clearance)
+          +Math.abs(raw.d-c.d)+12*Math.abs(raw.a-c.a)+.001*c.d;
+        if(penalty<best){best=penalty;shot=c}
+      }
+    }
+    return shot;
+  }
+  function shoot(b,c,seen) {
+    return seen.map(p=>plan(b,p,measure(b,c,p)));
+  }
+  return {probe,shoot,measure,plan};
+})();
+if(typeof module!=='undefined')module.exports=Coach;
+</script>
+<script>'use strict';
+const Art = (() => {
+ const colors=['#007eaf','#df512f'],light=['#16c8ed','#ff7846'];
+ const pt=p=>p.x+','+p.y;
+ const group=(p,content)=>`<g transform="translate(${p.x} ${p.y})">${content}</g>`;
+ const circle=(p,r,fill,opts='')=>`<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${fill}" ${opts}/>`;
+ const line=(a,b,color,width=2,dash='')=>`<path d="M${pt(a)}L${pt(b)}" fill="none" stroke="${color}" stroke-width="${width}" stroke-dasharray="${dash||'none'}" stroke-linecap="round"/>`;
+ const dot=(r,fill,opts)=>circle({x:0,y:0},r,fill,opts);
+ const text=(x,y,str,size,fill,bold=700)=>`<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" font-weight="${bold}" text-anchor="middle">${str}</text>`;
+ const defs=`
+ <linearGradient id="steel" x2="0" y2="1">
+  <stop stop-color="#b4d5e1"/><stop offset=".45" stop-color="#e0f5f8"/><stop offset="1" stop-color="#8fbcce"/>
+ </linearGradient>
+ <linearGradient id="rail" x2=".1" y2="1">
+   <stop stop-color="#30566f"/><stop offset="1" stop-color="#6288a1"/>
+ </linearGradient>
+ <linearGradient id="ice" x1=".22" y1="0" x2=".65" y2="1">
+  <stop stop-color="#bfe2f1"/><stop offset=".32" stop-color="#e0f6fa"/><stop offset=".68" stop-color="#d2eef5"/><stop offset="1" stop-color="#acd5e8"/>
+ </linearGradient>
+ <linearGradient id="rim" x2="0" y2="1">
+  <stop stop-color="#4e7688" stop-opacity=".36"/><stop offset=".06" stop-color="#7fbed6" stop-opacity="0"/>
+  <stop offset=".92" stop-color="#c6f7ff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/>
+ </linearGradient>
+ <radialGradient id="cone" cx=".04" cy=".5" r="1">
+  <stop stop-color="#177fa7" stop-opacity=".27"/><stop offset="1" stop-color="#318fc0" stop-opacity=".06"/>
+ </radialGradient>
+ <radialGradient id="puck" cx=".4" cy=".28" r=".72">
+   <stop stop-color="white"/><stop offset=".6" stop-color="#f6fbfd"/><stop offset=".9" stop-color="#9fbccd"/><stop offset="1" stop-color="#143b56"/>
+ </radialGradient>
+ <linearGradient id="duo" x1=".5" y1="0" x2=".5" y2="1"><stop stop-color="#00b8ed"/><stop offset=".5" stop-color="#0670a7"/><stop offset=".5" stop-color="#fa7943"/><stop offset="1" stop-color="#ffac6f"/></linearGradient>
+ <pattern id="grid" x="0" y="12" width="50" height="50" patternUnits="userSpaceOnUse">
+  <path d="M0 0H50V50" stroke="#498bb2" stroke-opacity=".13" fill="none" stroke-width="1"/>
+  <circle cx="0" cy="0" r="2" fill="#5c9dc4" opacity=".26"/>
+ </pattern>
+ <pattern id="pad" width="32" height="18" patternUnits="userSpaceOnUse">
+  <path d="M0 0h28l-6 18H-6Z" fill="#f8ce5a"/>
+ </pattern>
+ <clipPath id="sheet"><rect width="1000" height="424" rx="14"/></clipPath>
+ <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>`;
+
+ function fixed() {
+  let seed=1709;
+  const rand=()=>((seed=(seed*16807)%2147483647)/2147483647);
+  let scratches='';
+  for(let i=0;i<570;i++){
+    const x=rand()*1000|0,y=rand()*424|0,dx=Math.round((rand()-.5)*200),dy=Math.round((rand()-.5)*87);
+    scratches+=`M${x} ${y}q${dx*.5} ${dy*.6} ${dx} ${dy}`;
+  }
+  let ruler='',bolts='';
+  for(let i=0;i<99;i++) {
+    const x=10+i*10,l=x%100===0?14:x%50===0?9:5;
+    ruler+=`M${x} 3v${l}M${x} 421v-${l}`;
+  }
+  for(let i=0;i<=9;i++) {
+    for(const y of [-10,434])bolts+=group({x:50+100*i,y},dot(3.3,'#476c83')+dot(1.6,'#d4f3fa'));
+    if(i>0)bolts+=text(i*100,32,i+' m',11,'#53869e',500);
+  }
+  let badge='';
+  for(let i=0;i<6;i++)badge+=`<path d="M0-8V-41M-10-34 0-24 10-34" stroke="#6aabc4" stroke-width="5" fill="none" transform="rotate(${i*60})"/>`;
+  return `
+    <rect x="-22" y="-16" width="1044" height="462" rx="35" fill="#071d31"/>
+    <rect x="-21" y="-21" width="1042" height="464" rx="33" fill="url(#rail)" stroke="#071f33" stroke-width="2"/>
+    <rect x="-18" y="-18" width="1036" height="459" rx="30" fill="url(#steel)" stroke="#daedf5" stroke-width="2"/>
+    <rect x="-5" y="-5" width="1010" height="434" rx="18" fill="#3c7089"/>
+    <g clip-path="url(#sheet)">
+     <rect width="1000" height="424" fill="url(#ice)"/>
+     <path opacity=".18" fill="#fff" d="M50 424 333 0h113L152 424Zm143 0L475 0h22L225 424ZM604 424 900 0h105L707 424Z"/>
+     <path d="${scratches}" fill="none" stroke="#fff" stroke-width="1.4" opacity=".36"/>
+     <rect width="1000" height="424" fill="url(#grid)"/>
+     <path d="M65 0V424M929 0V424" stroke="#2c88b2" stroke-opacity=".32" stroke-width="6"/>
+     <path d="M207 0V424M763 0V424" stroke="#258abe" stroke-opacity=".29" stroke-width="4"/>
+     <path d="M500 0V154M500 270V424" stroke="#cd6277" stroke-width="3" opacity=".5"/>
+     <g opacity=".31" transform="translate(500 212)">
+      ${dot(58,'none','stroke="#7baec0" stroke-width="2"')}
+      ${dot(52,'none','stroke="#7baec0" stroke-width="1.2" stroke-dasharray="4 4"')}
+      ${badge}
+     </g>
+     <path d="M0 212H1000" stroke="#4389a4" opacity=".43" stroke-width="1.4" stroke-dasharray="6 6"/>
+     <rect width="1000" height="424" fill="url(#rim)"/>
+     <path d="${ruler}" stroke="#618fa5" opacity=".62" stroke-width="1.5"/>
+    </g>
+    ${bolts}
+    <g fill="#6194ad">
+     <path d="M-18 75h13v45h-13ZM-18 304h13v45h-13ZM1005 75h13v45h-13ZM1005 304h13v45h-13Z"/>
+    </g>`;
+ }
+ const plate=fixed();
+
+ function rock(o) {
+  return group(o,`<g transform="scale(${o.r/50})">
+    <ellipse cx="2" cy="8" rx="51" ry="49" fill="#154666" filter="url(#soft)" opacity=".4"/>
+    ${dot(50,'#275675','stroke="#173e56" stroke-width="2"')}
+    <path d="M-45-19-21-42 9-48 33-34 46-11 45 14 25 34-3 40-32 33-48 10Z" fill="#438bad"/>
+    <path d="M-32 33-27 5 6-4 25 34-3 40ZM45 14 6-4 33-34 46-11Z" fill="#377399"/>
+    <path d="M-27 5-21-42 9-48 33-34 6-4Z" fill="#9ddeef"/>
+    <path d="M-48 10-45-19-21-42-27 5ZM-21-42 9-48 21-38-4-20-27 5Z" fill="#cff9ff"/>
+    <path d="M-45-19-21-42 7-48M-21-42-4-20 6-4 45 14M-27 5 6-4 33-34" fill="none" stroke="#eafeff" stroke-width="2" opacity=".75"/>
+    <path d="M-16-13-9-23 9-24 4-19-3-14Z" fill="#fff" opacity=".65"/>
+  </g>`);
+ }
+ function board(b) {
+  const r=b.radius;
+  let target=dot(r+16,'none','stroke="#247a9e" opacity=".61" stroke-dasharray="3 5" stroke-width="2"');
+  target+=dot(r+2.8,'#fff')+dot(r,'#2379b4')+dot(r*.72,'#f5fcfc')+
+    dot(r*.48,'#ee5747')+dot(r*.22,'#f6fbfb')+dot(3.1,'#225075');
+  for(let i=0;i<4;i++)target+=`<path d="M0-${r+8}v-18" stroke="#2e748e" stroke-width="2.4" transform="rotate(${90*i})"/>`;
+  target+='<g class="targetTitle">'+text(0,-r-36,'靶心',17,'#225572')+'</g>';
+  const pads=b.banks?`<g fill="url(#pad)"><rect x="13" y="-17" width="974" height="11" rx="3"/><rect x="13" y="430" width="974" height="10" rx="3"/></g>`:'';
+  return plate+pads+group(b.goal,target)+group(b.start,dot(29,'#b1d5e4','stroke="#629db5" stroke-dasharray="4 4" stroke-width="2"')+
+     text(0,58,'起点',16,'#326988'))+b.rocks.map(rock).join('');
+ }
+ function stone(p,i,spin=0,large=false) {
+  const color=i===2?'url(#duo)':light[i],border=i===2?'#163e5a':colors[i];
+  return group(p,`<g transform="scale(${large?1.37:1})">
+    <ellipse cy="5" rx="18" ry="17" fill="#092838" filter="url(#soft)" opacity=".5"/>
+    ${dot(17.6,'#163a50')}
+    <g transform="translate(0 -1.6) rotate(${spin})">
+     ${dot(17,'url(#puck)')+dot(13.3,color,`stroke="${border}" stroke-width="1"`)}
+     <path d="M-11-4Q-7-15 5-10" stroke="#fff" stroke-width="2" opacity=".67" fill="none"/>
+     <path d="M-9 1H7" stroke="#12334f" stroke-width="7" stroke-linecap="round"/>
+     <path d="M-9-1H7" stroke="#f6fafa" stroke-width="4.6" stroke-linecap="round"/>
+     <path d="M-8-1H4" stroke="${border}" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+  </g>`);
+ }
+ function tag(p,i,other=null) {
+   const close=other&&Ice.dist(p,other)<85;
+   const dx=close?(i===0?-34:34):0,dy=close?(i===0?-33:33):p.y>58?-39:39;
+   const q={x:Ice.clamp(p.x+dx,17,983),y:Ice.clamp(p.y+dy,18,406)};
+   return line(p,q,colors[i],2)+group(q,dot(13.7,colors[i],'stroke="#fff" stroke-width="1.7"')+text(0,5,i?'B':'A',15,'white',800));
+ }
+ function pair(points,order=[0,1],labels=true) {
+   let s='';
+   const overlap=Ice.dist(points[0],points[1])<29;
+   if(labels)for(const i of [0,1])s+=tag(points[i],i,points[1-i]);
+   for(const i of order)s+=stone(points[i],i,i?15:-15);
+   if(overlap) {
+     for(const i of [0,1])s+=circle(points[i],17,'none','stroke="'+colors[i]+'" stroke-width="2"');
+     for(const i of [0,1])s+=circle(points[i],4.3,colors[i],'stroke="white" stroke-width="1.5"');
+   }
+   return s;
+ }
+ function trail(path,i,width=4,alpha=.75,dashed='') {
+   if(!path||path.points.length<2)return '';
+   return `<g opacity="${alpha}"><polyline points="${path.points.map(pt).join(' ')}" fill="none" stroke="${colors[i]}" stroke-width="${width}" stroke-dasharray="${dashed||'none'}" stroke-linecap="round" stroke-linejoin="round"/>${path.points.slice(1,-1).map(p=>circle(p,6,'#fff',`stroke="${colors[i]}" stroke-width="3"`)).join('')}</g>`;
+ }
+ function mark(p,col,s=1) {
+   return group(p,`<g transform="scale(${s})">${dot(12,'white',`stroke="${col}" stroke-width="2.8"`)}${dot(5,col)}</g>`);
+ }
+ function cross(p,col) {
+   return group(p,`<path d="M-8-8 8 8M8-8-8 8" stroke="white" stroke-width="8" stroke-linecap="round"/><path d="M-8-8 8 8M8-8-8 8" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`);
+ }
+ function first(b,c) {
+   const a=c.a*Ice.rad,x=b.start.x,y=b.start.y;
+   const rel=(turn,d)=>({x:x+Math.cos(a+turn*Ice.rad)*d,y:y+Math.sin(a+turn*Ice.rad)*d});
+   const p=rel(0,c.d),l=rel(-13.5,c.d*1.29),r=rel(13.5,c.d*1.29),radius=c.d*1.29;
+   const t=rel(0,Math.max(0,c.d-32));
+   const arrow=group(t,`<path d="M-9-9 0 0-9 9" transform="rotate(${c.a})" fill="none" stroke="#174e69" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`);
+   let s=`<g clip-path="url(#sheet)"><path d="M${x} ${y}L${pt(l)}A${radius} ${radius} 0 0 1 ${pt(r)}Z" fill="url(#cone)" stroke="#5297ab" stroke-width="1.8" stroke-dasharray="5 5" opacity=".78"/>`;
+   s+=line(b.start,p,'#184c63',3.6,'10 8')+(c.d>85?arrow:'')+mark(p,'#15435d',1.2)+'</g>';
+   if(c.d>114&&p.y>45&&p.y<379)s+=group(p,`<rect x="-51" y="-64" width="102" height="34" rx="17" fill="#12344c"/>${text(0,-41,Math.round(c.d)+' cm',17,'#fff',700)}`);
+   return s;
+ }
+ return {defs,board,stone,tag,pair,trail,mark,cross,first,line,circle,text,colors,light,group};
+})();
+</script>
+<script>'use strict';
+(() => {
+const $=id=>document.getElementById(id);
+const rink=$('rink'),A=Art,I=Ice;
+const clamp=I.clamp,rad=I.rad;
+const directions=['A','B'],reasons={rock:'撞上冰礁',end:'撞到端线',side:'碰边违规',bank:'少一次反弹',miss:'未进圈'};
+const stats={"guess":[{"stage":1,"n":1000,"wins":108,"points":7274,"reasons":{"side":253,"miss":639},"firstFailure":[1,1920868466,2803797207]},{"stage":2,"n":1000,"wins":39,"points":2652,"reasons":{"rock":274,"miss":561,"side":126},"firstFailure":[2,1471694206,2106483706]},{"stage":3,"n":1000,"wins":17,"points":1183,"reasons":{"rock":336,"miss":511,"bank":122,"side":1,"end":13},"firstFailure":[3,3606066801,1441207862]}],"short":[{"stage":1,"n":1000,"wins":541,"points":37633,"reasons":{"miss":459},"firstFailure":[1,2385586227,208532693]},{"stage":2,"n":1000,"wins":46,"points":3165,"reasons":{"rock":303,"miss":651},"firstFailure":[2,1471694206,2106483706]},{"stage":3,"n":1000,"wins":76,"points":5246,"reasons":{"miss":922,"rock":2},"firstFailure":[3,3606066801,1441207862]}],"straight":[{"stage":1,"n":1000,"wins":1000,"points":92195,"reasons":{},"firstFailure":null},{"stage":2,"n":1000,"wins":0,"points":0,"reasons":{"rock":669,"probe":329,"miss":2},"firstFailure":[2,1471694206,2106483706]},{"stage":3,"n":1000,"wins":343,"points":29459,"reasons":{"rock":391,"probe":266},"firstFailure":[3,3606066801,1441207862]}],"adaptive":[{"stage":1,"n":1000,"wins":1000,"points":92049,"reasons":{},"firstFailure":null},{"stage":2,"n":1000,"wins":999,"points":84620,"reasons":{"miss":1},"firstFailure":[2,684344655,90616356]},{"stage":3,"n":1000,"wins":1000,"points":80854,"reasons":{},"firstFailure":null}]};
+const rescueCase=stats.adaptive[1].firstFailure;
+let level=1,seed=235,world,b,phase,trial,first,cmds,sel,visited,result,busy=false,demo=false,serial=0,rescue=null,drag=false;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const text=(id,str)=>{$(id).textContent=str};
+const dirText=a=>Math.abs(a)<.05?'水平':(a<0?'上偏 ':'下偏 ')+Math.abs(a).toFixed(1)+'°';
+const spot=i=>first.seen[i];
+const localIce=i=>Coach.measure(b,first.action,spot(i));
+const command=()=>phase==='test'?trial:cmds[sel];
+function normAim(p,q) {
+  return {a:clamp(Math.atan2(q.y-p.y,q.x-p.x)/rad,-76,76),d:clamp(I.dist(p,q),0,b.limit)};
+}
+function initialAim(p) {
+  const q={...b.goal};
+  if(b.banks)q.y=2*(b.rocks[0].y>212?b.R:b.H-b.R)-q.y;
+  return normAim(p,q);
+}
+function setup(next=level,number=seed,asDemo=false) {
+  ++serial; level=next;seed=number;busy=false;drag=false;demo=asDemo;
+  if(level===4)world=I.make(rescueCase[1],rescueCase[0],rescueCase[2]);
+  else world=I.make(seed,level);
+  b=world.board;
+  phase='test';result=null;first=null;cmds=null;sel=0;visited=false;rescue=null;
+  trial={a:0,d:220};
+  if(level===4&&!asDemo) {
+    $('aid').checked=true;rescue=I.play(world,Coach);
+    first=rescue.first;cmds=rescue.actions.map(v=>({...v}));trial={...first.action};
+    phase='aim';sel=1;visited=true;
+  }
+  $('surface').innerHTML=A.board(b);
+  document.querySelectorAll('[data-level]').forEach(btn=>btn.setAttribute('aria-pressed',+btn.dataset.level===level));
+  text('objective',level===4?'接手 B 壶 · 进圈半径 43 cm':
+     ['','两壶中心都停在蓝圈内 · 半径 56 cm','两壶都要避开冰礁 · 半径 43 cm','终推各借黄边反弹一次 · 半径 36 cm'][level]);
+  text('seed',level===4?'失手  1 / 3,000':'# '+String(seed).padStart(4,'0'));
+  $('new').hidden=level===4;
+  $('announce').hidden=true;
+  render();
+}
+function newSeed() {
+  const pick=crypto.getRandomValues(new Uint32Array(1))[0]%10000;
+  setup(level,pick===seed?(seed+1)%10000:pick);
+}
+function statusTitle() {
+  if(phase==='test')return ['','先试一推','先选绕行方向','先找到反弹路线'][b.stage];
+  return rescue?'救回这 1.34 厘米':'瞄准 '+directions[sel]+' 壶';
+}
+function guidance() {
+  if(phase==='test')return ['',
+    '两块冰面滑度不同，推杆也有偏角。先用同一推，看看两只壶会停在哪儿。',
+    '试推后不会回到起点。选好绕行的一侧，给最后一推留出空间。',
+    '先避开冰礁，试推不能碰边。最后再让两壶各从上沿或下沿反弹一次。'][b.stage];
+  if(rescue)return 'A 已锁定。红叉是 B 上次的落点。修正这一推，试试能否拿到最高的 88 分。';
+  if(!$('aid').checked)return '预测线已关。白圈表示按标准冰面出手的落点，注意补偿滑距和偏角。';
+  return b.banks?'彩色虚线要碰一次黄边，再落进靶圈。调好两只壶后同时出手。':
+    '调整角度和滑距，让彩色虚线落进靶圈。两只壶会同时出手。';
+}
+function render() {
+  const aim=phase==='aim',done=phase==='done';
+  $('panel').dataset.phase=phase;
+  rink.classList.toggle('locked',done||busy);
+  rink.classList.toggle('aiming',phase!=='test');
+  const step=done?2:aim?1:0;
+  document.querySelectorAll('[data-step]').forEach((v,i)=>{
+    v.classList.toggle('active',step===i);v.classList.toggle('done',step>i);
+  });
+  $('controls').hidden=done;$('outcome').hidden=!done;$('replay').hidden=!done;
+  $('twins').hidden=!aim;$('aidWrap').hidden=!aim;
+  $('go').disabled=busy;
+  $('demo').disabled=busy;
+  document.querySelectorAll('#controls input,#controls button').forEach(el=>el.disabled=busy);
+  $('blue').disabled=busy||!!rescue;
+  $('panel').style.setProperty('--accent',!aim?'var(--blue)':sel?'var(--b)':'var(--a)');
+  if(!done){
+    text('heading',statusTitle());text('guide',guidance());
+    if(aim) {
+      ['blue','orange'].forEach((id,i)=>{
+        const t=localIce(i),val=trial.d<12?'未测得':('×'+t.gain.toFixed(2));
+        $(id).setAttribute('aria-pressed',sel===i);
+        $(id).querySelector('span').innerHTML=(rescue&&!i?'已锁定':val)+'<small>'+
+          (rescue&&!i?'已进圈':trial.d<12?'按标准冰面':dirText(t.yaw))+'</small>';
+      });
+    }
+    $('length').max=aim?b.limit:b.probeLimit;
+    $('go').querySelector('span').textContent=busy?(demo?'机器人试打中':'滑行中…'):
+      !aim?'同步试推':rescue?'提交修正':!visited?'接着调 B 壶':'双壶出手';
+    text('dragTip',aim?'在冰面上拖动微调，或用滑杆':'拖动冰面瞄准，或直接试推');
+    text('note',rescue?'红叉是上次的失误，彩色圆点是按试推读数估计的落点。':
+      !aim?'试推只有一次。两只壶将从各自的停点继续，互不碰撞。':
+      '滑距倍数和偏角来自试推估计。测量精度为 8 cm，预测会有误差。');
+    tune();
+  }else {
+    fillResult();draw();
+    $('go').querySelector('span').textContent=demo?(level===4?'接手 B 壶':'我来试试'):
+      !result.win?(level===4?'再救一次':'重试本局'):rescue&&result.score<88?'再挑战 88 分':level<=2?'进入下一关':level===3?'挑战救场局':'再玩一局';
+    text('dragTip',first.failed?'试推碰撞，本局提前结束':'实线是最终轨迹，虚线是试推轨迹');
+    text('note',demo?'演示使用和你相同的试推预算，机器人只读取按 8 cm 取整的停点。':
+      '只有两壶都合格才得分。偏得更远的那只壶决定最终分数。');
+  }
+}
+function fillResult() {
+ const title=demo?(result.win?'机器人过关':'机器人失手了'):result.win?(rescue?'救场成功！':'双壶入圈！'):first.failed?'试推碰撞':'这次没过关';
+ const rows=first.failed?first.paths:result.paths;
+ const caption=first.failed?'试着缩短第一推，或换个方向。':
+   rescue&&result.score===88?'A 壶已锁定，你拿到了这局的最高分！':
+   rescue&&result.win?'救回来了。再试一次，看看能不能拿到 88 分。':
+   result.win?'最远的壶心偏差 '+result.worst.toFixed(2)+' cm。':
+   level===4&&demo?'B 壶超出蓝圈 1.34 cm，轮到你来救场。':
+   result.reason==='rock'?'冰礁会挡住路线。第一推可以用来绕开它。':
+   result.reason==='bank'?'终推需要恰好一次反弹。':
+   result.reason==='miss'?'试推太短会放大测量误差，也可以试着调整出手角度。':'试着减小滑距，避开场地边缘。';
+ $('outcome').innerHTML=`<div><h2>${title}</h2><p>${caption}</p></div><div class="points">${result.score}<small>分</small></div>
+ <section>${rows.map((r,i)=>{
+    const reason=first.failed?r.hit:r.reason;
+    const val=first.failed?'试推':r.hit?'终推':'偏差 '+r.error.toFixed(2)+' cm';
+    return `<div class="stat"><b class="${i?'b':'a'}">${directions[i]}</b>${val}<em class="${reason?'negative':''}">${reasons[reason]||(first.failed?'安全':'进圈')}</em></div>`;
+ }).join('')}</section>`;
+}
+function tune() {
+  const c=command();
+  $('angle').value=c.a;$('length').value=c.d;
+  for(const el of [$('angle'),$('length')])el.style.setProperty('--fill',(el.value-el.min)/(el.max-el.min)*100+'%');
+  text('av',Math.abs(c.a)<.05?'0°':dirText(c.a));
+  $('dv').innerHTML=Math.round(c.d)+' <small>cm</small>';
+  $('angle').setAttribute('aria-valuetext',dirText(c.a));
+  $('length').setAttribute('aria-valuetext',Math.round(c.d)+' 厘米');
+  draw();
+}
+function draw() {
+  let paths='',stones='';
+  if(phase==='test'){
+    paths=A.first(b,trial);stones=A.stone(b.start,2,-20,true);
+    text('hint','试推上限 260 cm · 途中不能碰边或撞礁');
+  } else {
+    const aiming=phase==='aim';
+    const live=aiming?first.seen:(first.failed?first.paths:result.paths).map(p=>p.stop);
+    first.paths.forEach((p,i)=>{
+      const trace=aiming?{points:[b.start,live[i]]}:p;
+      paths+=A.trail(trace,i,3.5,.71,'5 7');
+    });
+    if(aiming) {
+      const aid=$('aid').checked;
+      for(const i of [1-sel,sel]){
+        const p=spot(i),c=cmds[i],ice=aid?localIce(i):{gain:1,yaw:0};
+        const pred=I.move(b,{x:p.x,y:clamp(p.y,b.R,b.H-b.R)},c,ice,b.banks);
+        const active=i===sel,col=aid?A.colors[i]:'#405d76';
+        const issue=pred.hit||(pred.banks!==b.banks?'bank':null);
+        paths+=`<g opacity="${active?1:.4}">`;
+        if(aid)paths+=A.trail(pred,i,active?4:3,.95,'11 8');
+        else paths+=`<polyline points="${pred.points.map(v=>v.x+','+v.y).join(' ')}" stroke="#405d76" stroke-width="3.5" fill="none" stroke-dasharray="9 7"/>`;
+        paths+=pred.hit?A.cross(pred.stop,'#bf2544'):A.mark(pred.stop,col,active?1:.8);
+        paths+='</g>';
+        if(active) {
+          const cm=I.dist(pred.stop,b.goal);
+          text('hint',!aid?'标准冰面预估':issue?'预计'+reasons[issue]:'预计偏差 '+cm.toFixed(1)+' cm');
+          const u={x:p.x+54*Math.cos(c.a*rad),y:p.y+54*Math.sin(c.a*rad)};
+          paths+=A.line(p,u,'#16334c',3.4)+A.circle(u,4,'white','stroke="#16334c" stroke-width="2"');
+        }
+      }
+      if(rescue)paths+=A.cross(rescue.result.paths[1].stop,'#c02a50');
+    }else {
+      result.paths.forEach((p,i)=>{
+        paths+=A.trail(p,i,4.5,.91)+A.circle(p.points[0],7,'white',`stroke="${A.colors[i]}" stroke-width="3"`);
+      });
+    }
+    stones+=A.pair(live,[1-sel,sel]);
+  }
+  $('paths').innerHTML=paths;$('stones').innerHTML=stones;
+}
+function frames(id,duration,fn) {
+  return new Promise(resolve=>{
+    let start;
+    function animate(t) {
+      if(id!==serial)return resolve(false);
+      if(start===undefined)start=t;
+      const f=reduced.matches?1:Math.min(1,(t-start)/duration);
+      fn(f);
+      if(f===1)resolve(true);else requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+  });
+}
+function slide(id,paths,actions,final) {
+  // Time of a full stroke under constant dry friction is proportional to gain*sqrt(d).
+  // Use incident speed up to a collision, then hold the marker at impact.
+  const clocks=world.twins.map((ice,i)=>{
+    const c=actions[i];
+    const d=ice.gain*c.d,ratio=d===0?1:Math.min(1,paths[i].travel/d);
+    const T=Math.sqrt(c.d)*ice.gain*55;
+    return {d,T,stop:T*(1-Math.sqrt(Math.max(0,1-ratio)))};
+  });
+  const dur=Math.max(250,...clocks.map(v=>v.stop));
+  const base=final?first.paths.map((p,i)=>A.trail(p,i,3.5,.75,'5 7')).join(''):'';
+  return frames(id,dur,f=>{
+    let ink=base,stones='';
+    paths.forEach((path,i)=>{
+      const clock=clocks[i],t=clock.T?Math.min(1,f*dur/clock.T):1;
+      const s=f>=1?path.travel:Math.min(path.travel,clock.d*(2*t-t*t));
+      const pos=I.byLength(path,s);
+      const pts=[path.points[0]];
+      if(path.banks&&s>=I.dist(path.points[0],path.points[1]))pts.push(path.points[1]);
+      pts.push(pos);
+      ink+=A.trail({points:pts},i,4,.86,final?'':'6 7');
+      stones+=A.stone(pos,i,(i?1:-1)*(s*.45+25));
+    });
+    $('paths').innerHTML=ink;$('stones').innerHTML=stones;
+  });
+}
+function banner(str=''){$('announce').hidden=!str;text('announce',str)}
+async function probe() {
+  const id=++serial;busy=true;drag=false;render();
+  first=I.probe(world,trial);
+  banner('同一推 · 两块冰面');
+  if(!await slide(id,first.paths,[trial,trial],false))return;
+  banner();busy=false;
+  if(first.failed){result=I.finish(world,first,null);phase='done'}
+  else{phase='aim';sel=0;visited=false;cmds=first.seen.map(initialAim)}
+  render();
+}
+async function shoot() {
+  const id=++serial;busy=true;drag=false;render();
+  result=I.finish(world,first,cmds);
+  banner(rescue?'救场挑战':'双壶出手');
+  if(!await slide(id,result.paths,cmds,true))return;
+  busy=false;phase='done';banner();render();
+}
+async function autoplay(isReplay=false) {
+  const savedTrial=trial,savedCmds=cmds,wasBot=demo,wasRescue=rescue;
+  setup(level,seed,true);
+  const id=serial;busy=true;
+  if(isReplay)demo=wasBot;
+  trial=isReplay?savedTrial:Coach.probe(b);
+  render();banner(isReplay?'回放 · 同步试推':'机器人 · 同步试推');
+  if(!await frames(id,480,()=>{}))return;
+  first=I.probe(world,trial);
+  if(!await slide(id,first.paths,[trial,trial],false))return;
+  if(!first.failed){
+    phase='aim';visited=true;cmds=isReplay?savedCmds:Coach.shoot(b,trial,first.seen);
+    if(isReplay&&wasRescue){rescue=wasRescue;sel=1}
+    render();banner(isReplay?'回放 · 双壶出手':'按试推落点计算角度与滑距');
+    if(!await frames(id,1140,()=>{}))return;
+    result=I.finish(world,first,cmds);
+    banner('双壶出手');
+    if(!await slide(id,result.paths,cmds,true))return;
+  }else result=I.finish(world,first,null);
+  busy=false;phase='done';banner();render();
+}
+function choose(i) {
+  if(busy||phase!=='aim'||(rescue&&i===0))return;
+  sel=i;if(i===1)visited=true;render();
+}
+$('go').onclick=()=>{
+  if(busy)return;
+  if(phase==='test')return probe();
+  if(phase==='aim')return visited?shoot():choose(1);
+  if(demo||!result.win||rescue&&result.score<88)return setup();
+  if(level<4)return setup(level+1);
+  setup(1);
+};
+$('retry').onclick=()=>setup();
+$('new').onclick=newSeed;
+$('demo').onclick=()=>autoplay();
+$('replay').onclick=()=>autoplay(true);
+$('blue').onclick=()=>choose(0);$('orange').onclick=()=>choose(1);
+$('aid').onchange=()=>render();
+document.querySelectorAll('[data-level]').forEach(el=>el.onclick=()=>setup(+el.dataset.level));
+function change(field,value) {
+  if(busy||phase==='done')return;
+  command()[field]=field==='a'?clamp(Math.round(value*10)/10,-76,76):
+       clamp(Math.round(value),0,phase==='test'?b.probeLimit:b.limit);
+  tune();
+}
+$('angle').oninput=e=>change('a',+e.target.value);
+$('length').oninput=e=>change('d',+e.target.value);
+document.querySelectorAll('[data-adjust]').forEach(el=>el.onclick=()=>{
+  const [k,op]=el.dataset.adjust;
+  change(k,command()[k]+(k==='a'?.5:1)*(op==='+'?1:-1));
+});
+function aimAt(e) {
+  if(!drag||busy||phase==='done')return;
+  const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(rink.getScreenCTM().inverse());
+  const p=phase==='test'?b.start:spot(sel);
+  const cursor=phase==='test'?pt:{
+    x:drag.q.x+pt.x-drag.start.x,y:drag.q.y+(pt.y-drag.start.y)*drag.sign
+  };
+  const c=normAim(p,cursor);
+  if(c.d<6)return;
+  const dest=command();
+  dest.a=Math.round(c.a*10)/10;
+  dest.d=Math.min(phase==='test'?b.probeLimit:b.limit,Math.round(c.d));
+  tune();
+}
+rink.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0||busy||phase==='done')return;
+  drag={};rink.setPointerCapture(e.pointerId);
+  if(phase==='test')return aimAt(e);
+  // Relative aiming avoids a jump when grabbing a marker on a non-standard ice sheet.
+  const p=spot(sel),c=cmds[sel],ice=$('aid').checked?localIce(sel):{gain:1,yaw:0};
+  drag.start=new DOMPoint(e.clientX,e.clientY).matrixTransform(rink.getScreenCTM().inverse());
+  drag.q={x:p.x+c.d*Math.cos(c.a*rad),y:p.y+c.d*Math.sin(c.a*rad)};
+  drag.sign=I.move(b,p,c,ice,b.banks).banks?-1:1;
+});
+rink.addEventListener('pointermove',e=>{if(e.isPrimary)aimAt(e)});
+for(const type of ['pointerup','pointercancel','lostpointercapture'])rink.addEventListener(type,e=>{if(e.isPrimary)drag=false});
+function modal(lab) {
+ text('mtitle',lab?'机器人试打记录':'怎么玩');
+ if(lab) {
+  const rows=Object.entries(stats).map(([k,v],i)=>
+   `<tr><td>${['固定猜冰况','只推 50 cm','水平推满','选方向再推'][i]}</td>${v.map(t=>'<td>'+t.wins+'</td>').join('')}<td>${v.reduce((a,t)=>a+t.wins,0)}</td></tr>`).join('');
+  $('copy').innerHTML=`<p>每关各取 1,000 局，四种策略使用相同的 3,000 组随机局面。下表只统计<b>双壶都成功</b>的局数。</p>
+  <table><thead><tr><th>策略</th><th>开阔</th><th>绕礁</th><th>反弹</th><th>合计</th></tr></thead><tbody>${rows}</tbody></table>
+  <p>机器人用试推的方向和停点反推滑距倍数、推杆偏角。它在第二关先斜着推，同时测量和绕障，再分别计算两只壶的第二推。</p>
+  <p><strong>唯一的失手</strong> 出在第二关。B 壶预计偏差 33.08 cm，实际偏差 44.34 cm，比进圈线多了 1.34 cm。你可以接手 B 壶。A 壶的偏差固定为 12.47 cm，所以这局最高能拿 88 分。</p>
+  <p>这是本地二维仿真。程序没有读取冰况真值，没有使用示范数据，统计也不包含重试。</p>`;
+ } else {
+  $('copy').innerHTML=`<p><b>01　同步试推</b><br>蓝壶和橙壶处在两块叠放显示的冰面上，彼此不会碰撞。冰面的滑度不同，推杆各有偏角。第一推共用同一个角度和标准滑距，停下后不复位。</p>
+  <p><b>02　分开瞄准</b><br>点 A、B 分别调角度和滑距。也可以在冰面上按住拖动微调。向右为 0°，点角度的 − 往上调，+ 往下调。滑距是标准冰面上的距离，实际会乘上各自的倍数。黑短线表示出手方向，彩色虚线表示预计轨迹。</p>
+  <p><b>03　同时出手</b><br>预测只靠试推停点估算，读数按 8 cm 取整。让两只壶的中心都停在蓝色外圈或以内。碰到冰礁或越界就输。第三关终推时每只壶必须在黄边反弹一次。</p>
+  <p><strong>怎样得高分</strong>　两只壶都合格才有分。以偏差较大的那只为准，压线 60 分，两只都在正中是 100 分。可以重来练习，也可以让机器人试打当前局面。</p>`;
+ }
+ text('okay',lab?'接手救场局':'开始玩');
+ $('okay').onclick=()=>{$('modal').close();if(lab)setup(4)};
+ $('modal').showModal();
+}
+$('help').onclick=()=>modal(false);
+$('lab').onclick=()=>modal(true);
+$('close').onclick=()=>$('modal').close();
+$('modal').onclick=e=>{if(e.target===$('modal')){
+  const r=e.target.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();
+}};
+$('art').innerHTML=A.defs;
+setup();
+})();
+</script>
+</body></html>

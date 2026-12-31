@@ -1,0 +1,180 @@
+{
+  "sourceHashes": {
+    "engine.js": "043319cefafdca758f2bd8d531363e9b238fe19a836912afda72f892ef125067",
+    "coach.js": "45c08631b06cb65c7ef023b1ae6fab924f4f9c0f5d3591dd95a9c94c3ab32dc3",
+    "bench.js": "3292989f97fc7c0abc9fa325ea03321f6a712915537c8ee8cf1f130f6bc40125"
+  },
+  "sampleHash": "554d2bdebadaa3ab5b6fcd4b1fc96f9f61ae7ff449f509626473cbdb121ea227",
+  "results": {
+    "guess": [
+      {
+        "stage": 1,
+        "n": 1000,
+        "wins": 108,
+        "points": 7274,
+        "reasons": {
+          "side": 253,
+          "miss": 639
+        },
+        "firstFailure": [
+          1,
+          1920868466,
+          2803797207
+        ]
+      },
+      {
+        "stage": 2,
+        "n": 1000,
+        "wins": 39,
+        "points": 2652,
+        "reasons": {
+          "rock": 274,
+          "miss": 561,
+          "side": 126
+        },
+        "firstFailure": [
+          2,
+          1471694206,
+          2106483706
+        ]
+      },
+      {
+        "stage": 3,
+        "n": 1000,
+        "wins": 17,
+        "points": 1183,
+        "reasons": {
+          "rock": 336,
+          "miss": 511,
+          "bank": 122,
+          "side": 1,
+          "end": 13
+        },
+        "firstFailure": [
+          3,
+          3606066801,
+          1441207862
+        ]
+      }
+    ],
+    "short": [
+      {
+        "stage": 1,
+        "n": 1000,
+        "wins": 541,
+        "points": 37633,
+        "reasons": {
+          "miss": 459
+        },
+        "firstFailure": [
+          1,
+          2385586227,
+          208532693
+        ]
+      },
+      {
+        "stage": 2,
+        "n": 1000,
+        "wins": 46,
+        "points": 3165,
+        "reasons": {
+          "rock": 303,
+          "miss": 651
+        },
+        "firstFailure": [
+          2,
+          1471694206,
+          2106483706
+        ]
+      },
+      {
+        "stage": 3,
+        "n": 1000,
+        "wins": 76,
+        "points": 5246,
+        "reasons": {
+          "miss": 922,
+          "rock": 2
+        },
+        "firstFailure": [
+          3,
+          3606066801,
+          1441207862
+        ]
+      }
+    ],
+    "straight": [
+      {
+        "stage": 1,
+        "n": 1000,
+        "wins": 1000,
+        "points": 92195,
+        "reasons": {},
+        "firstFailure": null
+      },
+      {
+        "stage": 2,
+        "n": 1000,
+        "wins": 0,
+        "points": 0,
+        "reasons": {
+          "rock": 669,
+          "probe": 329,
+          "miss": 2
+        },
+        "firstFailure": [
+          2,
+          1471694206,
+          2106483706
+        ]
+      },
+      {
+        "stage": 3,
+        "n": 1000,
+        "wins": 343,
+        "points": 29459,
+        "reasons": {
+          "rock": 391,
+          "probe": 266
+        },
+        "firstFailure": [
+          3,
+          3606066801,
+          1441207862
+        ]
+      }
+    ],
+    "adaptive": [
+      {
+        "stage": 1,
+        "n": 1000,
+        "wins": 1000,
+        "points": 92049,
+        "reasons": {},
+        "firstFailure": null
+      },
+      {
+        "stage": 2,
+        "n": 1000,
+        "wins": 999,
+        "points": 84620,
+        "reasons": {
+          "miss": 1
+        },
+        "firstFailure": [
+          2,
+          684344655,
+          90616356
+        ]
+      },
+      {
+        "stage": 3,
+        "n": 1000,
+        "wins": 1000,
+        "points": 80854,
+        "reasons": {},
+        "firstFailure": null
+      }
+    ]
+  }
+}

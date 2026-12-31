@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>JEPA 4+1 · 双臂抗扰实验</title>
+<style>
+:root{--ink:#162425;--quiet:#606d6b;--a:#066d5a;--accent:#c9fc69;--paper:#f4f5ef;--edge:#d4dbd4;font-synthesis:none;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Inter","Avenir Next","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+button,input,select{font:inherit;color:inherit}
+button,select{border:0;background:none;cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0;white-space:nowrap}
+button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #df8a41;outline-offset:3px}
+a{color:var(--a);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:#0b4540}
+code,.mono{font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1480px;margin:0 auto;width:93.4%;padding:0 0 40px}
+header,nav,.tools,.transport,.numbers,.foot,.chips,.headtag,.rail{display:flex;align-items:center}
+header{height:67px;border-bottom:1px solid var(--edge);justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;letter-spacing:-.5px;font:800 20px/1 Arial,sans-serif}
+.logo{display:flex;width:28px;gap:3px;align-items:end;justify-content:center;transform:skew(-14deg)}
+.logo span{display:block;width:6px;background:var(--a);border-radius:1px;height:14px}
+.logo span:nth-child(2){height:24px}.logo span:nth-child(3){height:19px}
+.headtag{gap:23px;font-size:12px;color:var(--quiet)}
+.headtag a{color:var(--ink)}
+.headtag .mono{font-size:12px;letter-spacing:.04em}
+.eyedot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:var(--a)}
+.intro{display:flex;align-items:end;justify-content:space-between;gap:20px;padding:22px 0 17px}
+h1{margin:0;font-size:clamp(25px,2.4vw,37px);letter-spacing:-.04em;font-weight:710;line-height:1.35}
+.intro p{color:var(--quiet);font-size:14px;line-height:1.65;margin:6px 0 0;max-width:830px}
+.numbers{gap:25px;padding-bottom:3px}
+.num{border-left:1px solid var(--edge);padding-left:22px}
+.num b{font:600 23px/1.25 'SFMono-Regular',Consolas,monospace;white-space:nowrap;letter-spacing:-1px}
+.num small{display:block;font-size:11px;color:var(--quiet);margin-top:4px;white-space:nowrap}
+nav{gap:18px;justify-content:space-between;margin:6px 0 13px;min-height:40px}
+.mode{flex-shrink:0;display:inline-flex;border:1px solid #cbd4cb;border-radius:9px;gap:1px;padding:3px}
+.mode button{font-size:13px;padding:6px 13px;line-height:1.4;border-radius:6px}
+button[aria-pressed=true]{background:var(--ink);color:white}
+.mode button:hover:not([aria-pressed=true]),.chips button:hover:not([aria-pressed=true]){background:#dfebe4}
+.chips{gap:8px;flex-wrap:wrap;justify-content:end}
+.chips button{display:flex;font-size:13px;color:#354542;border-radius:20px;padding:6px 13px;border:1px solid #d2dad4}
+.chips button span{font:12px monospace;opacity:.75;margin-right:0}
+.chips button[aria-pressed=true]{background:#ddefe3;color:#005e4d;border-color:#99cbb8;font-weight:600}
+#player{border-radius:17px;background:#101d20;overflow:hidden;box-shadow:0 5px 14px rgba(26,46,44,.08)}
+.stage{width:100%;height:clamp(392px,53vh,665px);position:relative;isolation:isolate;overflow:hidden;background:#253942}
+#canvas{display:block;height:100%;width:100%;cursor:grab;touch-action:none}
+#canvas:active{cursor:grabbing}
+.layer{position:absolute;inset:0;pointer-events:none;display:grid}
+.layer.split{grid-template-columns:1fr 1fr}
+.panel{position:relative;min-width:0}
+.split .panel+.panel{border-left:2px solid #edf4ee}
+.id,.tag{position:absolute;display:flex;align-items:center;gap:8px;color:white;font-size:13px;line-height:1.3;background:#142329e6;border:1px solid #f3fcff22;backdrop-filter:blur(9px)}
+.id{top:16px;left:17px;border-radius:7px;padding:9px 12px}
+.id i{width:8px;height:8px;border-radius:2px;background:#ff9269}
+.id.ours i{background:var(--accent)}
+.id .mono{color:#bbcecd;font-size:12px;padding-left:4px}
+.tag{left:17px;bottom:14px;border-radius:6px;padding:7px 10px;max-width:90%}
+.tag.access{background:#bbf569;color:#0e3628;font-weight:600}
+.tag.fail{background:#ffac89;color:#4b2214;font-weight:600}
+.tag .mono{font-size:12px}
+.tools{gap:3px;position:absolute;right:16px;top:16px;background:#142329e8;border:1px solid #f3fcff22;color:#d3dedc;border-radius:8px;padding:3px}
+.tools button{padding:6px 10px;font-size:12px;line-height:1.4;border-radius:5px}
+.tools button[aria-pressed=true]{background:#f6f8ee;color:#19302e}
+.tools button:hover:not([aria-pressed=true]){background:#ffffff2b}
+#loading{position:absolute;inset:0;color:#e6eee6;display:grid;place-items:center;background:#193038;padding:1.6rem;text-align:center;z-index:5}
+#loading[hidden],*[hidden]{display:none!important}
+.transport{padding:14px 18px;gap:15px;color:#eef3eb}
+.transport button{border-radius:7px;height:33px;min-width:29px}
+.transport button:hover{background:#ffffff1f}
+#play{height:38px;width:38px;border-radius:50%;flex-shrink:0;background:var(--accent);color:#19302e}
+#play:hover{background:#d9ff98}
+svg{height:19px;width:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#time{white-space:nowrap;color:#b6cbc7;font-size:12px}
+#time b{font-size:14px;color:white;font-weight:500}
+.rail{flex:1;position:relative;height:32px}
+#bar{-webkit-appearance:none;appearance:none;width:100%;height:4px;background:linear-gradient(to right,var(--accent) 0 var(--at,0%),#466062 var(--at,0%) 100%);border-radius:4px;position:absolute;inset:14px 0;margin:0;cursor:pointer;z-index:1}
+#bar::-webkit-slider-thumb{appearance:none;background:white;height:13px;width:13px;border-radius:50%}
+#bar::-moz-range-thumb{background:white;height:13px;width:13px;border:0;border-radius:50%}
+.mark{position:absolute;bottom:0;width:2px;height:9px;background:#fb946c;pointer-events:none}
+.mark.action{background:#b9ed71}
+#speed{padding:4px 3px;color:#eef8f7;background:#203035;border:1px solid #415559;border-radius:6px;min-width:55px;font-size:13px}
+#jump{font-size:12px;display:flex;gap:8px}
+#jump:before{content:'';width:6px;height:6px;border-radius:50%;background:#fb946c}
+.foot{font-size:12px;color:var(--quiet);justify-content:space-between;gap:8px;margin:11px 1px 26px}
+.foot div{min-width:0}
+#seed{overflow-wrap:anywhere}
+.details{border-top:1px solid var(--edge);padding:21px 0;display:grid;grid-template-columns:1.2fr 1fr;gap:44px}
+.details h2{margin:0 0 10px;font-size:18px}
+.details p{font-size:14px;line-height:1.75;margin:0 0 10px;color:#425450}
+.details .links{display:flex;gap:16px;font-size:13px;flex-wrap:wrap}
+#moments{display:flex;gap:7px;flex-wrap:wrap;margin:4px 0 13px}
+#moments button{font-size:12px;line-height:1.5;background:#e6ede5;color:#075645;padding:5px 9px;border-radius:5px}
+#moments button:hover{background:#d6e7d0}
+#moments span{font-size:11px;opacity:.84}
+#experiment p{margin:12px 0 0;font-size:13px}
+#experiment thead th{font-weight:500}
+#experiment tr:last-child{color:inherit}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{padding:7px 3px;text-align:right;border-bottom:1px solid #dbe1db;font-variant-numeric:tabular-nums}
+td:first-child,th:first-child{text-align:left}
+th{font-weight:500;color:var(--quiet);font-size:12px}
+details{font-size:12px;color:var(--quiet);padding:12px 0;border-top:1px solid var(--edge);overflow-wrap:anywhere}
+.downloads{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;padding:22px 0;border-top:1px solid var(--edge)}
+.downloads p{color:var(--quiet);font-size:13px;margin:5px 0 0}
+.downloads a{background:#e1ebe4;display:inline-block;color:var(--a);line-height:1.3;font-weight:600;padding:10px 13px;border-radius:7px;font-size:13px;text-decoration:none}
+.downloads a+a{margin-left:8px;color:white;background:#056853}
+.downloads a:hover{filter:brightness(.93)}
+summary{cursor:pointer}pre{white-space:pre-wrap;font-size:11px;max-height:300px;overflow:auto}
+#player:fullscreen{display:flex;flex-direction:column;border-radius:0}
+#player:fullscreen .stage{flex:auto;height:auto}
+@media(max-width:1030px){
+ .headtag .mono,.numbers .num:first-child{display:none}
+ .tools{top:initial;bottom:13px}.id{font-size:12px}
+ .chips{gap:5px}.chips button{font-size:12px;padding:5px 9px}
+ .mode button{padding:6px 9px}
+ .intro p{max-width:620px}.num{padding-left:16px}.numbers{gap:16px}
+}
+@media(max-width:800px){
+ .headtag{gap:10px}.numbers,.headtag a{display:none}
+ nav{flex-direction:column;align-items:flex-start;gap:11px}
+ .chips{justify-content:start;max-width:100%}
+ .chips button{padding:6px 9px}
+ .chips button span{display:none}
+ .layer.split{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+ .split .panel+.panel{border-left:0;border-top:2px solid #ebeee8}
+ .stage{height:clamp(320px,55vh,490px)}.stage.pair{height:clamp(480px,68vh,735px)}
+ .transport{gap:10px;padding:12px;flex-wrap:wrap}
+ .rail{order:-1;flex-basis:100%;height:22px}
+ #bar{inset:6px 0}.mark{height:7px}
+ .tools{right:8px;bottom:9px;gap:1px}.tools button{padding:4px 6px;font-size:11px}
+ .tag{left:10px;bottom:10px;font-size:11px;padding:5px 8px}
+ .id{left:9px;top:9px;padding:6px 8px;font-size:12px}.id .mono{font-size:10px}
+ .wrap{width:94.5%}header{height:54px}.brand{font-size:18px}
+ .intro{padding:16px 0 10px}.intro p{font-size:13px}
+ .details{grid-template-columns:1fr;gap:18px}.foot{font-size:11px;align-items:start;flex-direction:column;margin-bottom:18px}
+ #time{margin-right:auto}#play{height:35px;width:35px}.transport #reset{min-width:18px}
+}
+@media(max-width:460px){
+ #jump{display:none}.tag .mono{display:none}
+ .chips{gap:4px}.chips button{font-size:11.5px;padding:6px 7px}
+ .headtag{font-size:11px}.id{font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="logo" aria-hidden="true"><span></span><span></span><span></span></div>JEPA <span>4+1</span></div>
+ <div class="headtag"><span class="mono">PiPER × 2 &nbsp; / &nbsp; MuJoCo 4.2</span><a href="https://x.com/Trinkle23897/status/2137792253796175998" target="_blank" rel="noreferrer">挑战原帖 ↗</a><span><i class="eyedot"></i>离线仿真回放</span></div>
+</header>
+<section class="intro">
+ <div><h1 id="title">把够不到的 J 拨回来</h1><p id="description">同一个开局，两套策略。观察机械臂如何在外力干扰后重新抓取。</p></div>
+ <div class="numbers"><div class="num"><b>4,897 B</b><small>新版策略源码</small></div><div class="num"><b id="metric">252.49 mm</b><small id="metricLabel">受推后位移</small></div><div class="num"><b id="outcome">26.76 s</b><small id="outcomeLabel">新版完成用时</small></div></div>
+</section>
+<nav aria-label="选择回放">
+ <div class="mode" aria-label="回放分组"><button id="stress" aria-pressed="true">抗扰对照</button><button id="primary" aria-pressed="false">五项任务</button><button id="miss" aria-pressed="false">失败复盘</button></div>
+ <div class="chips" id="clips"></div>
+</nav>
+<section id="player">
+ <div class="stage pair">
+  <canvas id="canvas" aria-label="双臂机器人仿真，可拖动调整角度，滚轮缩放"></canvas>
+  <div class="layer" id="overlay"></div>
+  <div class="tools" aria-label="切换视角">
+   <button data-view="home" aria-pressed="true">全景</button>
+   <button data-view="top" aria-pressed="false">俯视</button>
+   <button data-view="close" aria-pressed="false">近景</button>
+  </div>
+  <div id="loading">正在载入机械臂与轨迹…</div>
+ </div>
+ <div class="transport">
+  <button id="play" aria-label="播放"></button>
+  <button id="reset" aria-label="从头播放" title="从头播放"><svg viewBox="0 0 24 24"><path d="M4 11a8.5 8.5 0 1 1 2.5 7M4 5v6h6"/></svg></button>
+  <div class="mono" id="time"></div>
+  <div class="rail"><input id="bar" type="range" min="0" max="1000" value="0" step="1" aria-label="仿真时间"></div>
+  <button id="jump">跳到扰动</button>
+  <select id="speed" aria-label="播放速度" title="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option></select>
+  <button id="screen" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
+ </div>
+</section>
+<div class="foot"><div id="seed"></div><div>拖动画面旋转，滚轮缩放。空格暂停，方向键逐秒查看。</div></div>
+<section class="details">
+ <div><h2 id="subtitle">观察这一局</h2><p id="note"></p><div id="moments"></div><p>策略读取仿真位姿、关节状态、任务和目标，不依赖神经网络或示范数据。仿真以 500 Hz 运行，回放以 50 Hz 采样。画面中的网格、颜色和魔方贴纸只用于展示。</p>
+  <div class="links"><a href="https://trinkle23897.github.io/beating-neural-nets/#zh" target="_blank" rel="noreferrer">翁家翌的文章 ↗</a><a href="https://github.com/copula-lab/intact-zero-hl/tree/220c9d79ebeed0d71e7586128f36a83a58465a45" target="_blank" rel="noreferrer">上游环境与原策略 ↗</a><a href="https://github.com/xbsheng/heuristic-learning-robustness-audit" target="_blank" rel="noreferrer">推力审计 ↗</a></div>
+ </div>
+ <div><h2 id="scoresTitle">本局记录</h2><table id="scores"></table></div>
+</section>
+<section id="experiment" class="details" hidden>
+ <div><h2>五项测试的通过局数</h2><table id="primaryRows"></table><p id="primaryText"></p></div>
+ <div><h2>另测双倍推力</h2><table id="stressRows"></table><p id="stressText"></p></div>
+</section>
+<div class="downloads" hidden id="downloads">
+ <div><strong>离线复测</strong><p>复测包包含两版策略、仿真环境、评分器、开局清单和逐局记录。</p></div>
+ <div><a download="policy.py" id="source">策略源码 ↓</a><a download="jepa-evaluation.zip" id="bundle">复测包 ↓</a></div>
+</div>
+<details><summary>实验边界、源码校验值与许可</summary><p>这是在社区重建环境中进行的接触物理仿真。视频和交互回放均不代表真机效果，结果未获主办方独立复核。开发回放是刻意选取的例子，留出回放选各任务偏移组第一局及反向加力下首个共同失败和首个退步。通过率采用完整记录。场景、评分器和原策略来自 Copula Lab，夹爪按仿真接触垫建模，机械臂外观来自 MuJoCo Menagerie 的 AgileX PiPER 模型。改进策略沿用原策略的常规抓放与控制。渲染网格做过轻量化处理。</p><p id="digest"></p><pre>__LICENSES__</pre></details>
+</div>
+<script id="data" type="application/octet-stream">__DATA__</script>
+<script>__APP__</script>
+</body>
+</html>

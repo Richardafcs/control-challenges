@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f34">
+<title>双生冰壶 · Twin Ice</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3.1 3.1 0 1 1 4 3c-.8.3-1 .8-1 1.8M12 17h.02"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4.7c0-.8.9-1.3 1.6-.9l12.1 7.4a1 1 0 0 1 0 1.7L7.6 20.2c-.7.4-1.6-.1-1.6-.9Z"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 5v6h6M3.4 10.6A9 9 0 1 1 5 18"/></symbol>
+  <symbol id="i-change" viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3.3-1.2 5-3.4M14 9c1.6-2.1 2.9-3 5-3h2m-3-3 3 3-3 3"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><path d="M8 5.5h8c3.2 0 5 2 5 5v5c0 2.5-1.8 4.5-4 4.5H7a4.5 4.5 0 0 1-4-4.5v-5C3 7.5 4.8 5.5 8 5.5ZM12 5V2m-4 9v3m8-3v3M1 11v3m22-3v3"/></symbol>
+  <symbol id="i-aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M2 12h5m10 0h5M12 2v5m0 10v5"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><path d="M2 12h20m-3-3 3 3-3 3M5 9l-3 3 3 3m7-13v20m-3-3 3 3 3-3M9 5l3-3 3 3"/></symbol>
+  <symbol id="i-ice" viewBox="0 0 24 24"><path d="M12 1.5v21M3 6.75l18 10.5M3 17.25l18-10.5M9 3l3 3 3-3m-6 18 3-3 3 3M3 10l4-1-1-4m12 14-1-4 4-1M3 14l4 1-1 4M18 5l-1 4 4 1"/></symbol>
+ </defs>
+</svg>
+<div class="sky" aria-hidden="true"><!--SKY--></div>
+<main>
+ <header>
+   <div class="brand">
+     <svg class="logo" viewBox="0 0 82 74" fill="none" aria-hidden="true">
+       <g transform="rotate(-16 38 39)">
+         <path d="M18 16h24c6 0 12 6 12 12s-6 11-12 11H18a12 12 0 0 1 0-23Z" fill="#72f0df"/>
+         <path d="M7 27q1 8 11 8h24q7 0 11-6" stroke="#169caa" stroke-width="5"/>
+         <path d="M17 9h18q6 0 6 8l-1 3H26l1-7H17Z" stroke="#72f0df" stroke-width="3.5" stroke-linejoin="round"/>
+         <path d="M12 44h13M4 51h14M48 12h16m-4 7h14" stroke="#d6fbff" stroke-width="3.4" stroke-linecap="round"/>
+         <path d="M38 43h25c6 0 12 5 12 11s-6 12-12 12H38a12 12 0 0 1 0-23Z" fill="#ff9969" stroke="#0a263b" stroke-width="3.6"/>
+         <path d="M28 55q2 8 11 8h23q9 0 11-7" stroke="#e06444" stroke-width="4"/>
+         <path d="M36 36h20q6 0 6 8l-1 3H47l1-7H36Z" stroke="#0d2c43" stroke-width="8" stroke-linejoin="round"/>
+         <path d="M36 36h20q6 0 6 8l-1 3H47l1-7H36Z" stroke="#ff9969" stroke-width="3.5" stroke-linejoin="round"/>
+       </g>
+     </svg>
+     <div><h1>双生冰壶</h1><div class="kicker">TWIN ICE</div></div>
+   </div>
+   <p class="subtitle">同一推，两条轨迹。<br><b>两只壶都进圈，才算赢。</b></p>
+   <div class="headerBtns">
+     <button class="glass" id="help"><svg><use href="#i-help"/></svg>玩法说明</button>
+     <button class="glass" id="demo"><svg><use href="#i-bot"/></svg>机器人试打</button>
+   </div>
+ </header>
+ <div class="navrow">
+   <nav aria-label="选择关卡">
+    <button data-level="1" aria-pressed="true"><span>01</span>开阔冰面</button>
+    <button data-level="2" aria-pressed="false"><span>02</span>绕过冰礁</button>
+    <button data-level="3" aria-pressed="false"><span>03</span>借边反弹</button>
+    <button data-level="4" id="save" aria-pressed="false"><svg><use href="#i-flag"/></svg>救场挑战</button>
+   </nav>
+   <div class="roundBtns"><span id="seed"></span><button id="new" aria-label="换一局"><svg><use href="#i-change"/></svg>换一局</button></div>
+ </div>
+ <section class="game" aria-label="双生冰壶游戏">
+  <div class="arena">
+   <div class="arenaTop">
+     <div class="require"><svg><use href="#i-aim"/></svg><strong id="objective"></strong></div>
+     <button id="retry"><svg><use href="#i-reset"/></svg>重来</button>
+   </div>
+   <div class="rinkwrap">
+    <svg id="rink" viewBox="-24 -24 1048 472" role="img" aria-label="冰壶赛场，左边发球，右边是靶圈。可以拖动瞄准，也可以使用下方滑杆。">
+     <defs id="art"></defs><g id="surface"></g><g id="paths"></g><g id="stones"></g>
+    </svg>
+    <div id="announce" hidden></div>
+   </div>
+   <div class="arenaBottom">
+    <div class="legend"><b class="a">A</b>蓝壶 <b class="b">B</b>橙壶</div>
+    <div class="tip"><svg><use href="#i-move"/></svg><span id="dragTip"></span></div>
+   </div>
+  </div>
+  <aside id="panel">
+    <div class="progress"><span data-step="0">同步试推</span><i></i><span data-step="1">分开瞄准</span><i></i><span data-step="2">结算</span></div>
+    <div id="controls">
+     <div id="intro" aria-live="polite"><h2 id="heading"></h2><p id="guide"></p></div>
+     <div id="twins" hidden>
+       <button id="blue" class="twin"><b class="a">A</b><span></span></button>
+       <button id="orange" class="twin"><b class="b">B</b><span></span></button>
+     </div>
+     <div class="param">
+       <div><label for="angle">出手角度</label><output id="av" for="angle"></output></div>
+       <div class="range"><button data-adjust="a-" aria-label="角度减小半度">−</button><input type="range" id="angle" min="-76" max="76" step="0.1" value="0"><button data-adjust="a+" aria-label="角度增加半度">+</button></div>
+     </div>
+     <div class="param">
+       <div><label for="length">标准滑距</label><output id="dv" for="length"></output></div>
+       <div class="range"><button data-adjust="d-" aria-label="滑距减小一厘米">−</button><input type="range" id="length" min="0" max="260" step="1" value="220"><button data-adjust="d+" aria-label="滑距增加一厘米">+</button></div>
+     </div>
+     <div id="assist"><span id="hint"></span><label id="aidWrap" hidden><input type="checkbox" id="aid" checked><i></i>预测线</label></div>
+    </div>
+    <div id="outcome" aria-live="polite" hidden></div>
+    <button id="go" class="go"><span></span><svg><use href="#i-right"/></svg></button>
+    <button id="replay" hidden><svg><use href="#i-play"/></svg>回放这一局</button>
+  </aside>
+ </section>
+ <footer>
+   <div><svg><use href="#i-ice"/></svg><span id="note"></span></div>
+   <button id="lab">查看机器人战绩 <svg><use href="#i-right"/></svg></button>
+ </footer>
+</main>
+<dialog id="modal" aria-labelledby="mtitle">
+ <div class="modalhead"><h2 id="mtitle"></h2><button id="close" aria-label="关闭"><svg><use href="#i-cross"/></svg></button></div>
+ <div id="copy"></div>
+ <button id="okay" class="go">明白了</button>
+</dialog>
+<noscript>请用支持 JavaScript 的浏览器打开这个离线文件。</noscript>
+<script>/*ENGINE*/</script>
+<script>/*COACH*/</script>
+<script>/*ART*/</script>
+<script>/*GAME*/</script>
+</body></html>

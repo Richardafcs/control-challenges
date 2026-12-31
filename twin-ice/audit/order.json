@@ -1,0 +1,28 @@
+{
+  "initial": {
+    "n": 20000,
+    "original": 19992,
+    "reversed": 13054,
+    "geoOriginal": 19992,
+    "geoReversed": 19992,
+    "changedFirst": 9672,
+    "lost": 6939,
+    "gained": 1,
+    "rockLoss": 6927,
+    "otherLoss": 12,
+    "invarianceErrors": 0
+  },
+  "holdout": {
+    "n": 20000,
+    "original": 19996,
+    "reversed": 13146,
+    "geoOriginal": 19996,
+    "geoReversed": 19996,
+    "changedFirst": 9579,
+    "lost": 6851,
+    "gained": 1,
+    "rockLoss": 6842,
+    "otherLoss": 9,
+    "invarianceErrors": 0
+  }
+}

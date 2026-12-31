@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双生冰壶 · 泛化检验</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--sky:#70e7f2;--dim:#b0cbdb;--gold:#ffdd82;--pass:#7cf1cb;--lose:#ff9978}
+body{margin:0;background:radial-gradient(ellipse 90% 55% at 45% 0,#153f59,transparent),#081d30;color:#f4fcff;font:15px/1.7 'PingFang SC','Microsoft Yahei','Noto Sans CJK SC',system-ui,sans-serif}
+main{width:min(1220px,93vw);margin:auto;padding:34px 0 50px}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,40px);line-height:1.35;letter-spacing:.015em}h2{font-size:21px}
+p{color:var(--dim)}.top{color:var(--sky);font-size:13px;font-weight:800;letter-spacing:.1em;margin-bottom:10px}
+.top span{font:italic 900 14px Arial,sans-serif;letter-spacing:.27em;margin-right:15px}
+.intro{margin:9px 0 19px}
+.tools,nav,.line,.legend,.head,.row{display:flex;align-items:center;gap:10px}
+.tools,.line,.head{justify-content:space-between}
+button{font:inherit;font-weight:650;font-size:14px;border:none;border-radius:10px;color:#c6e0ef;background:transparent;cursor:pointer;padding:8px 14px}
+button:hover{color:white;background:#225069}button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button[aria-pressed=true]{background:#ccf8fa;color:#0c3042}
+nav{background:#092339;border:1px solid #35576e;border-radius:14px;padding:4px;gap:4px}
+#next{border:1px solid #557488;font-weight:500}
+#page{font-variant-numeric:tabular-nums;color:var(--dim);font-size:13px}
+.legend{font-size:13px;gap:18px}
+.boards,.bars{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:15px 0 12px}
+article{background:#12334c;border:1px solid #385b72;border-radius:20px;padding:15px 16px}
+.line{padding:0 3px;margin-bottom:11px}
+.line b{font-size:17px}.pass,.fail{font-size:14px;font-weight:700;border-radius:10px;padding:3px 10px}
+.pass{color:var(--pass);background:#154952}.fail{color:var(--lose);background:#462f38}
+.rink{width:100%;height:auto;display:block}
+.rink .targetTitle{display:none}
+article p{display:flex;justify-content:space-between;color:#c6e0ed;font-size:13px;margin:10px 3px 0}
+article strong{font-size:15px;color:white}.legend b{color:var(--gold)}
+mark{background:transparent;color:var(--gold);font-weight:bold}
+#why{border-left:3px solid var(--gold);color:#e4f0f6;padding:3px 13px;margin:17px 0 9px}
+#meta{font-size:13px}.spacer{padding:0 5px}
+section{margin-top:28px;border-top:1px solid #36556b;padding-top:22px}
+section p{font-size:14px;margin:9px 0}
+.bars{margin-top:18px;gap:24px}
+.bar{background:#25435a;border-radius:4px;overflow:hidden;height:13px}
+.bar i{display:block;height:100%;background:var(--sky);border-radius:4px;transition:width .24s}
+#late{background:var(--lose)}
+.head em{font-size:22px;font-style:normal;font-weight:800;color:white;font-variant-numeric:tabular-nums}
+.head{color:#cde3ee;margin:0 0 7px;font-size:14px}
+footer{margin-top:26px;color:#91aec1;font-size:13px}
+@media(max-width:780px){main{padding-top:22px}body{font-size:14px}.boards{grid-template-columns:1fr;gap:12px;margin:10px 0}.tools{flex-wrap:wrap;gap:8px}.head{gap:5px}.head em{font-size:18px}.legend{gap:8px;font-size:12px}article{padding:11px;border-radius:14px}.line{margin-bottom:6px}.line b{font-size:15px}.pass,.fail{font-size:12px}article p{margin-top:5px;font-size:12px}article strong{font-size:13px}button{padding:6px 9px;font-size:13px}h2{font-size:18px}.bars{grid-template-columns:1fr;gap:10px}.intro{margin:7px 0 12px}#labels{width:100%;justify-content:space-between}nav#methods{width:100%}nav#methods button{flex:auto}#next{padding:4px 9px}#why{font-size:13px}.stack{flex-direction:column;align-items:start}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs id="art"></defs></svg>
+<main>
+<div id="example">
+<div class="top"><span>TWIN ICE</span>双生冰壶　/　泛化检验</div>
+<h1>两块冰礁都没动，为什么撞了？</h1>
+<p class="intro">同一局，冰况和目标完全相同。「列表倒序」只调换了两块冰礁在输入列表里的顺序。图中黄色数字标出列表次序。</p>
+<div class="tools">
+<nav id="methods" aria-label="试推选法">
+ <button id="original" aria-pressed="true">原版 · 看第一块</button><button id="fixed" aria-pressed="false">对照 · 看哪块靠边</button>
+</nav>
+<div class="legend" id="labels"><span id="page"></span><button id="next">下一个反例　→</button></div>
+</div>
+<div class="boards"><article id="left"></article><article id="right"></article></div>
+<p id="why" aria-live="polite"></p>
+<p id="meta"></p>
+</div>
+<section>
+<div class="tools stack"><h2>同样的变化，发生在试推前还是试推后？</h2>
+<nav id="shifts" aria-label="滑距倍数的变化幅度"></nav></div>
+<p>每组 60,000 局，两只壶各自随机增减指定比例。两组最终的滑距倍数逐局相同，只有前一组可以在试推时测到变化。</p>
+<div class="bars" aria-live="polite">
+<div><div class="head">试推前已变化<em id="before"></em></div><div class="bar"><i id="early"></i></div></div>
+<div><div class="head">试推后才变化<em id="after"></em></div><div class="bar"><i id="late"></i></div></div>
+</div><p id="gap"></p>
+</section>
+<footer>上方按抽样顺序展示最早的八个由成功转为失败的例子。通过率使用全部适用样本。所有结果仅限本地二维仿真。</footer>
+</main>
+<script>
+'use strict';
+const Ice={dist:(p,q)=>Math.hypot(p.x-q.x,p.y-q.y),clamp:(x,a,b)=>Math.max(a,Math.min(b,x)),rad:Math.PI/180};
+</script>
+<script>'use strict';
+const Art = (() => {
+ const colors=['#007eaf','#df512f'],light=['#16c8ed','#ff7846'];
+ const pt=p=>p.x+','+p.y;
+ const group=(p,content)=>`<g transform="translate(${p.x} ${p.y})">${content}</g>`;
+ const circle=(p,r,fill,opts='')=>`<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${fill}" ${opts}/>`;
+ const line=(a,b,color,width=2,dash='')=>`<path d="M${pt(a)}L${pt(b)}" fill="none" stroke="${color}" stroke-width="${width}" stroke-dasharray="${dash||'none'}" stroke-linecap="round"/>`;
+ const dot=(r,fill,opts)=>circle({x:0,y:0},r,fill,opts);
+ const text=(x,y,str,size,fill,bold=700)=>`<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" font-weight="${bold}" text-anchor="middle">${str}</text>`;
+ const defs=`
+ <linearGradient id="steel" x2="0" y2="1">
+  <stop stop-color="#b4d5e1"/><stop offset=".45" stop-color="#e0f5f8"/><stop offset="1" stop-color="#8fbcce"/>
+ </linearGradient>
+ <linearGradient id="rail" x2=".1" y2="1">
+   <stop stop-color="#30566f"/><stop offset="1" stop-color="#6288a1"/>
+ </linearGradient>
+ <linearGradient id="ice" x1=".22" y1="0" x2=".65" y2="1">
+  <stop stop-color="#bfe2f1"/><stop offset=".32" stop-color="#e0f6fa"/><stop offset=".68" stop-color="#d2eef5"/><stop offset="1" stop-color="#acd5e8"/>
+ </linearGradient>
+ <linearGradient id="rim" x2="0" y2="1">
+  <stop stop-color="#4e7688" stop-opacity=".36"/><stop offset=".06" stop-color="#7fbed6" stop-opacity="0"/>
+  <stop offset=".92" stop-color="#c6f7ff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/>
+ </linearGradient>
+ <radialGradient id="cone" cx=".04" cy=".5" r="1">
+  <stop stop-color="#177fa7" stop-opacity=".27"/><stop offset="1" stop-color="#318fc0" stop-opacity=".06"/>
+ </radialGradient>
+ <radialGradient id="puck" cx=".4" cy=".28" r=".72">
+   <stop stop-color="white"/><stop offset=".6" stop-color="#f6fbfd"/><stop offset=".9" stop-color="#9fbccd"/><stop offset="1" stop-color="#143b56"/>
+ </radialGradient>
+ <linearGradient id="duo" x1=".5" y1="0" x2=".5" y2="1"><stop stop-color="#00b8ed"/><stop offset=".5" stop-color="#0670a7"/><stop offset=".5" stop-color="#fa7943"/><stop offset="1" stop-color="#ffac6f"/></linearGradient>
+ <pattern id="grid" x="0" y="12" width="50" height="50" patternUnits="userSpaceOnUse">
+  <path d="M0 0H50V50" stroke="#498bb2" stroke-opacity=".13" fill="none" stroke-width="1"/>
+  <circle cx="0" cy="0" r="2" fill="#5c9dc4" opacity=".26"/>
+ </pattern>
+ <pattern id="pad" width="32" height="18" patternUnits="userSpaceOnUse">
+  <path d="M0 0h28l-6 18H-6Z" fill="#f8ce5a"/>
+ </pattern>
+ <clipPath id="sheet"><rect width="1000" height="424" rx="14"/></clipPath>
+ <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>`;
+
+ function fixed() {
+  let seed=1709;
+  const rand=()=>((seed=(seed*16807)%2147483647)/2147483647);
+  let scratches='';
+  for(let i=0;i<570;i++){
+    const x=rand()*1000|0,y=rand()*424|0,dx=Math.round((rand()-.5)*200),dy=Math.round((rand()-.5)*87);
+    scratches+=`M${x} ${y}q${dx*.5} ${dy*.6} ${dx} ${dy}`;
+  }
+  let ruler='',bolts='';
+  for(let i=0;i<99;i++) {
+    const x=10+i*10,l=x%100===0?14:x%50===0?9:5;
+    ruler+=`M${x} 3v${l}M${x} 421v-${l}`;
+  }
+  for(let i=0;i<=9;i++) {
+    for(const y of [-10,434])bolts+=group({x:50+100*i,y},dot(3.3,'#476c83')+dot(1.6,'#d4f3fa'));
+    if(i>0)bolts+=text(i*100,32,i+' m',11,'#53869e',500);
+  }
+  let badge='';
+  for(let i=0;i<6;i++)badge+=`<path d="M0-8V-41M-10-34 0-24 10-34" stroke="#6aabc4" stroke-width="5" fill="none" transform="rotate(${i*60})"/>`;
+  return `
+    <rect x="-22" y="-16" width="1044" height="462" rx="35" fill="#071d31"/>
+    <rect x="-21" y="-21" width="1042" height="464" rx="33" fill="url(#rail)" stroke="#071f33" stroke-width="2"/>
+    <rect x="-18" y="-18" width="1036" height="459" rx="30" fill="url(#steel)" stroke="#daedf5" stroke-width="2"/>
+    <rect x="-5" y="-5" width="1010" height="434" rx="18" fill="#3c7089"/>
+    <g clip-path="url(#sheet)">
+     <rect width="1000" height="424" fill="url(#ice)"/>
+     <path opacity=".18" fill="#fff" d="M50 424 333 0h113L152 424Zm143 0L475 0h22L225 424ZM604 424 900 0h105L707 424Z"/>
+     <path d="${scratches}" fill="none" stroke="#fff" stroke-width="1.4" opacity=".36"/>
+     <rect width="1000" height="424" fill="url(#grid)"/>
+     <path d="M65 0V424M929 0V424" stroke="#2c88b2" stroke-opacity=".32" stroke-width="6"/>
+     <path d="M207 0V424M763 0V424" stroke="#258abe" stroke-opacity=".29" stroke-width="4"/>
+     <path d="M500 0V154M500 270V424" stroke="#cd6277" stroke-width="3" opacity=".5"/>
+     <g opacity=".31" transform="translate(500 212)">
+      ${dot(58,'none','stroke="#7baec0" stroke-width="2"')}
+      ${dot(52,'none','stroke="#7baec0" stroke-width="1.2" stroke-dasharray="4 4"')}
+      ${badge}
+     </g>
+     <path d="M0 212H1000" stroke="#4389a4" opacity=".43" stroke-width="1.4" stroke-dasharray="6 6"/>
+     <rect width="1000" height="424" fill="url(#rim)"/>
+     <path d="${ruler}" stroke="#618fa5" opacity=".62" stroke-width="1.5"/>
+    </g>
+    ${bolts}
+    <g fill="#6194ad">
+     <path d="M-18 75h13v45h-13ZM-18 304h13v45h-13ZM1005 75h13v45h-13ZM1005 304h13v45h-13Z"/>
+    </g>`;
+ }
+ const plate=fixed();
+
+ function rock(o) {
+  return group(o,`<g transform="scale(${o.r/50})">
+    <ellipse cx="2" cy="8" rx="51" ry="49" fill="#154666" filter="url(#soft)" opacity=".4"/>
+    ${dot(50,'#275675','stroke="#173e56" stroke-width="2"')}
+    <path d="M-45-19-21-42 9-48 33-34 46-11 45 14 25 34-3 40-32 33-48 10Z" fill="#438bad"/>
+    <path d="M-32 33-27 5 6-4 25 34-3 40ZM45 14 6-4 33-34 46-11Z" fill="#377399"/>
+    <path d="M-27 5-21-42 9-48 33-34 6-4Z" fill="#9ddeef"/>
+    <path d="M-48 10-45-19-21-42-27 5ZM-21-42 9-48 21-38-4-20-27 5Z" fill="#cff9ff"/>
+    <path d="M-45-19-21-42 7-48M-21-42-4-20 6-4 45 14M-27 5 6-4 33-34" fill="none" stroke="#eafeff" stroke-width="2" opacity=".75"/>
+    <path d="M-16-13-9-23 9-24 4-19-3-14Z" fill="#fff" opacity=".65"/>
+  </g>`);
+ }
+ function board(b) {
+  const r=b.radius;
+  let target=dot(r+16,'none','stroke="#247a9e" opacity=".61" stroke-dasharray="3 5" stroke-width="2"');
+  target+=dot(r+2.8,'#fff')+dot(r,'#2379b4')+dot(r*.72,'#f5fcfc')+
+    dot(r*.48,'#ee5747')+dot(r*.22,'#f6fbfb')+dot(3.1,'#225075');
+  for(let i=0;i<4;i++)target+=`<path d="M0-${r+8}v-18" stroke="#2e748e" stroke-width="2.4" transform="rotate(${90*i})"/>`;
+  target+='<g class="targetTitle">'+text(0,-r-36,'靶心',17,'#225572')+'</g>';
+  const pads=b.banks?`<g fill="url(#pad)"><rect x="13" y="-17" width="974" height="11" rx="3"/><rect x="13" y="430" width="974" height="10" rx="3"/></g>`:'';
+  return plate+pads+group(b.goal,target)+group(b.start,dot(29,'#b1d5e4','stroke="#629db5" stroke-dasharray="4 4" stroke-width="2"')+
+     text(0,58,'起点',16,'#326988'))+b.rocks.map(rock).join('');
+ }
+ function stone(p,i,spin=0,large=false) {
+  const color=i===2?'url(#duo)':light[i],border=i===2?'#163e5a':colors[i];
+  return group(p,`<g transform="scale(${large?1.37:1})">
+    <ellipse cy="5" rx="18" ry="17" fill="#092838" filter="url(#soft)" opacity=".5"/>
+    ${dot(17.6,'#163a50')}
+    <g transform="translate(0 -1.6) rotate(${spin})">
+     ${dot(17,'url(#puck)')+dot(13.3,color,`stroke="${border}" stroke-width="1"`)}
+     <path d="M-11-4Q-7-15 5-10" stroke="#fff" stroke-width="2" opacity=".67" fill="none"/>
+     <path d="M-9 1H7" stroke="#12334f" stroke-width="7" stroke-linecap="round"/>
+     <path d="M-9-1H7" stroke="#f6fafa" stroke-width="4.6" stroke-linecap="round"/>
+     <path d="M-8-1H4" stroke="${border}" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+  </g>`);
+ }
+ function tag(p,i,other=null) {
+   const close=other&&Ice.dist(p,other)<85;
+   const dx=close?(i===0?-34:34):0,dy=close?(i===0?-33:33):p.y>58?-39:39;
+   const q={x:Ice.clamp(p.x+dx,17,983),y:Ice.clamp(p.y+dy,18,406)};
+   return line(p,q,colors[i],2)+group(q,dot(13.7,colors[i],'stroke="#fff" stroke-width="1.7"')+text(0,5,i?'B':'A',15,'white',800));
+ }
+ function pair(points,order=[0,1],labels=true) {
+   let s='';
+   const overlap=Ice.dist(points[0],points[1])<29;
+   if(labels)for(const i of [0,1])s+=tag(points[i],i,points[1-i]);
+   for(const i of order)s+=stone(points[i],i,i?15:-15);
+   if(overlap) {
+     for(const i of [0,1])s+=circle(points[i],17,'none','stroke="'+colors[i]+'" stroke-width="2"');
+     for(const i of [0,1])s+=circle(points[i],4.3,colors[i],'stroke="white" stroke-width="1.5"');
+   }
+   return s;
+ }
+ function trail(path,i,width=4,alpha=.75,dashed='') {
+   if(!path||path.points.length<2)return '';
+   return `<g opacity="${alpha}"><polyline points="${path.points.map(pt).join(' ')}" fill="none" stroke="${colors[i]}" stroke-width="${width}" stroke-dasharray="${dashed||'none'}" stroke-linecap="round" stroke-linejoin="round"/>${path.points.slice(1,-1).map(p=>circle(p,6,'#fff',`stroke="${colors[i]}" stroke-width="3"`)).join('')}</g>`;
+ }
+ function mark(p,col,s=1) {
+   return group(p,`<g transform="scale(${s})">${dot(12,'white',`stroke="${col}" stroke-width="2.8"`)}${dot(5,col)}</g>`);
+ }
+ function cross(p,col) {
+   return group(p,`<path d="M-8-8 8 8M8-8-8 8" stroke="white" stroke-width="8" stroke-linecap="round"/><path d="M-8-8 8 8M8-8-8 8" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`);
+ }
+ function first(b,c) {
+   const a=c.a*Ice.rad,x=b.start.x,y=b.start.y;
+   const rel=(turn,d)=>({x:x+Math.cos(a+turn*Ice.rad)*d,y:y+Math.sin(a+turn*Ice.rad)*d});
+   const p=rel(0,c.d),l=rel(-13.5,c.d*1.29),r=rel(13.5,c.d*1.29),radius=c.d*1.29;
+   const t=rel(0,Math.max(0,c.d-32));
+   const arrow=group(t,`<path d="M-9-9 0 0-9 9" transform="rotate(${c.a})" fill="none" stroke="#174e69" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`);
+   let s=`<g clip-path="url(#sheet)"><path d="M${x} ${y}L${pt(l)}A${radius} ${radius} 0 0 1 ${pt(r)}Z" fill="url(#cone)" stroke="#5297ab" stroke-width="1.8" stroke-dasharray="5 5" opacity=".78"/>`;
+   s+=line(b.start,p,'#184c63',3.6,'10 8')+(c.d>85?arrow:'')+mark(p,'#15435d',1.2)+'</g>';
+   if(c.d>114&&p.y>45&&p.y<379)s+=group(p,`<rect x="-51" y="-64" width="102" height="34" rx="17" fill="#12344c"/>${text(0,-41,Math.round(c.d)+' cm',17,'#fff',700)}`);
+   return s;
+ }
+ return {defs,board,stone,tag,pair,trail,mark,cross,first,line,circle,text,colors,light,group};
+})();
+</script>
+<script>
+const data={"cases":[{"row":[3,74315049,1079473272,1,1],"board":{"stage":3,"W":1000,"H":424,"R":17,"start":{"x":109,"y":201},"goal":{"x":839,"y":175},"rocks":[{"x":519,"y":75,"r":50},{"x":454,"y":215,"r":62}],"radius":36,"banks":1,"grid":8,"probeLimit":260,"limit":1240},"base":{"a":27,"probe":[{"points":[{"x":109,"y":201},{"x":274.59454216792415,"y":248.01965070987302}],"stop":{"x":274.59454216792415,"y":248.01965070987302},"travel":172.14064002635422,"hit":null,"banks":0},{"points":[{"x":109,"y":201},{"x":279.60720595312716,"y":339.05670837832236}],"stop":{"x":279.60720595312716,"y":339.05670837832236},"travel":219.46861609667542,"hit":null,"banks":0}],"end":[{"points":[{"x":274.59454216792415,"y":248.01965070987302},{"x":507.1541129543239,"y":407},{"x":851.5584505770119,"y":171.56130484270844}],"stop":{"x":851.5584505770119,"y":171.56130484270844},"travel":698.8946517390907,"hit":null,"banks":1,"error":13.020725988977336,"reason":null,"ok":true},{"points":[{"x":279.60720595312716,"y":339.05670837832236},{"x":401.4302569575362,"y":407},{"x":839.00081897993,"y":162.9576446704417}],"stop":{"x":839.00081897993,"y":162.9576446704417},"travel":640.5124965203736,"hit":null,"banks":1,"error":12.042355357406999,"reason":null,"ok":true}],"score":86,"reason":null},"flip":{"a":-27,"probe":[{"points":[{"x":109,"y":201},{"x":244.3737262402912,"y":94.66865846561721}],"stop":{"x":244.3737262402912,"y":94.66865846561721},"travel":172.14064002635422,"hit":null,"banks":0},{"points":[{"x":109,"y":201},{"x":320.97062285960175,"y":144.12356818591397}],"stop":{"x":320.97062285960175,"y":144.12356818591397},"travel":219.46861609667542,"hit":null,"banks":0}],"end":[{"points":[{"x":244.3737262402912,"y":94.66865846561721},{"x":375.13763471057496,"y":210.3387404108671}],"stop":{"x":375.13763471057496,"y":210.3387404108671},"travel":174.58169324315068,"hit":"rock","banks":0,"error":465.20653532138454,"reason":"rock","ok":false},{"points":[{"x":320.97062285960175,"y":144.12356818591397},{"x":452.04918383129734,"y":72.4332482892602}],"stop":{"x":452.04918383129734,"y":72.4332482892602},"travel":149.40244681160706,"hit":"rock","banks":0,"error":400.31346803488594,"reason":"rock","ok":false}],"score":0,"reason":"rock"}},{"row":[3,882540035,1310824350,1,-1],"board":{"stage":3,"W":1000,"H":424,"R":17,"start":{"x":127,"y":196},"goal":{"x":855,"y":168},"rocks":[{"x":562,"y":77,"r":42},{"x":478,"y":226,"r":56}],"radius":36,"banks":1,"grid":8,"probeLimit":260,"limit":1240},"base":{"a":27,"probe":[{"points":[{"x":127,"y":196},{"x":341.15206514346835,"y":254.9608783260188}],"stop":{"x":341.15206514346835,"y":254.9608783260188},"travel":222.12044520527124,"hit":null,"banks":0},{"points":[{"x":127,"y":196},{"x":249.00780386812227,"y":285.66080183539697}],"stop":{"x":249.00780386812227,"y":285.66080183539697},"travel":151.4099190624198,"hit":null,"banks":0}],"end":[{"points":[{"x":341.15206514346835,"y":254.9608783260188},{"x":540.814033963068,"y":407},{"x":845.7136025315745,"y":174.8242738064147}],"stop":{"x":845.7136025315745,"y":174.8242738064147},"travel":634.1950759295963,"hit":null,"banks":1,"error":11.524230600196196,"reason":null,"ok":true},{"points":[{"x":249.00780386812227,"y":285.66080183539697},{"x":462.6381771220322,"y":407},{"x":859.3799052614411,"y":181.65599840684763}],"stop":{"x":859.3799052614411,"y":181.65599840684763},"travel":701.9567957884385,"hit":null,"banks":1,"error":14.341194601114102,"reason":null,"ok":true}],"score":84,"reason":null},"flip":{"a":-27,"probe":[{"points":[{"x":127,"y":196},{"x":300.57577820833035,"y":57.40367466068807}],"stop":{"x":300.57577820833035,"y":57.40367466068807},"travel":222.12044520527124,"hit":null,"banks":0},{"points":[{"x":127,"y":196},{"x":271.25150019239544,"y":149.99491025188792}],"stop":{"x":271.25150019239544,"y":149.99491025188792},"travel":151.4099190624198,"hit":null,"banks":0}],"end":[{"points":[{"x":300.57577820833035,"y":57.40367466068807},{"x":440.1373414571965,"y":17},{"x":516.7227643632489,"y":39.17181033813395}],"stop":{"x":516.7227643632489,"y":39.17181033813395},"travel":225.02268984858466,"hit":"rock","banks":1,"error":361.9781631557293,"reason":"rock","ok":false},{"points":[{"x":271.25150019239544,"y":149.99491025188792},{"x":427.0405228805254,"y":278.2697971271149}],"stop":{"x":427.0405228805254,"y":278.2697971271149},"travel":201.80353364838524,"hit":"rock","banks":0,"error":441.93748677254024,"reason":"rock","ok":false}],"score":0,"reason":"rock"}},{"row":[3,2420432712,3780315554,1,1],"board":{"stage":3,"W":1000,"H":424,"R":17,"start":{"x":104,"y":228},"goal":{"x":825,"y":189},"rocks":[{"x":578,"y":79,"r":44},{"x":486,"y":213,"r":54}],"radius":36,"banks":1,"grid":8,"probeLimit":260,"limit":1240},"base":{"a":27,"probe":[{"points":[{"x":104,"y":228},{"x":333.24850005788693,"y":302.60536509859026}],"stop":{"x":333.24850005788693,"y":302.60536509859026},"travel":241.08263164376842,"hit":null,"banks":0},{"points":[{"x":104,"y":228},{"x":236.16817641099672,"y":326.15758647363504}],"stop":{"x":236.16817641099672,"y":326.15758647363504},"travel":164.63091641042848,"hit":null,"banks":0}],"end":[{"points":[{"x":333.24850005788693,"y":302.60536509859026},{"x":492.955635555424,"y":407},{"x":816.7577832941481,"y":195.34253780728704}],"stop":{"x":816.7577832941481,"y":195.34253780728704},"travel":577.6418917056101,"hit":null,"banks":1,"error":10.400092406468776,"reason":null,"ok":true},{"points":[{"x":236.16817641099672,"y":326.15758647363504},{"x":393.5383084494797,"y":407},{"x":805.3053370837258,"y":195.4716751890883}],"stop":{"x":805.3053370837258,"y":195.4716751890883},"travel":639.841977596422,"hit":null,"banks":1,"error":20.730709759647077,"reason":null,"ok":true}],"score":77,"reason":null},"flip":{"a":-27,"probe":[{"points":[{"x":104,"y":228},{"x":299.1058956805032,"y":86.38600086505028}],"stop":{"x":299.1058956805032,"y":86.38600086505028},"travel":241.08263164376842,"hit":null,"banks":0},{"points":[{"x":104,"y":228},{"x":261.09766050077303,"y":178.7692808977834}],"stop":{"x":261.09766050077303,"y":178.7692808977834},"travel":164.63091641042848,"hit":null,"banks":0}],"end":[{"points":[{"x":299.1058956805032,"y":86.38600086505028},{"x":415.45132077825167,"y":205.0072620418995}],"stop":{"x":415.45132077825167,"y":205.0072620418995},"travel":166.15433050138083,"hit":"rock","banks":0,"error":409.8613827751482,"reason":"rock","ok":false},{"points":[{"x":261.09766050077303,"y":178.7692808977834},{"x":540.173013062856,"y":407},{"x":805.4045862755906,"y":190.09086729725342}],"stop":{"x":805.4045862755906,"y":190.09086729725342},"travel":703.1497117338365,"hit":null,"banks":1,"error":19.625754265530475,"reason":null,"ok":true}],"score":0,"reason":"rock"}},{"row":[3,3259254646,1498121056,-1,-1],"board":{"stage":3,"W":1000,"H":424,"R":17,"start":{"x":134,"y":234},"goal":{"x":863,"y":242},"rocks":[{"x":503,"y":349,"r":50},{"x":522,"y":208,"r":61}],"radius":36,"banks":1,"grid":8,"probeLimit":260,"limit":1240},"base":{"a":-27,"probe":[{"points":[{"x":134,"y":234},{"x":331.1051139520133,"y":158.75122284093166}],"stop":{"x":331.1051139520133,"y":158.75122284093166},"travel":210.98057827670127,"hit":null,"banks":0},{"points":[{"x":134,"y":234},{"x":260.0865561585266,"y":142.912485304334}],"stop":{"x":260.0865561585266,"y":142.912485304334},"travel":155.5466328062117,"hit":null,"banks":0}],"end":[{"points":[{"x":331.1051139520133,"y":158.75122284093166},{"x":537.0579316883662,"y":17},{"x":874.6207158495822,"y":249.33446362310102}],"stop":{"x":874.6207158495822,"y":249.33446362310102},"travel":659.810056245995,"hit":null,"banks":1,"error":13.74173910010386,"reason":null,"ok":true},{"points":[{"x":260.0865561585266,"y":142.912485304334},{"x":464.83105722078983,"y":17},{"x":842.2923750359776,"y":249.12878678439463}],"stop":{"x":842.2923750359776,"y":249.12878678439463},"travel":683.4889670314204,"hit":null,"banks":1,"error":21.90035005811471,"reason":null,"ok":true}],"score":76,"reason":null},"flip":{"a":27,"probe":[{"points":[{"x":134,"y":234},{"x":310.73301866004044,"y":349.23126539824625}],"stop":{"x":310.73301866004044,"y":349.23126539824625},"travel":210.98057827670127,"hit":null,"banks":0},{"points":[{"x":134,"y":234},{"x":281.8031655865002,"y":282.46626888837284}],"stop":{"x":281.8031655865002,"y":282.46626888837284},"travel":155.5466328062117,"hit":null,"banks":0}],"end":[{"points":[{"x":310.73301866004044,"y":349.23126539824625},{"x":444.08405641697465,"y":211.62018446585435}],"stop":{"x":444.08405641697465,"y":211.62018446585435},"travel":191.6228297104304,"hit":"rock","banks":0,"error":420.0160722876509,"reason":"rock","ok":false},{"points":[{"x":281.8031655865002,"y":282.46626888837284},{"x":606.5542261612952,"y":17},{"x":879.9474773018101,"y":240.48406250337354}],"stop":{"x":879.9474773018101,"y":240.48406250337354},"travel":772.560058639767,"hit":null,"banks":1,"error":17.015141885657183,"reason":null,"ok":true}],"score":0,"reason":"rock"}},{"row":[3,2658525246,885337957,-1,-1],"board":{"stage":3,"W":1000,"H":424,"R":17,"start":{"x":116,"y":191},"goal":{"x":821,"y":186},"rocks":[{"x":500,"y":67,"r":53},{"x":498,"y":225,"r":56}],"radius":36,"banks":1,"grid":8,"probeLimit":260,"limit":1240},"base":{"a":27,"probe":[{"points":[{"x":116,"y":191},{"x":254.45730634756328,"y":226.7148238477161}],"stop":{"x":254.45730634756328,"y":226.7148238477161},"travel":142.98942032016348,"hit":null,"banks":0},{"points":[{"x":116,"y":191},{"x":312.59904463779947,"y":322.2651266104756}],"stop":{"x":312.59904463779947,"y":322.2651266104756},"travel":236.39314249055462,"hit":null,"banks":0}],"end":[{"points":[{"x":254.45730634756328,"y":226.7148238477161},{"x":497.82772931304225,"y":407},{"x":809.2923006015578,"y":176.27169532055012}],"stop":{"x":809.2923006015578,"y":176.27169532055012},"travel":690.4881985046871,"hit":null,"banks":1,"error":15.222028023246102,"reason":null,"ok":true},{"points":[{"x":312.59904463779947,"y":322.2651266104756},{"x":450.5641902457816,"y":407},{"x":823.334585004033,"y":178.0533913184521}],"stop":{"x":823.334585004033,"y":178.0533913184521},"travel":599.372058397364,"hit":null,"banks":1,"error":8.282443883221193,"reason":null,"ok":true}],"score":83,"reason":null},"flip":{"a":-27,"probe":[{"points":[{"x":116,"y":191},{"x":226.27706218714872,"y":99.97833291535407}],"stop":{"x":226.27706218714872,"y":99.97833291535407},"travel":142.98942032016348,"hit":null,"banks":0},{"points":[{"x":116,"y":191},{"x":337.75373724954204,"y":109.10373737208315}],"stop":{"x":337.75373724954204,"y":109.10373737208315},"travel":236.39314249055462,"hit":null,"banks":0}],"end":[{"points":[{"x":226.27706218714872,"y":99.97833291535407},{"x":559.3547446143762,"y":407},{"x":810.7781322212209,"y":175.24497202994698}],"stop":{"x":810.7781322212209,"y":175.24497202994698},"travel":794.9351093045516,"hit":null,"banks":1,"error":14.837695492341998,"reason":null,"ok":true},{"points":[{"x":337.75373724954204,"y":109.10373737208315},{"x":430.65555625216234,"y":57.44237888891886}],"stop":{"x":430.65555625216234,"y":57.44237888891886},"travel":106.29978332208225,"hit":"rock","banks":0,"error":410.9693987519619,"reason":"rock","ok":false}],"score":0,"reason":"rock"}},{"row":[3,1743096866,4096032684,-1,-1],"board":{"stage":3,"W":1000,"H":424,"R":17,"start":{"x":115,"y":193},"goal":{"x":821,"y":224},"rocks":[{"x":430,"y":346,"r":52},{"x":453,"y":204,"r":52}],"radius":36,"banks":1,"grid":8,"probeLimit":260,"limit":1240},"base":{"a":-27,"probe":[{"points":[{"x":115,"y":193},{"x":252.39375693610063,"y":146.77412569202025}],"stop":{"x":252.39375693610063,"y":146.77412569202025},"travel":144.9616359612206,"hit":null,"banks":0},{"points":[{"x":115,"y":193},{"x":293.89673302384426,"y":74.74737918884283}],"stop":{"x":293.89673302384426,"y":74.74737918884283},"travel":214.44748404985296,"hit":null,"banks":0}],"end":[{"points":[{"x":252.39375693610063,"y":146.77412569202025},{"x":476.9731447371956,"y":17},{"x":804.2679997279101,"y":206.12868213682722}],"stop":{"x":804.2679997279101,"y":206.12868213682722},"travel":637.3885633568867,"hit":null,"banks":1,"error":24.4814998574796,"reason":null,"ok":true},{"points":[{"x":293.89673302384426,"y":74.74737918884283},{"x":411.13376818469203,"y":17},{"x":812.3404324212279,"y":214.6221365626562}],"stop":{"x":812.3404324212279,"y":214.6221365626562},"travel":577.9251327118417,"hit":null,"banks":1,"error":12.764498944368736,"reason":null,"ok":true}],"score":73,"reason":null},"flip":{"a":27,"probe":[{"points":[{"x":115,"y":193},{"x":233.15554197909253,"y":276.98299708977015}],"stop":{"x":233.15554197909253,"y":276.98299708977015},"travel":144.9616359612206,"hit":null,"banks":0},{"points":[{"x":115,"y":193},{"x":315.82124122032224,"y":268.2233506967157}],"stop":{"x":315.82124122032224,"y":268.2233506967157},"travel":214.44748404985296,"hit":null,"banks":0}],"end":[{"points":[{"x":233.15554197909253,"y":276.98299708977015},{"x":544.9965604118005,"y":17},{"x":808.6018907756709,"y":236.76872760767588}],"stop":{"x":808.6018907756709,"y":236.76872760767588},"travel":749.1997181616445,"hit":null,"banks":1,"error":17.797570538065557,"reason":null,"ok":true},{"points":[{"x":315.82124122032224,"y":268.2233506967157},{"x":384.0024475375201,"y":203.41883376962127}],"stop":{"x":384.0024475375201,"y":203.41883376962127},"travel":94.06541505262373,"hit":"rock","banks":0,"error":437.4819370689496,"reason":"rock","ok":false}],"score":0,"reason":"rock"}},{"row":[3,4231201512,4064332080,-1,1],"board":{"stage":3,"W":1000,"H":424,"R":17,"start":{"x":119,"y":232},"goal":{"x":860,"y":245},"rocks":[{"x":534,"y":347,"r":48},{"x":562,"y":204,"r":53}],"radius":36,"banks":1,"grid":8,"probeLimit":260,"limit":1240},"base":{"a":-27,"probe":[{"points":[{"x":119,"y":232},{"x":347.091053182829,"y":146.4264419902886}],"stop":{"x":347.091053182829,"y":146.4264419902886},"travel":243.61519323000687,"hit":null,"banks":0},{"points":[{"x":119,"y":232},{"x":239.18304722685775,"y":139.1860013188418}],"stop":{"x":239.18304722685775,"y":139.1860013188418},"travel":151.84993642382324,"hit":null,"banks":0}],"end":[{"points":[{"x":347.091053182829,"y":146.4264419902886},{"x":540.9299969802968,"y":17},{"x":872.3265712153,"y":238.2737990144132}],"stop":{"x":872.3265712153,"y":238.2737990144132},"travel":631.5560216192971,"hit":null,"banks":1,"error":14.042298160357168,"reason":null,"ok":true},{"points":[{"x":239.18304722685775,"y":139.1860013188418},{"x":464.36616914670867,"y":17},{"x":853.1318970846229,"y":227.9471142488632}],"stop":{"x":853.1318970846229,"y":227.9471142488632},"travel":698.5061652766699,"hit":null,"banks":1,"error":18.384007998734564,"reason":null,"ok":true}],"score":80,"reason":null},"flip":{"a":27,"probe":[{"points":[{"x":119,"y":232},{"x":322.299019939712,"y":366.2306629054858}],"stop":{"x":322.299019939712,"y":366.2306629054858},"travel":243.61519323000687,"hit":null,"banks":0},{"points":[{"x":119,"y":232},{"x":264.72992498446774,"y":274.675428011217}],"stop":{"x":264.72992498446774,"y":274.675428011217},"travel":151.84993642382324,"hit":null,"banks":0}],"end":[{"points":[{"x":322.299019939712,"y":366.2306629054858},{"x":500.2255792705654,"y":171.07704534002457}],"stop":{"x":500.2255792705654,"y":171.07704534002457},"travel":264.08861195477925,"hit":"rock","banks":0,"error":367.290398781211,"reason":"rock","ok":false},{"points":[{"x":264.72992498446774,"y":274.675428011217},{"x":593.1021439994627,"y":17},{"x":873.9955060236178,"y":237.418516225877}],"stop":{"x":873.9955060236178,"y":237.418516225877},"travel":774.4535930287591,"hit":null,"banks":1,"error":15.917068985036591,"reason":null,"ok":true}],"score":0,"reason":"rock"}},{"row":[3,2628875297,1384491178,1,1],"board":{"stage":3,"W":1000,"H":424,"R":17,"start":{"x":134,"y":190},"goal":{"x":852,"y":186},"rocks":[{"x":473,"y":79,"r":52},{"x":458,"y":217,"r":61}],"radius":36,"banks":1,"grid":8,"probeLimit":260,"limit":1240},"base":{"a":27,"probe":[{"points":[{"x":134,"y":190},{"x":320.3050048431652,"y":333.71572654828594}],"stop":{"x":320.3050048431652,"y":333.71572654828594},"travel":235.29505920633676,"hit":null,"banks":0},{"points":[{"x":134,"y":190},{"x":300.0849699214137,"y":230.69987747236573}],"stop":{"x":300.0849699214137,"y":230.69987747236573},"travel":170.9991147932131,"hit":null,"banks":0}],"end":[{"points":[{"x":320.3050048431652,"y":333.71572654828594},{"x":456.5353592973863,"y":407},{"x":852.1229898532288,"y":194.19608997632085}],"stop":{"x":852.1229898532288,"y":194.19608997632085},"travel":603.8847720421624,"hit":null,"banks":1,"error":8.19701271219853,"reason":null,"ok":true},{"points":[{"x":300.0849699214137,"y":230.69987747236573},{"x":545.0296215514388,"y":407},{"x":835.9457071401771,"y":197.6117108773508}],"stop":{"x":835.9457071401771,"y":197.6117108773508},"travel":660.2289607204118,"hit":null,"banks":1,"error":19.813433542123573,"reason":null,"ok":true}],"score":78,"reason":null},"flip":{"a":-27,"probe":[{"points":[{"x":134,"y":190},{"x":359.7757994115965,"y":123.75006953235282}],"stop":{"x":359.7757994115965,"y":123.75006953235282},"travel":235.29505920633676,"hit":null,"banks":0},{"points":[{"x":134,"y":190},{"x":264.5491884913679,"y":79.55722457169159}],"stop":{"x":264.5491884913679,"y":79.55722457169159},"travel":170.9991147932131,"hit":null,"banks":0}],"end":[{"points":[{"x":359.7757994115965,"y":123.75006953235282},{"x":406.85264526363136,"y":98.63485323044233}],"stop":{"x":406.85264526363136,"y":98.63485323044233},"travel":53.35731913494159,"hit":"rock","banks":0,"error":453.6395444610763,"reason":"rock","ok":false},{"points":[{"x":264.5491884913679,"y":79.55722457169159},{"x":433.3943827210585,"y":22.498716121188806}],"stop":{"x":433.3943827210585,"y":22.498716121188806},"travel":178.22562386216535,"hit":"rock","banks":0,"error":449.40330733930216,"reason":"rock","ok":false}],"score":0,"reason":"rock"}}],"drift":[[3,99.82166666666667,94.26],[5,99.24333333333334,68.505],[8,92.73333333333333,34.575],[10,86.05833333333334,21.698333333333334]],"order":{"initial":{"n":20000,"original":19992,"reversed":13054,"geoOriginal":19992,"geoReversed":19992,"changedFirst":9672,"lost":6939,"gained":1,"rockLoss":6927,"otherLoss":12,"invarianceErrors":0},"holdout":{"n":20000,"original":19996,"reversed":13146,"geoOriginal":19996,"geoReversed":19996,"changedFirst":9579,"lost":6851,"gained":1,"rockLoss":6842,"otherLoss":9,"invarianceErrors":0}}};
+const $=id=>document.getElementById(id),A=Art;
+let idx=0,fix=false;
+$('art').innerHTML=A.defs;
+function panel(el,swap) {
+  const v=data.cases[idx],b=v.board,run=swap&&!fix?v.flip:v.base;
+  const pts=run.end.map(p=>p.stop);
+  let ink=A.board(b);
+  run.probe.forEach((p,i)=>ink+=A.trail(p,i,5,.93,'7 9')+A.circle(p.stop,9,'white',`stroke="${A.colors[i]}" stroke-width="4"`));
+  run.end.forEach((p,i)=>ink+=A.trail(p,i,5.5,1));
+  ink+=A.pair(pts);
+  b.rocks.forEach((o,i)=>{
+    ink+=A.circle(o,24,'#102d44','stroke="#ffdf7c" stroke-width="3"')+A.text(o.x,o.y+10,swap?2-i:i+1,29,'#ffdf7c',850);
+  });
+  const pass=run.score>0;
+  const desc=pass?'双壶进圈 · '+run.score+' 分':run.reason==='rock'?'终推撞礁':'未进圈';
+  $(el).innerHTML=`<div class="line"><b>${swap?'列表倒序':'原始顺序'}</b><span class="${pass?'pass':'fail'}">${desc}</span></div><svg class="rink" viewBox="-24 -24 1048 472" aria-label="${desc}">${ink}</svg><p><strong>试推向${run.a<0?'上':'下'} ${Math.abs(run.a)}°</strong><span>虚线为试推　实线为终推</span></p>`;
+}
+function show() {
+ const v=data.cases[idx];
+ panel('left',false);panel('right',true);
+ $('page').textContent='反例 '+(idx+1)+' / '+data.cases.length;
+ $('fixed').setAttribute('aria-pressed',fix);
+ $('original').setAttribute('aria-pressed',!fix);
+ $('why').innerHTML=fix?'改按位置选靠边的冰礁后，两个顺序给出了相同的动作。另抽 20,000 局，两个顺序的通过率都是 <mark>99.98%</mark>。':'原版默认列表第一块冰礁靠边。第三关 20,000 局中，有 9,672 局因此反转试推方向。通过率从 <mark>99.96%</mark> 降到 <mark>65.27%</mark>。';
+ $('meta').textContent='几何种子 '+v.row[1]+'　·　冰况种子 '+v.row[2]+'　·　'+(fix?'仅替换试推选礁方式，未改动原程序。':'点击「对照」查看按几何位置选礁的结果。');
+}
+function bars(which) {
+  const [pct,early,late]=data.drift[which];
+  $('before').textContent=early.toFixed(3)+'%';$('after').textContent=late.toFixed(3)+'%';
+  $('early').style.width=early+'%';$('late').style.width=late+'%';
+  $('gap').innerHTML='变化幅度为 ±'+pct+'% 时，试推后才发生变化的一组低了 <mark>'+(early-late).toFixed(3)+' 个百分点</mark>。试推既提供测量信息，也会改变第二推的起点。';
+  Array.from($('shifts').children).forEach((v,i)=>v.setAttribute('aria-pressed',i===which));
+}
+$('shifts').innerHTML=data.drift.map(([k])=>'<button>±'+k+'%</button>').join('');
+Array.from($('shifts').children).forEach((v,i)=>v.onclick=()=>bars(i));
+$('next').onclick=()=>{idx=(idx+1)%data.cases.length;show()};
+$('original').onclick=()=>{fix=false;show()};
+$('fixed').onclick=()=>{fix=true;show()};
+show();bars(1);
+</script>
+</body></html>

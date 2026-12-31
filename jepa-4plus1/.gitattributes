@@ -1,0 +1,11 @@
+# Preserve byte-level checksums on platforms whose native line ending is CRLF.
+*.py text eol=lf
+*.xml text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.plan text eol=lf
+requirements.txt text eol=lf
+# The offline viewer embeds the JS runtime, model data and evaluation ZIP.
+media/replay.html -text -diff linguist-generated=true
+viewer/meshes.json -diff linguist-generated=true
+results/*.jsonl linguist-generated=true
