@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#091514">
+<title>接得住，就能打得久吗？ · 双燕球社</title>
+<style>
+:root{color-scheme:dark;--mint:#8be6c6;--ink:#091514;--line:#35504b;--soft:#a2beb4;--fg:#f6f0dd;--paper:#ffe2a4}
+*{box-sizing:border-box}
+html{background:var(--ink);color:var(--fg);font:16px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+body{margin:0;background:radial-gradient(ellipse at 53% 27%,#16352eaa,transparent 68%);min-height:100vh}
+main{max-width:1120px;padding:clamp(14px,3vw,32px) clamp(18px,4vw,52px) 36px;margin:auto}
+h1,p,h2{margin:0}
+header,.brand,.score,.pair,.controls,.rack,.bar,.jump,.spec,.stamp,.pick,.radio{display:flex;align-items:center}
+header,.score,.bar,.spec,.stamp,.pick{justify-content:space-between}
+header{font-size:.75rem;color:var(--soft);letter-spacing:.16em}
+.brand{gap:11px;letter-spacing:.23em;font-size:.9375rem;color:#c6e4d6}
+.brand svg{width:67px;height:26px}
+h1{font:700 clamp(29px,3.22vw,42px)/1.35 "Songti SC",STSong,"Noto Serif CJK SC",serif;letter-spacing:.018em}
+.deck{color:#b8d0c5;font-size:.98rem;margin-top:9px}
+.intro{margin:clamp(20px,4vh,40px) 0 clamp(18px,3vh,28px)}
+#stage{display:grid;gap:clamp(12px,1.6vw,19px);grid-template-columns:1fr 1fr}
+.panel{--inkeye:#ffba73;--case:#253027;--brass:#917956;position:relative;min-width:0;background:linear-gradient(124deg,var(--case) 0,#0c1b1a 70%);border:1px solid color-mix(in srgb,var(--brass) 69%,#142523);border-radius:12px;box-shadow:inset 0 0 0 3px #091717,0 12px 36px #0003;padding:18px 21px 17px}
+.panel.cool{--inkeye:#85edce;--case:#143b35;--brass:#5b9a8f}
+.score{gap:5px;align-items:flex-start}
+h2{font-size:1.25rem;font-weight:650;letter-spacing:.065em;color:var(--inkeye)}
+.sub{font-size:.86rem;color:#cbdacf;margin:4px 0 0}
+.measure{font-size:.81rem;color:#a9c5be;text-align:right;margin-top:1px;white-space:nowrap}
+.measure b{font-size:2.23rem;letter-spacing:-.045em;font-weight:500;line-height:1.03;color:var(--inkeye);font-family:ui-monospace,Consolas,monospace;margin-left:8px}
+.measure span{display:block}
+.measure small{font-size:.85rem;color:var(--inkeye);margin-left:4px}
+fieldset{margin:0;padding:0;border:0}
+.glass{padding:8px;background:linear-gradient(#030a0a,#071412);border:1px solid #375047;box-shadow:inset 2px 2px 6px #000,0 1px #8caa913f;border-radius:6px;margin-top:14px}
+canvas{display:block;cursor:crosshair;aspect-ratio:8/3;width:100%;height:auto;touch-action:manipulation}
+.spec{font-size:.76rem;color:#95afa4;margin-top:10px;gap:6px}
+.spec span:last-child{color:#c9dbd0}
+.spec span:first-child{font-family:ui-monospace,Consolas,monospace;letter-spacing:.14em}
+.spec i{width:6px;height:6px;vertical-align:2px;display:inline-block;border-radius:50%;background:var(--inkeye);box-shadow:0 0 6px var(--inkeye);margin-right:6px}
+.controls{justify-content:center;gap:12px;margin:22px auto 13px}
+button,input,summary{cursor:pointer;touch-action:manipulation;font:inherit}
+button{border:none;border-radius:6px;font-size:1rem;white-space:nowrap;min-height:42px;padding:8px 17px;color:#d0e5dc;background:#233d36}
+button:hover{background:#31554c}
+button:disabled{opacity:.42;cursor:default}
+button:focus-visible,summary:focus-visible,canvas:focus-visible,input:focus-visible{outline:2px solid #ffc077;outline-offset:3px}
+#next{font-weight:660;background:#f8dc9d;color:#2c2b1a;box-shadow:0 3px #a58457;padding:8px 28px;letter-spacing:.05em}
+#next:enabled:hover{background:#fff1c2}
+#next:active{transform:translateY(1px)}
+#play{background:transparent;color:#c8d8cb;border:1px solid #4a655e;min-width:92px}
+#play:hover{background:#365049}
+button svg{vertical-align:-.03em;margin:0 6px 0 0}
+.rack{gap:6px}
+.rack button{padding:4px 7px;min-width:35px;color:#99b6aa;background:transparent;font:1.08rem/1.25 ui-monospace,monospace;text-align:center;position:relative}
+.rack button::before{content:"";position:absolute;left:30%;right:30%;height:2px;background:#3c6254;bottom:2px;border-radius:2px}
+.rack button[aria-current=true],.rack button:hover{background:#254239;color:var(--paper)}
+.rack button[aria-current=true]::before{background:var(--paper);box-shadow:0 0 6px #ffbc697d}
+.narration{text-align:center;margin:0 auto 23px;color:#c8dcd3;min-height:2.1em}
+#beat{color:var(--paper);font-weight:bold;margin-right:10px}
+small{font-size:.8rem}
+.fine{font-size:.89rem;color:var(--soft)}
+details{border-top:1px solid #355149;padding:12px 0}
+summary{color:#bfd8cb;font-size:.92rem}
+summary:hover{color:#fff7df}
+details p{margin:9px 0 0}
+.stamp{flex-wrap:wrap;margin:14px 0 18px;gap:10px}
+.pick{gap:9px}
+.pick button,.jump button{padding:6px 11px;min-height:38px;font-size:.875rem}
+.jump{gap:8px}
+.jump #miss{color:var(--mint)}
+#slot{padding:6px 8px;font-size:1rem;width:5.2em;border:1px solid #5a7c6c;border-radius:5px;background:#071716}
+.tag{color:var(--paper);font-size:.9rem}
+#results{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#results p{margin-top:8px}
+.record{border-left:2px solid #b77c47;padding-left:12px}
+.record:last-child{border-left-color:#51b999}
+table{border-collapse:collapse;text-align:left;margin:1rem 0;max-width:540px;width:100%;font-size:.87rem}
+th{font-weight:550;color:#bbd4c7}
+td,th{padding:.33em .8em .33em 0;border-bottom:1px solid #345047}
+td:not(:first-child),th:not(:first-child){text-align:right}
+.explain{margin:.8rem 0 .4rem}
+code{font-size:.87em;color:#c2dbcd;overflow-wrap:anywhere}
+.tip{margin:9px 0 6px}
+@media(max-width:875px){
+ .panel{padding:15px}
+ .measure b{font-size:1.92rem}
+ h2{font-size:1.14rem}
+ .sub{font-size:.8rem;max-width:13em}
+ .spec{font-size:.74rem}
+ .rack{gap:3px}.controls{gap:9px}
+ .rack button{min-width:31px}
+}
+@media(max-width:680px){
+ main{max-width:492px;padding:14px 15px 24px}
+ header{font-size:.67rem;letter-spacing:.08em}
+ .brand{font-size:.83rem;gap:7px}
+ .brand svg{width:50px;height:21px}
+ h1{font-size:clamp(23px,7.1vw,32px);letter-spacing:0}
+ .intro{margin:14px 0 13px}
+ .deck{font-size:.86rem;line-height:1.55;margin-top:6px}
+ #stage{grid-template-columns:1fr;gap:10px}
+ .panel{padding:10px 13px 8px}
+ .sub{margin:2px 0 0;max-width:none}
+ .measure b{font-size:1.76rem}
+ .measure{font-size:.75rem}
+ .measure small{font-size:.8rem;margin-left:2px}
+ .glass{padding:4px 6px;margin-top:7px}
+ .spec{margin-top:5px;font-size:.7rem}
+ .spec span:first-child{letter-spacing:.075em}
+ h2{font-size:1.03rem}
+ .controls{display:grid;grid-template-columns:1fr 1.44fr 1fr;gap:6px 9px;margin:11px auto 10px}
+ .rack{grid-column:1/-1;grid-row:1;justify-content:space-between}
+ .rack button{width:11%;min-width:0;min-height:35px}
+ button,#next{min-height:42px;padding:6px 5px;font-size:.92rem}
+ #play{min-width:0}
+ .narration{font-size:.9rem;text-align:left;min-height:3em;margin:13px 0 13px}
+ .stamp{flex-direction:column;align-items:flex-start}
+ #results{grid-template-columns:1fr;gap:10px}
+ .record{padding-left:10px}
+}
+@media(max-width:359px){
+ .brand svg{width:39px}
+ .sub{max-width:13em;font-size:.75rem}
+ .measure b{font-size:1.62rem}.measure small{margin:0}
+ main{padding-inline:11px}
+ .panel{padding-inline:10px}
+ .pick{gap:5px}
+ #slot{width:4em}
+ .fine{font-size:.84rem}
+}
+@media(min-width:681px) and (max-height:780px){.intro{margin:16px 0}main{padding-top:17px}.controls{margin:17px 0 13px}.narration{margin-bottom:10px}}
+.nameplate{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#groups{display:flex;gap:2px;border-radius:7px;padding:3px;border:1px solid #385750;background:#081211}
+#groups button{font-size:.91rem;border-radius:5px;background:transparent;color:#b1c8bd;min-height:37px;padding:6px 17px}
+#groups button[aria-pressed=true]{background:#315247;color:#fff2ca;box-shadow:0 1px 3px #0006}
+#groups button:hover{color:white}
+#groups button small{font-size:.75rem;padding-left:.36rem;opacity:.86}
+#note{font-size:.84rem}
+.measure b{margin:0;letter-spacing:-.02em}
+.measure small{font-size:.84rem;color:#aac5b8}
+.spec span:last-child{color:#cad8ce}
+.spec.above span:last-child{color:var(--inkeye)}
+#miss:disabled{opacity:.62}
+#miss[hidden]{display:none}
+@media(max-width:875px){
+ .nameplate{display:block}
+ #groups{width:max-content;max-width:100%;margin-top:12px}
+ #groups button{padding:5px 15px;font-size:.84rem;min-height:34px}
+}
+@media(max-width:680px){
+ .intro{margin-top:10px}
+ #groups{margin-top:8px;width:100%}
+ #groups button{flex:1 1 auto;font-size:.81rem;padding:4px 5px;min-height:32px}
+ .deck{margin-top:7px}
+}
+</style>
+<body>
+<main>
+<header><span class="brand"><svg viewBox="0 0 108 40" aria-hidden="true"><path id="left" d="M44 18Q32 11 16 2L22 14 1 12Q16 18 19 24L9 34 30 27 34 39 38 23 48 18 44 18" fill="#73dcbe"/><circle cx="54" cy="18" r="3.8" fill="#fce1a4"/><path d="M44 18Q32 11 16 2L22 14 1 12Q16 18 19 24L9 34 30 27 34 39 38 23 48 18 44 18" transform="translate(108 0) scale(-1 1)" fill="#ec9064"/></svg><b>双燕球社</b></span><span>ROBOT SHIFT　/　逐拍看球</span></header>
+<section class="intro">
+<div class="nameplate"><h1>接得住，就能打得久吗？</h1>
+<div id="groups" role="group" aria-label="选择场景组"><button aria-pressed="false">常规</button><button aria-pressed="true">压力<small>片中</small></button><button aria-pressed="false">变频</button></div></div>
+<p class="deck">两只球拍隔着移动的小窗对打。一灯一局，接回了这一拍，灯就亮着。发球不算。</p>
+</section>
+<noscript>请在浏览器里允许本地 JavaScript。片中压力组里，照搬动作能接到第一拍的有 434 局，没有再接回第二拍的。边看边调，512 局都接回了第二拍。</noscript>
+<div id="stage">
+<section class="panel">
+<div class="score"><div><h2>照搬动作</h2><p class="sub">风向换了，照着原来的动作打。</p></div>
+<p class="measure">接回<span><b id="a">434</b><small>/ 512 局</small></span></p></div>
+<div class="glass"><canvas id="ta" width="1280" height="480" tabindex="0" role="button" aria-label="选择一局照搬动作的记录，对比两边" aria-controls="pick"></canvas></div>
+<div class="spec"><span><i></i>REPLAY</span><span id="acount">大部分灯亮着</span></div>
+</section>
+<section class="panel cool">
+<div class="score"><div><h2>边看边调</h2><p class="sub">看球和窗，提前调好位置和角度。</p></div>
+<p class="measure">接回<span><b id="b">512</b><small>/ 512 局</small></span></p></div>
+<div class="glass"><canvas id="tb" width="1280" height="480" tabindex="0" role="button" aria-label="选择一局边看边调的记录，对比两边" aria-controls="pick"></canvas></div>
+<div class="spec"><span><i></i>FEEDBACK</span><span id="bcount">全亮</span></div>
+</section>
+</div>
+<div class="controls" role="group" aria-label="选择连续回击次数">
+<button id="back" disabled>上一拍</button><div class="rack" aria-label="第几拍"></div>
+<button id="next">下一拍　›</button>
+<button id="play" aria-pressed="false">▶ 连播</button>
+</div>
+<div id="live" class="narration" aria-live="polite" aria-atomic="true"><span id="beat">第一拍</span><span id="text"></span></div>
+<details id="pick"><summary>挑一盏灯，看同一局的两种结果</summary>
+<p class="fine tip">点灯板上的任意位置，或在下面选一局。两边同一位置的发球、窗口和风完全相同。</p>
+<div class="stamp">
+<div class="pick"><label class="fine" for="slot">第</label><input aria-label="第几局" type="number" min="1" max="512" step="1" id="slot"><label for="slot" class="fine">局</label>
+<button id="mate">风向反过来</button></div>
+<div class="jump"><button id="hero">片中这阵风</button><button id="miss">看一次失手</button></div>
+</div>
+<div id="trial" aria-live="polite"><span class="tag" id="key"></span><div id="results"><p class="record" id="replay"></p><p class="record" id="fresh"></p></div>
+<p id="same" class="fine"></p></div>
+</details>
+<details id="ledger"><summary>灯怎么算，怎么核对</summary>
+<div class="fine explain">
+<p>灯亮表示这一局至少完成了所选次数的连续回击。球要整个穿过窗口，还得被对面有效打回。接满八拍就停。这里按回击次数看，亮灯的球未必在同一时刻到达。</p>
+<p>每组选取 256 个布局，每个布局测两种相反的风向，每块板共 512 盏灯。从左往右每两盏是一对。常规组的窗较大，压力组的窗更小、风更强。变频组里，窗摆动的快慢也偏离了平时的范围。三组的观测噪声和延迟等条件也有差别。</p>
+<p id="note" class="tag" aria-live="polite"></p>
+<table><thead><tr><th>接回次数</th><th>照搬动作</th><th>边看边调</th></tr></thead><tbody id="rows"></tbody></table>
+<p>这是首轮八拍仿真的事后逐拍回看，各组分开显示。原研究按两种风向都成功的布局计分。对照只测了一种重放办法，结论限于这些仿真条件。</p>
+<p>数据来自项目的 <code>results/rally/trials.jsonl</code>。按 <code>goal=8</code>、<code>mode</code>、<code>seed</code>、<code>flip</code> 查找 <code>transfer</code> 与 <code>player</code> 两行。复核命令为 <code>python -m viewer.survival --check</code>。</p>
+</div>
+</details>
+</main>
+<script>
+"use strict";
+const allTrials=__GAMES__;
+let group=1,trials=allTrials.slice(512,1024);
+const $=id=>document.getElementById(id);
+const reasons=["完成八拍","窗前判停","碰到拍边","球落得太低","出现意外接触"];
+const wind=["A","B"],mode=["常规","压力","变频"];
+const labels="一二三四五六七八";
+const actions=[
+ [
+  "窗大一些，风小一些。两边的灯全亮了。再接一拍试试。",
+  "照搬动作也有 56 局接回了第二拍。换到压力组，再看看这一拍。",
+  "六盏橙灯还亮着。能不能再多接一次？",
+  "橙灯全灭了。这一组里，青灯还能亮多久？",
+  "球每次过窗，都会遇到一阵短风。",
+  "球还没落下来，拍子就要估计打回去时窗会在哪儿。",
+  "还剩最后一次回击。灯还亮着，表示这一局一直没断。",
+  "边看边调，常规组全部打满。换到变频组，看看还有多少盏亮着。"
+ ],[
+  "两种打法大多都能接到第一球。按「下一拍」，看谁还能接回来。",
+  "一边全灭，一边全亮。刚灭掉的橙灯，全都停在了回球穿窗这一关。",
+  "一盏青灯灭了。这一局接回两次，接着在窗前被判停。",
+  "每次过窗，球都会遇到一阵短风。这一拍没有新的灯熄灭。",
+  "青灯里那个小缺口还在。点开下面的「看一次失手」能找到这一局。",
+  "能连续回击，还得估计球飞回去时，窗口会在哪儿。",
+  "所有还亮着的灯，离完成只差最后一次回击。",
+  "片中这种难度，边看边调只丢了一局。换到变频组，再看看第八拍。"
+ ],[
+  "窗摆动的快慢变了，画面也来得更迟。还有多少球能被接第二次？",
+  "照搬动作的灯全灭了。青灯也比刚才少了五盏。",
+  "又有四局没能安全过窗。看得见球，也不保证每次都能接回去。",
+  "亮灯要求连续接回。丢过一球，后面就没有重来的机会。",
+  "窗会来回摆动。拍子要瞄准的是球到达时的窗。",
+  "青灯又灭了四盏。点一盏暗灯，看看它在哪一拍停下。",
+  "再接一次就打满了。还有一盏灯会灭吗？",
+  "青色灯板有三十处缺口。换到常规组，看看同一种打法在那里的表现。"
+ ]
+];
+function counts(){return Array.from({length:8},(_,step)=>[1,4].map(ch=>trials.reduce((a,r)=>a+(r[ch]>step),0)))}
+let totals=counts();
+const nf=n=>n.toLocaleString("en-US");
+const position=trials.findIndex((d,i)=>d[0]===8300406382957&&i%2===1);
+let failed=[];
+const rack=document.querySelector(".rack");
+let current=1,chosen=position,playing=0,request,selected=-1;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+const boards=[$("ta"),$("tb")].map((c,k)=>{
+ const g=c.getContext("2d"),tint=k?"102,248,207":"255,167,81";
+ const d=document.createElement("canvas");d.width=d.height=44;
+ const pen=d.getContext("2d"),grad=pen.createRadialGradient(22,22,1,22,22,22);
+ for(const [x,a] of [[0,.97],[.27,.98],[.3,.56],[.44,.17],[.69,.043],[1,0]])grad.addColorStop(x,"rgba("+tint+","+a+")");
+ pen.fillStyle=grad;pen.fillRect(0,0,44,44);
+ pen.fillStyle=k?"#b1ffe4":"#ffdfa3";pen.beginPath();pen.arc(21,20,3,0,2*Math.PI);pen.fill();
+ const blank=document.createElement("canvas");blank.width=c.width;blank.height=c.height;
+ g.scale(2,2);const bg=blank.getContext("2d");bg.scale(2,2);bg.fillStyle=k?"#203a33":"#31322b";
+ for(let i=0;i<trials.length;i++){bg.beginPath();bg.arc(i%32*20+10,15*Math.floor(i/32)+7.5,5.5,0,Math.PI*2);bg.fill()}
+ return function render(from,kross){
+  g.globalAlpha=1;g.clearRect(0,0,c.width,c.height);g.drawImage(blank,0,0,640,240);
+  for(let i=0;i<trials.length;i++){
+   const count=trials[i][1+3*k],alpha=(count>=current?kross:0)+(count>=from?1-kross:0);
+   if(alpha<=0)continue;
+   g.globalAlpha=alpha;g.drawImage(d,i%32*20-12,15*Math.floor(i/32)-14.5);
+  }
+  g.globalAlpha=1;
+  if(selected!==-1){
+   const x=selected%32*20+10,y=15*Math.floor(selected/32)+7.5;
+   g.lineWidth=3;g.strokeStyle="#122620";g.beginPath();g.arc(x,y,11,0,Math.PI*2);g.stroke();
+   g.strokeStyle="#fff5dc";g.lineWidth=2;g.stroke();
+   g.lineWidth=1.8;g.beginPath();
+   for(let ang=0;ang<6;ang+=Math.PI*.5){
+    g.moveTo(x+15*Math.cos(ang),y+15*Math.sin(ang));g.lineTo(x+25*Math.cos(ang),y+25*Math.sin(ang))
+   }
+   g.stroke();
+  }
+ }
+});
+function light(from,amt){boards.forEach(draw=>draw(from,amt))}
+function readBoard(step,instant=false){
+ const old=current;current=step;
+ for(const [id,count] of [["a",totals[step-1][0]],["b",totals[step-1][1]]]){
+  $(id).textContent=count;
+  $(id+"count").textContent=count===512?"全亮":count===0?"全灭":count>256?"灭了 "+(512-count)+" 盏":"亮着 "+count+" 盏";
+ }
+ $("next").textContent=step===8?"重看第一拍":"下一拍　›";
+ $("back").disabled=step===1;
+ $("beat").textContent="第"+labels[step-1]+"拍";
+ $("text").textContent=actions[group][step-1];
+ for(let i=0;i<8;i++)rack.children[i].setAttribute("aria-current",String(i+1===step));
+ cancelAnimationFrame(request);
+ if(instant||reduce.matches||step===old){light(step,1);return}
+ const t=performance.now();
+ const fade=now=>{
+  const f=Math.max(0,Math.min(1,(now-t)/395));
+  light(old,step>old?(1-(1-f)**3):f*(2-f));
+  if(f<1)request=requestAnimationFrame(fade)
+ };
+ request=requestAnimationFrame(fade)
+}
+function endPlay(){
+ clearTimeout(playing);playing=0;
+ $("play").textContent="▶ 连播";$("play").setAttribute("aria-pressed","false")
+}
+function go(step){
+ endPlay();readBoard(step);
+}
+$("next").onclick=()=>go(current%8+1);
+$("back").onclick=()=>go(Math.max(1,current-1));
+$("play").onclick=()=>{
+ if(playing)return endPlay();
+ if(current===8)readBoard(1);
+ $("play").textContent="Ⅱ 暂停";$("play").setAttribute("aria-pressed","true");
+ function tick(){
+  readBoard(current+1);
+  if(current===8)return endPlay();
+  playing=setTimeout(tick,current<=2?3800:2450)
+ }
+ playing=setTimeout(tick,current===1?1640:850)
+};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)endPlay()});
+for(let n=1;n<=8;n++){
+ const key=document.createElement("button");key.type="button";key.textContent=n;key.setAttribute("aria-label","第"+labels[n-1]+"拍");
+ key.onclick=()=>go(n);rack.append(key);
+}
+function switchGroup(g){
+ endPlay();
+ group=g;
+ trials=allTrials.slice(512*g,512*(g+1));
+ failed=trials.map((r,i)=>r[4]<8?i:-1).filter(i=>i>=0);
+ totals=counts();
+ $("miss").hidden=!failed.length;
+ $("rows").replaceChildren();
+ $("note").textContent=mode[group]+"组，每种打法各 512 局";
+ document.querySelectorAll("#groups button").forEach((c,i)=>c.setAttribute("aria-pressed",String(i===g)));
+ for(let n=1;n<=8;n++){
+ const tr=document.createElement("tr");
+ for(const s of ["第"+labels[n-1]+"拍",...totals[n-1].map(nf)]){
+  const td=document.createElement("td");td.textContent=s;tr.append(td)
+ }
+ $("rows").append(tr)
+ }
+ selected=-1;
+ readBoard(current,true);record(group===1?position:0,false)
+}
+document.querySelectorAll("#groups button").forEach((c,i)=>c.onclick=()=>{
+ if(group!==i)switchGroup(i);
+});
+function record(i,show=true){
+ chosen=Math.min(trials.length-1,Math.max(0,Math.round(i)));
+ const r=trials[chosen];
+ $("slot").value=chosen+1;
+ $("key").textContent=mode[group]+"组　"+wind[chosen%2]+" 风向　·　"+r[0];
+ for(const [id,k,who] of [["replay",1,"照搬"],["fresh",4,"边看边调"]]){
+  const outcome=r[k]===8?reasons[0]:"接回 "+r[k]+" 次，"+reasons[r[k+1]];
+  $(id).textContent=who+"　"+outcome+"（"+(r[k+2]/1000).toFixed(3)+" 秒）"
+ }
+ $("same").textContent=(group===1&&chosen===position?
+ "这是片中重放动作时遇到的风。这里是八拍测试，影片最后那局用的是同一布局的二十四拍测试。":
+ "这里显示这两局各自的最终结果。上方灯板可以逐拍查看过程。")+
+ (r[2]===1||r[5]===1?" 窗前判停表示无法保证整球安全通过。":"");
+ if(show)$("pick").open=true;
+ selected=$("pick").open?chosen:-1;
+ cancelAnimationFrame(request);light(current,1)
+}
+function reveal(i,scroll=false){
+ endPlay();record(i);
+ if(scroll)$("pick").scrollIntoView({block:"nearest",behavior:reduce.matches?"instant":"smooth"})
+}
+$("slot").onchange=e=>reveal(Number(e.target.value)-1);
+$("slot").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();reveal(Number(e.target.value)-1)}};
+$("mate").onclick=()=>reveal(chosen^1);
+$("hero").onclick=()=>{if(group!==1)switchGroup(1);reveal(position)};
+$("miss").onclick=()=>reveal(failed.find(v=>v>chosen)??failed[0]);
+$("pick").ontoggle=()=>record(chosen,false);
+for(const c of [$("ta"),$("tb")]){
+ c.onclick=e=>{
+  const p=c.getBoundingClientRect();
+  const normal=(x,n)=>Math.max(0,Math.min(n-1,Math.floor(n*x)));
+  reveal(normal((e.clientX-p.left)/p.width,32)+32*normal((e.clientY-p.top)/p.height,16),true);
+ };
+ c.onkeydown=e=>{
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();reveal(chosen,true);$("slot").focus({preventScroll:true});return}
+  const d={ArrowLeft:-1,ArrowRight:1,ArrowDown:32,ArrowUp:-32}[e.key];
+  if(d){e.preventDefault();reveal(chosen+d)}
+ }
+}
+document.addEventListener("keydown",e=>{
+ if(e.target.closest("input,canvas,details")||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented)return;
+ const d={ArrowLeft:-1,ArrowRight:1}[e.key];
+ if(d){e.preventDefault();go(Math.max(1,Math.min(8,current+d)))}
+});
+switchGroup(1)
+</script>
+</body>
+</html>

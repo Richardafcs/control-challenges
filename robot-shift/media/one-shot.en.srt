@@ -1,0 +1,123 @@
+1
+00:00:00,000 --> 00:00:03,167
+The whole ball has to fit through
+this moving window.
+
+2
+00:00:03,167 --> 00:00:04,250
+The wind shifts.
+
+3
+00:00:04,250 --> 00:00:07,833
+Which paddle can send it back through?
+
+4
+00:00:07,833 --> 00:00:10,625
+We replay the last game's
+commands twice.
+
+5
+00:00:10,625 --> 00:00:12,250
+One change at a time.
+
+6
+00:00:12,250 --> 00:00:14,208
+Left, slide under the ball.
+
+7
+00:00:14,208 --> 00:00:16,250
+On the right, change the tilt.
+
+8
+00:00:16,250 --> 00:00:18,958
+Just over four degrees
+between the paddles.
+
+9
+00:00:20,542 --> 00:00:22,750
+A hit near the center goes wide.
+
+10
+00:00:22,750 --> 00:00:25,333
+The hit near the rim squeaks through.
+
+11
+00:00:25,333 --> 00:00:27,000
+Is tilt all it takes?
+
+12
+00:00:27,000 --> 00:00:29,833
+Tilt only on both sides.
+Opposite winds.
+
+13
+00:00:29,833 --> 00:00:31,458
+Reverse the wind. No luck.
+
+14
+00:00:31,458 --> 00:00:33,500
+A hairline gap.
+Too close to call.
+
+15
+00:00:33,500 --> 00:00:36,000
+Now change both position and tilt.
+
+16
+00:00:38,333 --> 00:00:39,750
+Both go through.
+
+17
+00:00:39,750 --> 00:00:42,333
+Let's try 256 new layouts.
+
+18
+00:00:42,333 --> 00:00:46,833
+One light per layout. The first return
+must clear in both winds.
+
+19
+00:00:46,833 --> 00:00:48,792
+Slide only.
+
+20
+00:00:48,792 --> 00:00:50,667
+Tilt only.
+
+21
+00:00:50,667 --> 00:00:53,000
+Slide and tilt.
+
+22
+00:00:53,000 --> 00:00:55,333
+Two lights are still out.
+
+23
+00:00:55,333 --> 00:00:57,667
+How does it choose a shot?
+
+24
+00:00:57,667 --> 00:01:00,083
+Here's what the robot sees.
+
+25
+00:01:00,083 --> 00:01:03,833
+We wrote a control policy that updates
+its plan as it watches.
+
+26
+00:01:03,833 --> 00:01:06,167
+First, where will the ball land?
+
+27
+00:01:06,167 --> 00:01:10,250
+Then, where will the window be
+when the ball comes back?
+
+28
+00:01:10,250 --> 00:01:11,667
+Watch it again.
+
+29
+00:01:11,667 --> 00:01:14,667
+[Simulated rally at actual speed]

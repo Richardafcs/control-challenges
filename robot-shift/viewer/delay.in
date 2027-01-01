@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#efecdf">
+<title>球到了，照片还在路上 · 借光</title>
+<style>
+:root{
+ --paper:#efecdf;--ink:#102729;--teal:#09655e;--dim:#4a5d58;--cinnabar:#a23219;
+ --line:#b9bcb1;--sun:#fdd296;--blue:#83ebdd;
+ --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","STSong",serif;
+ --sans:system-ui,"PingFang SC","Noto Sans CJK SC","Microsoft Yahei",sans-serif;
+ --type:"SFMono-Regular","Liberation Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink)}
+body{margin:0;font:16px/1.8 var(--sans);-webkit-font-smoothing:antialiased}
+body{background-image:url("data:image/svg+xml,%3Csvg width='134' height='134' viewBox='0 0 134 134' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.67' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='134' height='134' filter='url(%23n)' opacity='.057'/%3E%3C/svg%3E")}
+p{text-wrap:pretty}.lead p,.explain p,.onset p{text-wrap:balance}
+main,header,footer{width:min(91vw,1070px);margin-inline:auto}
+p,figure,h1,h2,h3{margin:0}
+button,input,summary{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{border:0;background:none;padding:0}
+button:hover,summary:hover{color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #137381;outline-offset:4px}
+[hidden]{display:none!important}
+.mark{display:inline-flex;align-items:center;gap:10px}
+.tag,.clock,time{font:14px/1.4 var(--type);font-variant-numeric:tabular-nums}
+h1,h2,.brand{font-family:var(--serif);font-weight:700;letter-spacing:.04em;line-height:1.4}
+header,footer,.head,.byline,figcaption,.row,.keys,.strip,.jump,.lead,.transport,.neck,.onset{
+ display:flex;align-items:center;justify-content:space-between
+}
+header{border-bottom:1px solid var(--ink);padding:14px 0 9px}
+.brand{font-size:20px;white-space:nowrap;letter-spacing:.12em}
+.brand .birds{width:63px;height:29px}
+.head{gap:18px}
+.minor{font-size:14px;color:var(--dim)}
+.tag{font-size:12px;color:var(--dim);letter-spacing:.13em}
+.star{width:10px;height:10px;background:var(--cinnabar);transform:rotate(45deg);display:inline-block;margin-right:8px}
+#mute{display:flex;align-items:center;gap:7px;font-size:14px;min-height:36px}
+#mute svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+#mute[aria-pressed=true] .wave,#mute[aria-pressed=false] .cross{display:none}
+.lead{gap:4.6%;padding:21px 0 22px;align-items:center}
+h1{font-size:clamp(31px,3.2vw,45px);white-space:nowrap;letter-spacing:.035em}
+h1 em{color:var(--cinnabar);font-style:normal}
+.lead p{font-size:16px;color:var(--dim);max-width:28em;line-height:1.8}
+.lead p b{color:var(--ink);font-weight:600}.lead p{white-space:normal}
+.show{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.89fr);
+ gap:0 clamp(12px,2.45vw,31px)
+}
+figcaption,.label{font-size:16px;line-height:1.5;font-weight:650}
+figcaption{margin-bottom:11px;gap:5px;border-top:2px solid currentColor;padding-top:8px}
+figure{min-width:0}
+#live figcaption{color:var(--teal)}
+#exposed figcaption{color:var(--cinnabar)}
+.clock{font-size:17px;letter-spacing:-.025em}
+.stage{isolation:isolate;position:relative;line-height:1;background-color:#192b2a;aspect-ratio:6/7}
+canvas{display:block;width:100%;height:100%;aspect-ratio:6/7}
+.stage::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px #0a202b33;pointer-events:none}
+#raw{display:grid;grid-template-rows:auto minmax(0,1fr)}
+#raw .marks{display:grid;grid-template-rows:1fr 1fr;gap:2px;background:#566461}
+#raw .view{background:#13252d;display:flex;align-items:center;justify-content:center;isolation:isolate;position:relative}
+#raw img{display:block;width:calc(100% - 24px);height:100%;object-fit:contain;position:absolute;top:0;right:0;image-rendering:pixelated}
+#raw .label{position:absolute;top:9%;left:4px;font:13px/1.5 var(--sans);writing-mode:vertical-rl;color:#b8d7d7;letter-spacing:.14em}
+#raw .pixels{display:none}#raw .noise{font-size:12px;font-weight:500;color:var(--dim);white-space:nowrap}
+#ballB.near circle{fill-opacity:.23;stroke-dasharray:13 12.13;stroke-width:4}
+#raw .rule{font-size:12px;font-weight:500;letter-spacing:0;color:var(--dim)}
+.controls{padding:9px 0 11px}
+.transport,.row{gap:18px}
+.transport{justify-content:flex-start;gap:19px;min-height:60px}
+.play,#reveal{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--ink);color:var(--paper);min-height:46px;padding:0 21px;white-space:nowrap;font-size:16px}
+.play{width:152px;min-width:122px}
+.play:hover,#reveal:hover{background:var(--teal);color:white}
+.play[aria-pressed=true] .triangle,.play[aria-pressed=false] .pause{display:none}
+.play svg,.nudge svg{width:13px;height:15px;fill:currentColor;display:block}
+.nudge{min-height:44px;width:37px;display:grid;place-items:center;flex:none}
+.keys{flex:auto;gap:6px}
+.jump{display:flex;justify-content:flex-start;gap:4px 24px;flex-wrap:wrap;min-width:0}
+.jump button{min-height:38px;font-size:15px;white-space:nowrap}
+.jump b{font-weight:500;padding-bottom:3px}
+.jump button[aria-current=true] b{color:var(--cinnabar);font-weight:680;border-bottom:2px solid var(--cinnabar)}
+.mouse{color:var(--dim);font-size:13px}
+input[type=range]{
+ appearance:none;width:100%;min-width:0;display:block;flex:1;margin:0;height:38px;touch-action:pan-y;
+ background:linear-gradient(var(--ink),var(--ink)) left center/100% 1px no-repeat,
+ repeating-linear-gradient(90deg,#6e7b72 0 1px,transparent 1px calc(100% / 14)) center center/calc(100% - 22px) 16px no-repeat,
+ repeating-linear-gradient(90deg,#7a898166 0 1px,transparent 1px calc(100% / 70)) center center/calc(100% - 22px) 7px no-repeat
+}
+input::-webkit-slider-thumb{appearance:none;width:22px;height:34px;background:var(--cinnabar);
+ clip-path:polygon(0 0,100% 0,58% 31%,58% 100%,42% 100%,42% 31%)}
+input::-moz-range-thumb{appearance:none;width:22px;height:34px;background:var(--cinnabar);border:0;
+ clip-path:polygon(0 0,100% 0,58% 31%,58% 100%,42% 100%,42% 31%)}
+.explain{border-block:1px solid var(--line);display:grid;grid-template-columns:1fr 2fr;gap:4%;padding:15px 0;align-items:baseline}
+.explain h2{font-size:clamp(21px,2.05vw,29px);color:var(--teal)}
+.explain p{font-size:17px;max-width:40em;line-height:1.95;min-height:3.9em}
+.explain .n{font-family:var(--type);letter-spacing:-.05em}
+details{border-bottom:1px solid var(--line);padding:0}
+summary{padding:13px 0;font-size:15px;color:var(--dim);cursor:pointer}
+details p{font-size:15px;line-height:1.88;max-width:44em;padding:0 0 15px}
+.later{padding:64px 0 0}
+.neck{display:flex;justify-content:flex-start;gap:14px;color:var(--cinnabar);letter-spacing:.08em;font-size:14px}
+.neck::after{content:"";height:1px;background:var(--line);flex:1}
+.later h2{font-size:clamp(26px,2.73vw,38px);margin:13px 0 10px}
+#reveal{min-height:52px}
+#reveal svg{width:22px}
+.onset{gap:24px;align-items:flex-end;padding-bottom:28px}
+.onset p{max-width:36em;color:var(--dim);font-size:17px}
+.desk{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:5.5%}
+#second{border-top:1px solid var(--ink);padding-top:22px;position:relative}
+.plate{background:#0d1c21;color:#dbedea}
+#graph{display:block;width:100%;height:auto}
+.cue{color:#eff5f1;font-size:15px;white-space:nowrap;margin-left:4px}
+.plate .row{padding:7px 13px}
+.plate .tag,.plate time{font-size:13px;color:#b7ccca}
+.plate .tag{letter-spacing:.045em}
+#test{padding:12px 1px}
+#test .transport{gap:9px;min-height:48px}
+#test .play{width:auto;min-width:112px;padding:0 16px}
+#test .nudge{width:26px}
+#test .keys{gap:3px}
+#test .jump{justify-content:flex-start;gap:15px}
+#test .jump button{font-size:14px}
+.story .row{justify-content:flex-start;gap:20px 33px}
+.token{width:22px;height:2px;background:var(--teal);display:inline-block;position:relative;vertical-align:middle;margin-right:13px;margin-bottom:4px}
+.token::after{content:"";position:absolute;width:10px;height:10px;right:0;top:-4px;border-radius:50%;background:var(--teal)}
+.lost .token{height:0;border-bottom:2px dashed var(--cinnabar);background:none}
+.lost .token::after{content:"×";width:14px;height:14px;right:-4px;top:-6px;font:700 14px/14px var(--sans);text-align:center;color:var(--paper);background:var(--cinnabar)}
+.story .row span{font-size:15px}
+.story h3{font:bold clamp(22px,2.2vw,31px)/1.5 var(--serif);padding:18px 0 10px}
+.story p{text-wrap:balance;max-width:26em;line-height:1.92;font-size:17px}
+.story .permanent{color:var(--dim);font-size:15px;margin-top:17px;border-top:1px solid var(--line);padding:16px 0}
+footer{border-top:1px solid var(--ink);margin-top:52px;padding:19px 0 40px;font-size:13px;color:var(--dim);gap:14px}
+footer p{max-width:40em}
+#top{min-height:42px;min-width:72px;white-space:nowrap}
+#fallback{display:block;position:relative;padding:26px 0;color:var(--cinnabar)}
+@media(min-width:901px){
+ main,header,footer{max-width:max(855px,118svh)}
+}
+@media(min-width:961px) and (max-height:852px){
+ header{padding:10px 0 6px}.lead{padding:14px 0}
+ .explain{padding:13px 0}.lead h1{font-size:min(3.32vw,41px)}
+ .controls{padding:6px 0 8px}.transport{min-height:54px}
+}
+@media(min-width:961px) and (max-height:770px){
+ main,header,footer{width:min(89vw,860px)}
+ .lead h1{font-size:36px}.lead p{font-size:15px}
+ #raw .rule{display:none}
+ .lead{padding:12px 0}
+}
+@media(max-width:960px){
+ .lead{display:block;padding:22px 0 23px}.lead p{max-width:44em;margin-top:9px}
+ .clock{font-size:15px}.tag{font-size:11px}
+ #raw .rule{display:none}.story .row{gap:17px}.desk{gap:4%}
+}
+@media(max-width:800px){
+ .show{grid-template-columns:1fr 1fr;gap:0 15px}
+ #raw,.controls,.explain,details{grid-column:1/-1}
+ .show>.controls{grid-row:2}
+ #raw{grid-row:4;padding:22px 0 5px}
+ #raw .marks{grid-template-rows:none;grid-template-columns:1fr 1fr;gap:3px}
+ #raw .rule{display:none}
+ #raw .view{display:flex;flex-direction:column-reverse;background:#13252d}#raw img{width:100%;height:auto;position:static}#raw .label{position:static;writing-mode:horizontal-tb;line-height:22px}
+ .explain{display:block;grid-row:3}.explain p{margin-top:7px;min-height:0}
+ .desk{grid-template-columns:1fr;gap:12px}
+ .later{padding-top:44px}.story p{max-width:100%}
+ .onset{display:block}#reveal{margin:18px 0 0}
+ .transport,.row{gap:12px}.mouse{display:none}.controls{padding:10px 0}
+}
+@media(min-width:801px){
+ .show>.controls,.explain{grid-column:1/-1}
+}
+@media(max-width:610px){
+ .head{gap:12px}.tag{display:none}.brand{font-size:17px}.brand .birds{width:44px}
+ .minor{font-size:12px}header{padding:12px 0 10px}
+ .lead{padding:17px 0}.lead p{font-size:15px}
+ h1{font-size:clamp(24px,6.8vw,34px);letter-spacing:.018em;white-space:normal}
+ .show{gap:0 8px}.lead br{display:none}.lead p{text-wrap:pretty}figcaption{font-size:14px;line-height:1.4}
+ figure:not(#raw) figcaption{display:block;min-height:40px;margin-bottom:7px}
+ .clock{display:block;font-size:14px;letter-spacing:.03em}
+ .play,#test .play{min-height:44px;min-width:84px;width:96px;padding:0 13px;gap:8px;font-size:14px}
+ .keys{gap:1px}.transport{gap:5px;min-height:50px;margin-bottom:2px}.nudge{width:30px}
+ .jump,#test .jump{width:100%;justify-content:space-between;gap:0 6px}
+ .jump button,#test .jump button{font-size:14px;min-height:38px}
+ .explain{padding:14px 0 17px}.explain p,.story p,.onset p{font-size:16px;line-height:1.8}
+ .explain p{min-height:3.6em;text-wrap:pretty}.story h3{font-size:23px}
+ .later{padding-top:35px}.later h2{font-size:25px}.story .row{gap:18px}
+ .plate .tag{display:inline}
+ #raw .label{font-size:11px}footer{margin-top:27px;padding-bottom:28px}
+}
+@media(max-width:360px){
+ header .minor{display:none}#mute{font-size:13px}.explain p{font-size:15px}
+ .jump button,#test .jump button{font-size:13px}
+ .plate .row{gap:9px;padding:7px 9px}.plate .tag,.plate time{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){button{transition:color .15s,background-color .15s}}
+@media print{
+ @page{size:landscape;margin:9mm}
+ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #mute,.controls,#timing,#test,#top,.exp-note{display:none!important}
+ main,header,footer{width:96%;max-width:1050px}
+ header{padding-top:17px;padding-bottom:15px}
+ .show{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.89fr)}
+ #raw{grid-column:3;grid-row:1;padding:0}
+ #raw .noise{display:none}#raw .pixels{display:block}
+ #raw .marks{grid-template-rows:1fr 1fr;grid-template-columns:1fr}
+ #raw .view{aspect-ratio:auto}#raw .label{position:absolute;writing-mode:vertical-rl}
+ #raw img{position:absolute;top:0;right:0;width:calc(100% - 24px);height:100%}
+ .lead{display:flex;gap:32px;align-items:center;padding:22px 0 24px}
+ .lead h1{font-size:clamp(28px,3.5vw,43px)}#raw .rule{display:block}
+ .lead p{font-size:16px}.explain{display:flex;align-items:center;gap:24px;border:0;padding:19px 0}
+ .explain h2{white-space:nowrap;font-size:clamp(19px,2.45vw,29px)}.explain p{min-height:0;font-size:16px;text-wrap:balance}
+ footer{margin-top:0;padding:11px 0 17px}footer br{display:none}footer p{max-width:none;font-size:13px;letter-spacing:.03em}
+ footer p::first-line{color:#273c39}
+ footer p::after{content:"";display:inline-block;width:9px;height:9px;margin-left:16px;background:var(--cinnabar);transform:rotate(45deg)}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <path id="bird" d="M16-3Q13-5 11-4Q10-6 6-5Q4-4 2-9Q-3-15-13-21Q-8-15-6-11Q-5-6-9-3L-20-2L-13 1L-22 8L-10 6Q-5 6-3 4Q-1 4-3 13L-6 20Q2 14 5 9Q7 5 6 2Q11 1 16-3Z"/>
+  <path id="next" d="M0 1L9 7.5 0 14ZM10 1H12V14H10Z"/>
+  <g id="toggle">
+   <path class="triangle" d="M0 0V15L13 7.5Z"/>
+  </g>
+ </defs>
+</svg>
+<header>
+ <div class="head">
+   <div class="mark brand">
+    <svg class="birds" viewBox="0 0 110 48" aria-hidden="true">
+     <use href="#bird" transform="translate(28 25) rotate(7)" fill="#09655e"/>
+     <circle cx="55" cy="24" r="3.8" fill="#1f322c"/>
+     <use href="#bird" transform="translate(82 25) scale(-1 1) rotate(7)" fill="#b3361f"/>
+    </svg>
+    双燕球社
+   </div>
+   <span class="minor">《借光》片后实验</span>
+ </div>
+ <div class="head">
+   <span class="tag">ROBOT SHIFT　/　WINDOW RALLY</span>
+   <button id="mute" type="button" aria-pressed="false" aria-label="静音">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+     <path d="M3 9v6h4l6 5V4L7 9Z"/>
+     <path class="wave" d="M16 9Q19 12 16 15M19 6Q25 12 19 18"/>
+     <path class="cross" d="M17 10l5 5m-5 0 5-5"/>
+    </svg>
+    <span>击球声开</span>
+   </button>
+ </div>
+</header>
+<main>
+ <div class="lead">
+  <h1>球到了，<em>照片还在路上。</em></h1>
+  <p>青拍碰到球时，最新的照片有多旧？<br>两幅大图按仿真记录重拍，<b>小图是它收到的原图</b>。</p>
+ </div>
+ <noscript>请启用 JavaScript 查看两路原图和慢动作。</noscript>
+ <div id="fallback" role="alert" hidden></div>
+ <section class="show" aria-label="此刻与曝光时刻">
+  <figure id="live">
+   <figcaption>此刻的球场 <time class="clock" id="now">0.596 s</time></figcaption>
+   <div class="stage"><canvas width="624" height="728" id="nowPlate" aria-label="仿真这一刻的三维重拍"></canvas></div>
+  </figure>
+  <figure id="exposed">
+   <figcaption>最新照片拍下时 <time class="clock" id="earlier">0.570 s</time></figcaption>
+   <div class="stage"><canvas width="624" height="728" id="thenPlate" aria-label="最近收到的照片拍摄时的三维重拍"></canvas></div>
+  </figure>
+  <figure id="raw">
+   <figcaption>机械臂收到的原图<span class="noise" title="每幅 224 × 160">小橙点是干扰</span><span class="rule pixels">每幅 224 × 160</span></figcaption>
+   <div class="marks">
+    <div class="view"><img id="front" width="224" height="160" alt="延迟送达的正面相机图，橙色小球在左边"><span class="label">正面</span></div>
+    <div class="view"><img id="above" width="224" height="160" alt="延迟送达的俯视相机图，橙色小球在左边"><span class="label">俯视</span></div>
+   </div>
+  </figure>
+  <div class="controls" id="first">
+   <div class="transport">
+    <button class="play" type="button" aria-pressed="false">
+     <svg viewBox="0 0 13 15" aria-hidden="true"><use href="#toggle" class="triangle"/><path class="pause" d="M0 0h4v15H0ZM8 0h4v15H8Z"/></svg>
+     <span>慢放</span>
+    </button>
+    <div class="keys">
+     <button class="nudge prev" aria-label="回退两毫秒"><svg viewBox="0 0 13 15" aria-hidden="true"><use href="#next" transform="translate(13 0) scale(-1 1)"/></svg></button>
+     <input type="range" id="scrub" min="520" max="660" step="2" value="596" aria-label="球场上的时刻，每小格两毫秒">
+     <button class="nudge next" aria-label="前进两毫秒"><svg viewBox="0 0 13 15" aria-hidden="true"><use href="#next"/></svg></button>
+    </div>
+   </div>
+   <div class="row">
+    <div class="jump">
+     <button data-t="520"><b>定下目标</b></button>
+     <button data-t="596" aria-current="true"><b>触球</b></button>
+     <button data-t="610"><b>一升一降</b></button>
+     <button data-t="630"><b>看到回弹</b></button>
+    </div>
+    <span class="mouse">拖动刻度，或用方向键逐格看　·　慢放至 1/30 速</span>
+   </div>
+  </div>
+  <div class="explain" aria-live="polite" aria-atomic="true">
+   <h2 id="line"></h2><p id="remark"></p>
+  </div>
+ </section>
+ <details id="timing">
+  <summary>两只钟到底差多少？</summary>
+  <p>相机每隔 10 毫秒拍一组图，过 20 毫秒送到。触球这一步从 0.596 秒开始。这时刚收到不久的那组图，是 0.570 秒拍的，0.590 秒送到。又过了 6 毫秒，所以两幅大图相差 26 毫秒。图里的球心高度差按仿真坐标计算。</p>
+  <p>触球持续多久，这个模型没有测量。它在 2 毫秒的仿真步开始时施加冲量，在步末记下有效回击。球面在这一步开始时与拍面重叠约 2.45 毫米，这是离散仿真的误差。慢放里的击球声根据步末时刻配上。</p>
+  <p>相机原图每幅 224 × 160 像素，散落的小橙点是模拟的干扰。策略在正面和俯视图里找成团的橙色像素，再用前后几张照片估计球速。两幅大图是同一固定机位的三维重拍，便于比较。这版控制策略只用简化的合成相机图、时钟和伺服参考状态。</p>
+ </details>
+ <section class="later" id="test" aria-labelledby="question">
+  <div class="neck"><i class="star"></i> 同一局，再试一次</div>
+  <h2 id="question">定好这一拍，就让它闭眼呢？</h2>
+  <div class="onset">
+   <p>青拍定好目标后，两只球拍都不再看新照片。<br>青拍还能把球送过窗吗？红拍能接到吗？</p>
+   <button type="button" id="reveal" aria-controls="second">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+     <path d="M2 12Q12-3 22 12Q12 27 2 12M12 8a4 4 0 1 0 .1 0M3 21L21 3"/>
+    </svg>就从这里闭眼
+   </button>
+  </div>
+  <div id="second" hidden>
+   <div class="desk">
+    <div>
+     <div class="plate">
+      <div class="row">
+       <span class="cue" id="passage">青拍接球</span>
+       <span class="tag">正面投影　1/6 速</span>
+       <time id="testTime">0.520 s</time>
+      </div>
+      <svg id="graph" viewBox="0 0 616 516" role="img" aria-label="同一颗来球，两种打法的球路与移动窗口。重叠的线表示两球位置一样。">
+       <defs>
+        <pattern id="lines" width="50" height="50" patternUnits="userSpaceOnUse">
+         <path d="M50 0H0V50" stroke="#1a363d" fill="none" stroke-width="1.2"/>
+        </pattern>
+       </defs>
+       <rect x="8" y="5" width="600" height="500" fill="url(#lines)"/>
+       <line x1="308" x2="308" y1="0" y2="516" stroke="#356360" stroke-width="2" stroke-dasharray="3 9"/>
+       <path id="net" stroke="#385659" fill="none" stroke-width="8"/>
+       <path id="opening" stroke="#f8e6be" stroke-width="6" fill="none"/>
+       <g id="tracePaths" fill="none" stroke-linejoin="round" stroke-width="3.5">
+        <path id="shared" stroke="#e1d9b5"/>
+        <path id="pathA" stroke="#77efdc"/>
+        <path id="pathB" stroke="#ff9f65" stroke-dasharray="9 7"/>
+       </g>
+       <g id="bats"></g>
+       <g fill="#b6c8c6" font-size="22" text-anchor="middle" letter-spacing="2">
+        <text x="121" y="506">青拍</text>
+        <text x="502" y="506">红拍</text>
+       </g>
+       <g id="ballA">
+        <circle r="16" fill="#163c3f" stroke="#77efdc" stroke-width="3"/>
+        <circle r="5" fill="#77efdc"/>
+       </g>
+       <g id="ballB">
+        <circle r="16" fill="#50280e" stroke="#ff9f65" stroke-width="3"/>
+        <path d="M-6-6L6 6M6-6L-6 6" stroke="#ffad83" stroke-width="3"/>
+       </g>
+       <g id="one">
+        <circle r="16" fill="#f6eac2"/>
+        <circle r="4.5" fill="#61472d"/>
+       </g>
+      </svg>
+     </div>
+     <div class="transport">
+      <button class="play" type="button" aria-pressed="false">
+       <svg viewBox="0 0 13 15" aria-hidden="true"><use href="#toggle" class="triangle"/><path class="pause" d="M0 0h4v15H0ZM8 0h4v15H8Z"/></svg>
+       <span>看球路</span>
+      </button>
+      <div class="keys">
+       <button class="nudge prev" aria-label="前一格"><svg viewBox="0 0 13 15" aria-hidden="true"><use href="#next" transform="translate(13 0) scale(-1 1)"/></svg></button>
+       <input type="range" id="through" min="520" max="1436" step="2" value="520" aria-label="两种打法的仿真时刻，每格两毫秒">
+       <button class="nudge next" aria-label="后一格"><svg viewBox="0 0 13 15" aria-hidden="true"><use href="#next"/></svg></button>
+      </div>
+     </div>
+     <div class="jump">
+      <button data-t="598"><b>青拍回击</b></button>
+      <button data-t="980"><b>红拍移位</b></button>
+      <button data-t="1078"><b>红拍回击</b></button>
+      <button data-t="1436"><b>看结果</b></button>
+     </div>
+    </div>
+    <div class="story" aria-live="polite" aria-atomic="true">
+     <div class="row">
+       <span><i class="token"></i>一直看球</span>
+       <span class="lost"><i class="token"></i>定好就闭眼</span>
+     </div>
+     <h3 id="resultTitle"></h3>
+     <p id="result"></p>
+     <p class="permanent">白球表示两局的球还在同一处。要过窗，整颗球得钻进两条浅色短线之间。这里只画正面，过窗按三维仿真判定。</p>
+    </div>
+   </div>
+   <details>
+    <summary>怎样让它「闭眼」？</summary>
+    <p>实验员事后选取影片里的这一球，用两个相同的场地、球和风各打一次。其中一次从 0.520 秒那条指令之后停止读图和更新计划。时间和伺服参考状态还在变化，两只球拍仍会动。这和片中的免费重放不同。免费重放会照搬相反风向下的一整套旧指令。</p>
+    <p>这两次到 0.670 秒为止，每条指令都相同。下一刻，一直看球的策略开始为红拍规划。停看的一边没有新计划，红拍趋向待机位置，碰巧也接到了球。它回的球太低，在窗前判停。图就停在这一步，没有模拟撞框后的运动。</p>
+    <p>0.520 秒这个分界点来自对录像的事后分析。控制器事先不知道哪一次更新会是最后一次。这里只看一个场景，结果没有计入批量测试。</p>
+   </details>
+  </div>
+ </section>
+</main>
+<footer>
+ <p>《借光》　双拍穿窗　·　手写视觉反馈控制　·　MuJoCo 仿真<br>　压力布局 8300406382957，风向 B。</p>
+ <button type="button" id="top">回到开头 ↑</button>
+</footer>
+<script type="application/json" id="reel">@@PLATES@@</script>
+<script type="application/json" id="record">@@TIMES@@</script>
+<script>
+"use strict";
+const el = id=>document.getElementById(id);
+const inputs = JSON.parse(el("record").textContent);
+const reel = JSON.parse(el("reel").textContent);
+const floor = Math.floor, max = Math.max, min = Math.min;
+const sec = ms=>(ms/1000).toFixed(3)+" s";
+const bound = (t,start,end)=>min(end,max(start,t));
+const set = (tag,txt)=>{if(el(tag).textContent!==txt)el(tag).textContent=txt};
+const asTime = (id,t)=>{
+ const b = el(id);
+ b.textContent = sec(t);
+ b.dateTime = "PT"+(t/1000).toFixed(3)+"S";
+};
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const plates = new Map(reel.pictures.map(([ms,hash,text])=>[ms,text]));
+const photos = new Map();
+function loadPhoto(t){
+ if(!photos.has(t)){
+   const ready=new Promise((resolve,reject)=>{
+     const im=new Image();
+     im.onload=()=>resolve(im);
+     im.onerror=()=>reject(new Error("图片无法解码"));
+     im.src="data:image/webp;base64,"+plates.get(t);
+   });
+   photos.set(t,ready);
+ }
+ // Decode a moving region, rather than keeping two full films in memory.
+ if(photos.size>22){
+   const far=[...photos.keys()].sort((a,b)=>Math.abs(t-b)-Math.abs(t-a));
+   photos.delete(far[0]);
+ }
+ return photos.get(t);
+}
+function error(){
+ el("fallback").hidden=false;
+ set("fallback","照片加载失败。请用新版浏览器打开完整的离线文件。");
+}
+const raw=inputs.sensors.map(s=>s.stills.map(im=>{
+ const image=new Image(); image.src=im.src;
+ return image;
+}));
+const pair=[el("nowPlate").getContext("2d"),el("thenPlate").getContext("2d")];
+let serial=0, lastSensor=-1;
+function marks(now,playing){
+ if(playing)return ["同一颗球，两个时刻","看拍子上方。左边的球开始往上弹时，右边会发生什么？"];
+ if(now<540)return ["青拍选好落点了","球还离得远，青拍已算好往哪儿迎，拍面倾多少。它继续看球，这一拍的目标却没再变。"];
+ if(now<596)return ["拍子正在往上迎","快门每隔十毫秒开一次，照片再用二十毫秒送到。右边的时间一跳一跳。"];
+ if(now===596)return ["差了一整颗球还多","照片拍下 26 毫秒后，球心已下降四厘米多。青拍靠预测提前迎了上去。"];
+ if(now<610)return ["球已经弹起来了","左边的球开始往上飞。留意右边，下一张照片上，球又往下走了。"];
+ if(now<620)return ["一颗球，两个方向","左边刚弹起，右边这一张比上一张还低。要是等到看清接触再动手，这一拍早就过去了。"];
+ if(now<630)return ["这张已拍在回弹之后","球刚弹起不久。比较相机最近的两张图，球心还是比上一张略低。"];
+ return ["这才看见球升起来","收到回弹后的第二组图，程序终于发现球在上升。它从这里重新估算球路，准备让红拍接下一球。"];
+}
+async function moment(now,playing){
+ const ticket=++serial;
+ const k=floor((now-inputs.first)/inputs.tick);
+ const then=inputs.sensors[k].exposed;
+ try{
+   const pictures=await Promise.all([loadPhoto(now),loadPhoto(then),...raw[k].map(p=>p.decode())]);
+   if(ticket!==serial)return;
+   for(let i=0;i<2;i++)pair[i].drawImage(pictures[i],0,0);
+   if(k!==lastSensor){
+     el("front").src=raw[k][0].src;
+     el("above").src=raw[k][1].src;
+     lastSensor=k;
+   }
+   asTime("now",now);asTime("earlier",then);
+   const [title,remark]=marks(now,playing);
+   set("line",title);set("remark",remark);
+   el("nowPlate").setAttribute("aria-label","球场上的 "+sec(now));
+   el("thenPlate").setAttribute("aria-label","相机曝光时的 "+sec(then));
+   for(const t of [now+2,now+4,then+10]){
+     if(plates.has(t))loadPhoto(t).catch(error);
+   }
+ }catch(e){error()}
+}
+let ac=null,clack=null,silent=false;
+function audioReady(){
+ if(silent)return;
+ try{
+   if(!ac){
+     const ctor=window.AudioContext||window.webkitAudioContext;
+     if(!ctor)throw Error();
+     ac=new ctor();
+     const pcm=atob(reel.sound);
+     clack=ac.createBuffer(1,pcm.length/2,reel.hz);
+     const a=clack.getChannelData(0);
+     for(let i=0;i<a.length;i++){
+       let n=pcm.charCodeAt(2*i)+pcm.charCodeAt(2*i+1)*256;
+       if(n>=32768)n-=65536;
+       a[i]=n/32768*.72;
+     }
+   }
+   if(ac.state==="suspended")ac.resume().catch(()=>{});
+ }catch(e){el("mute").hidden=true}
+}
+el("mute").onclick=()=>{
+ silent=!silent;
+ el("mute").setAttribute("aria-pressed",String(silent));
+ el("mute").querySelector("span").textContent=silent?"击球声关":"击球声开";
+ if(!silent)audioReady();
+};
+function playNote(){
+ if(!silent && ac && ac.state==="running" && clack){
+   const src=ac.createBufferSource();src.buffer=clack;src.connect(ac.destination);src.start();
+ }
+}
+function move(tag,x,y){el(tag).setAttribute("transform","translate("+x+" "+y+")")}
+const sx=308,sz=537;
+const coord=r=>[sx+r[0],sz-r[1]];
+const [aa,bb]=[inputs.full,inputs.closed];
+const xy=[aa,bb].map(rows=>rows.map(row=>coord(row).join(",")));
+const path=(d,values)=>el(d).setAttribute("d",values);
+function visible(tag,on){el(tag).style.display=on?"":"none"}
+const ns="http://www.w3.org/2000/svg";
+function bat(method,side){
+ const g=document.createElementNS(ns,"g");
+ const oval=document.createElementNS(ns,"ellipse");
+ const back=document.createElementNS(ns,"rect");
+ g.append(back,oval);
+ el("bats").append(g);
+ const colour=method?"#ff9f65":"#77efdc";
+ back.setAttribute("height",2*inputs.thick);
+ back.setAttribute("x",-inputs.face);back.setAttribute("y",-inputs.thick);
+ back.setAttribute("width",2*inputs.face);
+ back.setAttribute("fill",colour);
+ back.setAttribute("rx","3");
+ oval.setAttribute("rx",inputs.face);
+ oval.setAttribute("cy",-inputs.thick);
+ oval.setAttribute("stroke",colour);
+ oval.setAttribute("stroke-width","1.65");
+ oval.setAttribute("fill",method?"#532816":"#143c40");
+ if(method){oval.setAttribute("stroke-dasharray","5 4");g.setAttribute("opacity",".82")}
+ return (i,same)=>{
+   g.style.display=method&&same?"none":"";
+   const r=(method?bb:aa)[i],a=2+side*5;
+   const [x,z,nx,ny,nz]=r.slice(a,a+5);
+   g.setAttribute("transform","translate("+(sx+x)+" "+(sz-z)+") rotate("+(Math.atan2(nx,nz)*180/Math.PI)+")");
+   oval.setAttribute("ry",Math.max(.5,Math.abs(ny)*inputs.face));
+   for(const [shape,att] of [[oval,"stroke"],[back,"fill"]])shape.setAttribute(att,same?"#e1d9b5":colour);
+ };
+}
+const bats=[bat(1,0),bat(1,1),bat(0,0),bat(0,1)];
+const following=new Set([598,1078]);
+function court(t,playing){
+ const i=(t-inputs.first)/inputs.step,half=inputs.height/2;
+ const z=sz-inputs.gate[i],upper=z-half,lower=z+half;
+ path("net","M308 0V"+upper+"M308 "+lower+"V516");
+ path("opening","M288 "+upper+"h40M288 "+lower+"h40");
+ asTime("testTime",t);
+ const red=floor((1076-inputs.first)/inputs.step);
+ // Draw the identical inbound ball only once, before the two replies diverge.
+ path("shared","M"+xy[0].slice(0,min(red,i)+1).join(" L"));
+ path("pathA",i>red?"M"+xy[0].slice(red,i+1).join(" L"):"");
+ path("pathB",i>red?"M"+xy[1].slice(red,i+1).join(" L"):"");
+ const common=t<=1076;
+ el("shared").setAttribute("opacity",common?1:String(max(.12,1-(t-1076)/100)));
+ visible("one",common);visible("ballA",!common);visible("ballB",!common);
+ // At the first outgoing step the two silhouettes almost coincide. Leave
+ // gaps in the orange ring so both centres can stay at their real positions.
+ el("ballB").classList.toggle("near",!common&&Math.hypot(aa[i][0]-bb[i][0],aa[i][1]-bb[i][1])<2*inputs.radius);
+ move("ballB",...coord(bb[i]));move("ballA",...coord(aa[i]));move("one",...coord(aa[i]));
+ for(const fn of bats)fn(i,t<=680);
+ set("passage",t<598?"青拍迎球":t<838?"青拍回球":t<1078?"红拍迎球":t<1364?"红拍回球":t<1436?"一球过窗":"仿真判停");
+ let h="两边都等到了球。",p="看中间的窗。只要两种打法的球路还重合，场上就只画一颗白球。";
+ if(playing){
+   h="先看青拍，再看红拍。";
+   p="两次仿真从同一个发球开始。青线一直看球，橙色虚线在青拍定下目标后就不再读图。";
+ }else if(t<598){
+   h="现在闭眼。";
+   p="青拍定好了目标。从这一刻起，一局照常看球，另一局不再用新照片改计划。";
+ }else if(t<680){
+   h="闭眼也打中了。";
+   p="从定好目标到青拍触球，一直看球那边又收到七组图。两边发给球拍的指令仍然一样。";
+ }else if(t<1078){
+   h="球还没到，红拍先动了。";
+   p="右边的红拍有了两个位置。青色的在迎球，橙色的只是往待机位置走。";
+ }else if(t<1436){
+   h="红拍居然也打到了。";
+   p="闭眼那局，红拍只是在往待机位置走，碰巧接到了球。接着看，两颗球能飞到一样高吗？";
+ }else{
+   h="都打到了。只有一颗回得去。";
+   p="闭眼那局，红拍回位时碰巧接到球，回球却太低。两拍就结束了。图停在这里，另一局还在继续，整局接回二十四拍。";
+ }
+ set("resultTitle",h);set("result",p);
+}
+const players=[];
+function transport(which,render,rate,hitTimes){
+ const root=el(which),btn=root.querySelector(".play"),track=root.querySelector("input");
+ const keys=[...root.querySelectorAll("button[data-t]")],text=btn.querySelector("span");
+ const start=+track.min,stop=+track.max,step=+track.step;
+ const label=text.textContent;
+ let time=+track.value, playing=false,next=0,origin=null,held=false;
+ function setHead(t){
+   time=bound(start+Math.round((t-start)/step)*step,start,stop);
+   track.value=String(time);
+   track.setAttribute("aria-valuetext",time+" 毫秒");
+   for(const key of keys)key.setAttribute("aria-current",String(+key.dataset.t===time));
+   render(time,playing);
+ }
+ function pause(at=time,manual=false){
+   held=manual && at<stop;
+   playing=false;cancelAnimationFrame(next);next=0;
+   text.textContent=held?"继续":label;
+   btn.setAttribute("aria-pressed","false");
+   setHead(at);
+ }
+ function advance(clock){
+   if(!playing)return;
+   if(origin===null)origin=clock-(time-start)*rate;
+   const stamp=min(stop,start+step*floor((clock-origin)/(rate*step)));
+   if(stamp>time){
+     for(const t of hitTimes)if(time<t && stamp>=t)playNote();
+     if(stamp>=stop){pause(stop);return}
+     setHead(stamp);
+   }
+   next=requestAnimationFrame(advance);
+ }
+ function play(restart=false){
+   if(playing){pause(time,true);return}
+   for(const p of players)if(p.playing)p.pause();
+   audioReady();origin=null;playing=true;
+   btn.setAttribute("aria-pressed","true");text.textContent="暂停";
+   setHead((!held||restart)?start:time);
+   next=requestAnimationFrame(advance);
+ }
+ btn.onclick=()=>play();
+ track.oninput=()=>pause(+track.value,true);
+ root.querySelector(".prev").onclick=()=>pause(time-step,true);
+ root.querySelector(".next").onclick=()=>pause(time+step,true);
+ for(const k of keys)k.onclick=()=>{k.focus({preventScroll:true});pause(+k.dataset.t,true)};
+ root.addEventListener("keydown",ev=>{
+   if(ev.altKey || ev.ctrlKey || ev.metaKey || !ev.target.matches("button[data-t],.play,.nudge"))return;
+   if(ev.key!=="ArrowLeft" && ev.key!=="ArrowRight")return;
+   ev.preventDefault();
+   pause(time+(ev.key==="ArrowLeft"?-step:step),true);
+ });
+ const ctl={play,pause,get playing(){return playing},get time(){return time}};
+ players.push(ctl); setHead(time);return ctl;
+}
+const first=transport("first",moment,30,[598]);
+const second=transport("test",court,6,following);
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden)for(const p of players)if(p.playing)p.pause(p.time,true);
+});
+el("reveal").onclick=()=>{
+ first.pause(520);
+ el("reveal").hidden=true;
+ el("second").hidden=false;
+ const dest=el("second").querySelector(".play");
+ dest.focus({preventScroll:true});
+ const rect=el("second").getBoundingClientRect();
+ if(rect.bottom>innerHeight||rect.top<0){
+   el("second").scrollIntoView({block:"start",behavior:reduced.matches?"instant":"smooth"});
+ }
+ if(!reduced.matches)second.play(true);
+ else second.pause(520);
+};
+el("top").onclick=()=>{
+ if(second.playing)second.pause();
+ first.pause(596);
+ el("first").querySelector(".play").focus({preventScroll:true});
+ window.scrollTo({top:0,behavior:reduced.matches?"instant":"smooth"});
+};
+window.addEventListener("beforeprint",()=>{if(first.playing)first.pause(first.time,true);if(second.playing)second.pause(second.time,true)});
+</script>
+</body>
+</html>

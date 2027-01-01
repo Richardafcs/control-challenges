@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060d11">
+<title>明早见 · 借光</title>
+<style>
+html{color-scheme:dark;background:#060d11}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;align-content:center;
+ background:radial-gradient(ellipse 55% 70% at 28% 47%,#0b2023,transparent),
+ radial-gradient(ellipse 53% 65% at 67% 50%,#271818,transparent)}
+</style>
+</head>
+<body>
+<!-- door opens -->
+<style>
+#alley{
+ --ink:#eddfc4;--brass:#ebbb7c;--air:#a3bdbb;--mint:#7eead8;--rod:#294649;
+ --type:system-ui,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+ --caption:"Songti SC","Noto Serif CJK SC","Source Han Serif CN","STSong",serif;
+ box-sizing:border-box;width:min(91vw,1080px,184svh);margin:0 auto;padding:4.8vh 0;
+ color:var(--ink);font:16px/1.6 var(--type);text-align:left;overflow-wrap:anywhere;
+}
+#alley[hidden],#alley [hidden]{display:none!important}
+#post #alley{width:min(100%,810px);padding:14px 0 22px}
+#alley *,#alley *::after{box-sizing:border-box}
+#alley button{appearance:none;border:0;padding:0;background:none;color:inherit;
+ font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#alley button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+#alley .sill,#alley .lintel,#alley .tab{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#alley .lintel{padding:0 0 10px;min-height:46px;color:var(--air);letter-spacing:.12em;font:13px/1.3 var(--type)}
+#alley .lintel strong{font:600 16px/1.5 var(--caption);color:var(--brass);letter-spacing:.23em}
+#alley .tab{justify-content:flex-start;gap:18px}
+#alley .tab span{font-size:12px;letter-spacing:.09em}
+#alley .tab span::before{content:"";display:inline-block;vertical-align:middle;margin-right:15px;width:36px;border-top:1px solid #54655e}
+#alley #hush{display:flex;align-items:center;justify-content:flex-end;gap:7px;height:44px;min-width:54px}
+#alley #hush:hover,#alley #undo:hover{color:white}
+#alley #hush svg{height:18px;width:19px}
+#hush[aria-pressed=true] .sound,#hush[aria-pressed=false] .hush{display:none}
+#alley #grille{display:block;position:relative;width:100%;aspect-ratio:1536/686;overflow:hidden;
+ background:#101924;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+ isolation:isolate;box-shadow:0 9px 61px #0008}
+#alley #grille[aria-disabled=true]{cursor:default}
+#alley #grille:focus-visible{outline-offset:4px}
+#grille img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
+#grille img:first-child{opacity:1}
+#grille img:not(:first-child){mix-blend-mode:lighten}
+#grille::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 1px #91b49f5c}
+#alley .sill{gap:25px;padding:24px 0 16px;position:relative}
+#alley #address{font:600 clamp(22px,2.15vw,29px)/1.5 var(--caption);letter-spacing:.11em;margin:0;color:#f9e3ba}
+#alley #invitation{margin:3px 0 0;font:15px/1.75 var(--type);color:var(--air)}
+#alley .rhythm{display:flex;align-items:center;justify-content:space-between;gap:clamp(7px,1.2vw,13px)}
+#alley .rhythm i{display:block;width:13px;height:13px;border:1.6px solid #52716f;border-radius:50%}
+#alley .rhythm i[data-side]{background:currentColor;border-color:currentColor;color:var(--brass);box-shadow:0 0 13px #dba86661}
+#alley .rhythm i[data-side="R"]{color:#ff845c;box-shadow:0 0 14px #ff632869}
+#alley .rhythm i[data-side="L"]{color:var(--mint);box-shadow:0 0 14px #59e8c787}
+#alley .tab.end{justify-content:space-between;font:13px/1.4 var(--type);color:#87a6a5;
+ padding-top:4px;border-top:1px solid var(--rod);min-height:49px}
+#alley #undo{min-width:58px;min-height:44px;text-align:right;color:var(--brass)}
+#alley #undo[aria-disabled=true]{visibility:hidden}
+@media(max-width:540px){
+ #alley .sill{flex-direction:column-reverse;align-items:flex-start;padding:21px 0 15px;gap:15px}
+ #alley .rhythm{gap:15px}
+ #alley .rhythm i{width:11px;height:11px}
+ #alley .tab{gap:10px}
+ #alley .tab span{font-size:11px}
+ #alley .tab span::before{margin-right:10px;width:19px}
+ #alley #invitation{font-size:14px}
+ #alley .lintel{padding-bottom:4px}
+ #alley .lintel strong{font-size:15px}
+ #alley .tab.end{font-size:12px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #alley,#post #alley{width:min(100%,66vw,139svh);padding:4px 0}
+ #alley .sill{flex-direction:row;padding:9px 0;align-items:center}
+ #alley #address{font-size:18px}
+ #alley #invitation{font-size:13px}
+ #alley .lintel{padding:0}
+}
+</style>
+<section id="alley" aria-labelledby="address" hidden>
+  <div class="lintel">
+    <div class="tab"><strong>双燕球社</strong><span>打烊后</span></div>
+    <button id="hush" aria-label="静音" type="button" aria-pressed="false">
+      <svg viewBox="0 0 21 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M1 7h4l5-4v14l-5-4H1z" stroke-linejoin="round"/>
+        <path class="sound" d="M13 7q3 3 0 6M16 4q6 6 0 12"/>
+        <path class="hush" d="M14 7l5.5 6M14 13l5.5-6"/>
+      </svg>
+      <span>有声</span>
+    </button>
+  </div>
+  <button id="grille" type="button" aria-label="敲门" aria-describedby="invitation" aria-disabled="false"></button>
+  <div class="sill">
+    <div aria-live="polite" aria-atomic="true">
+      <h3 id="address">还有人吗？</h3>
+      <p id="invitation">在卷闸门上敲五下，快慢随你。</p>
+    </div>
+    <div class="rhythm" aria-label="五盏回应灯" role="img"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="tab end">
+    <div>《借光》片尾互动 · 剧情创作</div>
+    <button id="undo" type="button" aria-disabled="true">重来</button>
+  </div>
+</section>
+<script type="application/json" id="late-reel">@@REEL@@</script>
+<script>
+(() => {
+"use strict";
+const node = id => document.getElementById(id);
+const alley=node("alley"), door=node("grille"), headline=node("address"), line=node("invitation");
+const lamps=Array.from(alley.querySelectorAll(".rhythm i"));
+const hush=node("hush"), undo=node("undo"), house=alley.closest("details");
+const quiet=window.matchMedia("(prefers-reduced-motion: reduce)");
+const Context=window.AudioContext||window.webkitAudioContext;
+const screen=()=>Array.from(document.querySelectorAll("video,audio"));
+const reel=JSON.parse(node("late-reel").textContent);
+const lit=[];
+function reveal() {
+  if(!alley.hidden) return;
+  for (const data of reel.pictures) {
+    const photo=new Image();
+    photo.alt="";
+    photo.draggable=false;
+    photo.src="data:image/jpeg;base64,"+data;
+    lit.push(photo);
+    door.appendChild(photo);
+  }
+  alley.hidden=false;
+}
+let engine=null, bus, buffers, silent=false, pictureOnly=!Context;
+let beats=[], sounded=[], reply=[], frame=0, state="ready", epoch=0;
+const sources=new Set();
+function mute() {
+  hush.hidden=pictureOnly;
+  hush.setAttribute("aria-pressed",String(silent));
+  hush.querySelector("span").textContent=silent ? "静音" : "有声";
+  if(bus) bus.gain.setTargetAtTime(silent?0:1,engine.currentTime,.01);
+}
+function decode(raw) {
+  const bytes=Uint8Array.from(atob(raw), c=>c.charCodeAt(0));
+  const words=new DataView(bytes.buffer);
+  const sample=engine.createBuffer(1,bytes.length/2,reel.hz);
+  const pcm=sample.getChannelData(0);
+  for(let i=0;i<pcm.length;i++) pcm[i]=words.getInt16(2*i,true)/32768;
+  return sample;
+}
+function unavailable() {
+  pictureOnly=true;
+  mute();
+}
+function prepare() {
+  if(pictureOnly) return;
+  try {
+    if(!engine) {
+      engine=new Context({latencyHint:"interactive"});
+      bus=engine.createGain();
+      bus.gain.value=silent ? 0 : 1;
+      bus.connect(engine.destination);
+      buffers=reel.clips.map(decode);
+    }
+    if(engine.state!=="running") engine.resume().catch(unavailable);
+  } catch { unavailable(); }
+}
+function play(index, time, pan, rate=1) {
+  if(pictureOnly) return;
+  const source=engine.createBufferSource();
+  source.buffer=buffers[index];
+  source.playbackRate.value=rate;
+  if(engine.createStereoPanner) {
+    const side=engine.createStereoPanner();
+    side.pan.value=pan;
+    source.connect(side).connect(bus);
+  } else source.connect(bus);
+  sources.add(source);
+  source.onended=()=>sources.delete(source);
+  source.start(time);
+}
+function status(title,hint) {
+  if(headline.textContent!==title) headline.textContent=title;
+  if(line.textContent!==hint) line.textContent=hint;
+}
+function stop() {
+  cancelAnimationFrame(frame);
+  for(const source of sources) source.stop();
+  sources.clear();
+  state="ready";
+  beats=[];
+  sounded=[];
+  reply=[];
+  for(const dot of lamps) dot.removeAttribute("data-side");
+  for(const photo of lit.slice(1)) photo.style.opacity=0;
+  undo.setAttribute("aria-disabled","true");
+  door.setAttribute("aria-disabled","false");
+  door.setAttribute("aria-label","敲门");
+  status("还有人吗？","在卷闸门上敲五下，快慢随你。");
+}
+function light(age,span) {
+  if(age<0 || age>span || quiet.matches) return 0;
+  const x=Math.max(0,(age-.04)/(span-.04));
+  return (1-x)**2*(1+2*x);
+}
+function breathe() {
+  const t=performance.now()/1000, outside=light(t-beats.at(-1),.24);
+  lit[1].style.opacity=outside*.53;
+  let levels=[0,0];
+  if(state==="listening") {
+    // The inside lights run on the same clock as the scheduled sound,
+    // with a visual-only fallback if audio cannot start.
+    if(!pictureOnly && engine.state!=="running") {
+      stop();
+      return;
+    }
+    const elapsed=pictureOnly ? t-epoch : engine.currentTime-reply[0];
+    for(let i=0;i<reply.length;i++) {
+      const age=elapsed-(reply[i]-reply[0]);
+      if(age<0) break;
+      const side=reel.sides[i];
+      if(!i) status("门里有动静。","这一串，是谁的节奏？");
+      lamps[i].dataset.side=side ? "R" : "L";
+      levels[side]=Math.max(levels[side],light(age,.4));
+    }
+    if(elapsed>reply[4]-reply[0]+.44) {
+      state="complete";
+      status("明早见。","门里照着你的节奏回了五下。再敲一串试试。");
+      door.setAttribute("aria-disabled","false");
+      door.setAttribute("aria-label","再敲一串");
+      undo.setAttribute("aria-disabled","true");
+    }
+  }
+  lit[2].style.opacity=levels[0];
+  lit[3].style.opacity=levels[1];
+  if(outside || state==="listening") frame=requestAnimationFrame(breathe);
+}
+function answer() {
+  state="listening";
+  door.setAttribute("aria-disabled","true");
+  status("还有人吗？","等一等……");
+  if(!pictureOnly && (engine.state!=="running" ||
+       sounded.some((t,i)=>i>0 && t<=sounded[i-1]))) {
+    for(const source of sources) source.stop();
+    unavailable();
+  }
+  epoch=performance.now()/1000+.695;
+  // Share the audio device clock in both directions. A busy device can
+  // advance more slowly than the wall clock, even in an active tab.
+  const sequence=pictureOnly ? beats : sounded;
+  const origin=pictureOnly ? epoch : sequence[4]+.695;
+  reply=sequence.map(t=>origin+(t-sequence[0]));
+  for(let i=0;i<5;i++) play(i+1,reply[i],reel.sides[i] ? .43 : -.43);
+}
+function tap() {
+  if(state==="listening" || alley.hidden || (house&&!house.open)) return;
+  const now=performance.now()/1000;
+  if(state==="complete") stop();
+  if(beats.length && now-beats.at(-1)<.06) return;
+  for(const player of screen()) if(!player.paused) player.pause();
+  prepare();
+  const i=beats.length;
+  beats.push(now);
+  state="knocking";
+  undo.setAttribute("aria-disabled","false");
+  door.setAttribute("aria-label",i===4?"等回音":"敲门，还差"+(4-i)+"下");
+  lamps[i].dataset.side="outside";
+  const time=pictureOnly ? now : engine.currentTime+.006;
+  sounded.push(time);
+  play(0,time,0,[.714,.738,.707,.744,.72][i]);
+  if(i===4) answer();
+  cancelAnimationFrame(frame);
+  breathe();
+}
+door.addEventListener("pointerdown",prepare,{passive:true});
+door.addEventListener("click",tap);
+door.addEventListener("keydown",e=>{
+  if((e.key===" " || e.key==="Enter") && !e.altKey && !e.metaKey && !e.ctrlKey){
+    e.preventDefault();
+    if(!e.repeat) tap();
+  }
+});
+hush.addEventListener("click",()=>{
+  silent=!silent;
+  mute();
+});
+undo.addEventListener("click",()=>{
+  if(undo.getAttribute("aria-disabled")==="true") return;
+  stop();
+  door.focus({preventScroll:true});
+});
+function init() {
+  if(house) {
+    alley.addEventListener("encore",reveal);
+    node("echo").addEventListener("ended",reveal);
+    node("echo").addEventListener("error",reveal);
+    house.addEventListener("toggle",()=>{if(!house.open)stop()});
+    for(const m of screen()) m.addEventListener("play",stop);
+  } else reveal();
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
+  window.addEventListener("pagehide",stop);
+  mute();
+}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", init, {once:true});
+else init();
+})();
+</script>
+<!-- door closes -->
+<noscript>请在浏览器中启用 JavaScript 后敲门。</noscript>
+</body>
+</html>

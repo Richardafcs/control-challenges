@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>触球前的最后几帧 · Robot Shift</title>
+    <style>
+      /*CSS*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="38" height="38" viewBox="0 0 42 42" aria-hidden="true">
+          <rect x="2" y="2" width="38" height="38" rx="11" fill="#74edbd" transform="rotate(-7 21 21)" />
+          <g fill="none" stroke="#0c3038" stroke-width="2.2" stroke-linecap="round">
+            <path d="m10 25 14 6m-8-2-2 5M25 11l7 11m-3-6 5-3M11 19Q12 8 22 15" stroke-linejoin="round" />
+            <circle cx="11" cy="19" r="2.3" fill="#0c3038" />
+          </g>
+        </svg>
+        <span>ROBOT SHIFT <i>/</i> 04</span>
+      </div>
+      <nav>
+        <a href="../media/late-roll.html" id="featureLink">看同风向分屏 ↗</a>
+        <a href="../docs/follow.md">实验记录 ↗</a>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <section class="story">
+          <div class="kicker">双拍穿窗 <span> / </span> 片后实验</div>
+          <h1>触球前的最后几帧</h1>
+          <p>
+            球拍已经在路上。离触球还有 26–67
+            毫秒，再看一眼球路，只改侧倾，能多接住几局？开局另试一招，重新估计窗高，调整抬拍速度。
+          </p>
+          <div class="filters">
+            <div class="choices" role="group" aria-label="实验条件" id="modes">
+              <button data-mode="shift">变频</button><button data-mode="stress">压力</button>
+            </div>
+            <div class="choices" role="group" aria-label="每次穿窗的最低余量" id="limits">
+              <button data-mm="0">原规则</button><button data-mm="5">≥ 5 mm</button
+              ><button data-mm="10">≥ 10 mm</button>
+            </div>
+          </div>
+        </section>
+        <section class="overview" aria-label="实验成绩">
+          <div class="row gridhead">
+            <b id="heading"></b><small>双向通过</small><small>新增 / 丢失</small>
+          </div>
+          <div id="bars" aria-label="选择与原策略比较的控制器"></div>
+          <p id="verdict" aria-live="polite"></p>
+        </section>
+      </div>
+      <section class="board">
+        <div class="toolbar">
+          <div class="which">
+            <h2>一个布局，八条球路</h2>
+            <span id="seed"></span>
+          </div>
+          <div class="actions">
+            <button id="prev" aria-label="上一个布局">‹</button>
+            <select id="pair" aria-label="布局编号"></select>
+            <button id="next" aria-label="下一个布局">›</button>
+            <select id="filter" aria-label="两项调整相对原策略的变化">
+              <option value="any">全部布局</option>
+              <option value="gain">新增通过</option>
+              <option value="loss">丢失通过</option>
+              <option value="both">都通过</option>
+              <option value="miss">都没过</option>
+            </select>
+          </div>
+        </div>
+        <div class="legend">
+          <span class="key fine">≥ 10 mm</span><span class="key middle">5 至 &lt; 10</span
+          ><span class="key tight">&lt; 5 mm</span><span class="key fail">失误</span
+          ><span class="key none">未进行</span><span class="hint">按回击序号对齐，点任意格查看</span>
+        </div>
+        <div class="trip">
+          <span id="at">回击</span>
+          <div id="ticks"></div>
+          <div class="times">余量 mm</div>
+          <div class="times">回击 / 终止 s</div>
+        </div>
+        <div id="lines" aria-label="四种控制器的两种风向"></div>
+        <div class="seek">
+          <button id="back" aria-label="上一次回击">−</button>
+          <input id="scrub" type="range" min="1" max="64" value="1" aria-label="按回击序号查看" />
+          <button id="ahead" aria-label="下一次回击">+</button>
+          <button id="jump">首个失误</button>
+        </div>
+        <div class="foot">
+          <div id="readout" aria-live="polite"></div>
+          <a id="sync" hidden href="../media/late-roll.html">看分屏 ↗</a>
+          <button id="featured">定位分屏示例 ↗</button>
+        </div>
+      </section>
+      <div class="aside">
+        <div>
+          <h3>怎样比较</h3>
+          <p id="basis"></p>
+          <p>
+            “新增 /
+            丢失”分别统计相对原策略多过和少过的布局。点击上方带下划线的策略名，可切换相对原策略的筛选对象。调高余量只改变统计口径，保留实际打完的球路。
+          </p>
+        </div>
+        <details id="how">
+          <summary>复现这个布局的分屏</summary>
+          <p>先在项目根目录安装依赖。选择想和原策略比较的版本与风向，复制命令即可生成单独的离线回放。</p>
+          <div class="selectors">
+            <select id="other" aria-label="与原策略比较的控制器"></select>
+            <select id="wind" aria-label="复现的风向">
+              <option value="0">风向 A</option>
+              <option value="1">风向 B</option>
+            </select>
+          </div>
+          <code id="command"></code>
+        </details>
+      </div>
+      <footer><span id="count"></span><span>MuJoCo 仿真 · 手写视觉反馈 · 离线可用</span></footer>
+    </main>
+    <script id="archive" type="application/json">
+      /*DATA*/
+    </script>
+    <script>
+      /*SCRIPT*/
+    </script>
+  </body>
+</html>

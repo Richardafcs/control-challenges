@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#09151e" />
+    <title>双拍穿窗 · Robot Shift</title>
+    <style>
+      __STYLE__ .upper {
+        align-items: flex-start;
+      }
+      #counter {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        background: #091b2cd9;
+        padding: 8px 14px;
+        border-radius: 10px;
+        border: 1px solid #bdedff35;
+      }
+      .score {
+        font-size: 33px;
+        font-weight: 700;
+        letter-spacing: -0.05em;
+        line-height: 1.13;
+        color: var(--mint);
+      }
+      .goal {
+        font-size: 17px;
+        color: #d8e8f2;
+        letter-spacing: 0;
+      }
+      #status {
+        min-height: 20px;
+      }
+      .bar strong {
+        color: var(--orange);
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+      }
+      .pair figure {
+        overflow: hidden;
+      }
+      .pair canvas {
+        display: block;
+        width: 100%;
+        border-radius: 7px;
+        border: 1px solid #325062;
+        background: #091a28;
+      }
+      figcaption {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 5px;
+        color: #c2d7e1;
+        font-size: 12px;
+      }
+      .label {
+        font-size: 11px;
+        color: #94adbd;
+        letter-spacing: 0.025em;
+      }
+      .metric {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        background: #0b1b27;
+        border-radius: 9px;
+        border: 1px solid #203747;
+        padding: 9px 11px;
+      }
+      .metric strong {
+        font-size: 22px;
+        letter-spacing: -0.04em;
+        line-height: 1.26;
+        font-weight: 550;
+        color: var(--ink);
+      }
+      .metric small {
+        font-size: 12px;
+        font-family: var(--mono);
+        color: #96b2c2;
+      }
+      .milestones {
+        display: flex;
+        gap: 3px;
+        margin: 8px 0 12px;
+      }
+      .milestones i {
+        flex: 1;
+        height: 5px;
+        background: #304c60;
+        border-radius: 2px;
+      }
+      .milestones i.on {
+        background: var(--mint);
+      }
+      .milestones:has(i:nth-child(32)) {
+        gap: 1px;
+      }
+      #reading {
+        font-size: 12px;
+        min-height: 19px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-top: 9px;
+      }
+      #compare {
+        font-size: 13px;
+        margin-top: 12px;
+        width: 100%;
+        color: var(--mint);
+        height: 35px;
+        background: #102d35;
+        border-color: #276259;
+      }
+      #compare:hover {
+        background: #163d47;
+      }
+      #seed {
+        font-size: 12px;
+      }
+      #side {
+        white-space: nowrap;
+      }
+      #events {
+        display: flex;
+        gap: 7px;
+        align-items: center;
+      }
+      #events button {
+        padding: 6px 8px;
+        border-color: transparent;
+        font-size: 12px;
+      }
+      .tag {
+        border-radius: 5px;
+        background: #182f3f;
+        padding: 2px 5px;
+        color: var(--muted);
+      }
+      .caption {
+        font-size: 13px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      kbd {
+        font-size: 12px;
+        padding: 2px 5px;
+        border: 1px solid #486271;
+        border-radius: 4px;
+        background: #0a1c2b;
+      }
+      @media (max-width: 1110px) {
+        .metric strong {
+          font-size: 19px;
+        }
+        .metric {
+          padding: 8px;
+        }
+        .pair {
+          gap: 6px;
+        }
+        .caption {
+          font-size: 12px;
+        }
+      }
+      @media (max-width: 600px) {
+        .score {
+          font-size: 25px;
+        }
+        .goal {
+          font-size: 14px;
+        }
+        #counter {
+          padding: 7px 9px;
+          gap: 7px;
+        }
+        #events button {
+          font-size: 12px;
+          padding: 5px 7px;
+        }
+        .hud .floating:last-child {
+          font-size: 11px;
+        }
+        .metric strong {
+          font-size: 22px;
+        }
+        .pair {
+          gap: 9px;
+        }
+        .label {
+          font-size: 11px;
+        }
+        .toolbar {
+          margin: 10px 10px 0;
+        }
+      }
+      @media (max-width: 360px) {
+        .views button {
+          padding: 4px;
+        }
+        #counter .small {
+          display: none;
+        }
+        .hud .floating:last-child {
+          display: none;
+        }
+        .toolbar {
+          gap: 5px;
+        }
+      }
+
+      #events #splitIt {
+        border: 1px solid #347364;
+        background: #133832;
+        color: #7ff8d1;
+      }
+      #events #splitIt:hover {
+        background: #1d514a;
+      }
+      .paired .hud {
+        display: none;
+      }
+      #matchTools,
+      #delta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 10px 14px;
+      }
+      #matchTools {
+        background: #0b1e2b;
+        border-bottom: 1px solid var(--line);
+      }
+      #jumps {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      #jumps button {
+        font-size: 12px;
+        padding: 6px 9px;
+      }
+      #delta {
+        background: #0a1b27;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+        color: #bdd2dc;
+        font-variant-numeric: tabular-nums;
+      }
+      #predict {
+        color: var(--mint);
+      }
+      #matchHUD {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      #matchHUD button {
+        pointer-events: auto;
+        font-size: 13px;
+        padding: 7px 10px;
+        max-width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #matchHUD button[aria-pressed="true"] {
+        border-color: var(--mint);
+      }
+      .lane {
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 8px;
+        min-width: 0;
+        background: linear-gradient(0deg, #061b2c90, transparent 20%, transparent 78%, #061b2c8a);
+      }
+      .lane + .lane {
+        border-left: 2px solid #051520;
+      }
+      .paneScore {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding: 6px 11px;
+        background: #081a29e3;
+        color: #dbeaf3;
+        border-radius: 8px;
+        border: 1px solid #a1c2d231;
+        font-size: 12px;
+      }
+      .paneScore strong {
+        color: var(--mint);
+        font-size: 17px;
+      }
+      .paired .visual {
+        aspect-ratio: 1.83;
+        min-height: 360px;
+      }
+      @media (max-width: 1110px) {
+        #matchTools {
+          padding: 9px;
+        }
+        #jumps button {
+          padding: 5px 6px;
+        }
+        .lane {
+          padding: 11px;
+        }
+      }
+      @media (max-width: 600px) {
+        #matchHUD {
+          grid-template-columns: 1fr;
+          grid-template-rows: 1fr 1fr;
+        }
+        .lane + .lane {
+          border-left: 0;
+          border-top: 2px solid #051520;
+        }
+        .paired .visual {
+          aspect-ratio: 0.8;
+          min-height: 400px;
+          max-height: none;
+        }
+        #matchHUD button {
+          font-size: 12px;
+          padding: 5px 7px;
+        }
+        .paneScore {
+          gap: 9px;
+          padding: 3px 7px;
+          font-size: 11px;
+        }
+        .paneScore strong {
+          font-size: 14px;
+        }
+        #matchTools,
+        #delta {
+          justify-content: center;
+          padding: 7px;
+          gap: 5px;
+        }
+        #delta {
+          font-size: 11px;
+          justify-content: space-around;
+        }
+        #jumps button {
+          padding: 5px 6px;
+          font-size: 11px;
+        }
+        #jumps {
+          justify-content: center;
+        }
+        #events {
+          gap: 5px;
+        }
+        .toolbar {
+          row-gap: 7px;
+        }
+        .paired #events {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .paired .caption {
+          display: none;
+        }
+      }
+      @media (max-width: 360px) {
+        #jumps button {
+          padding: 4px 4px;
+        }
+        .lane {
+          padding: 8px;
+        }
+      }
+      .eye {
+        position: relative;
+      }
+      #feeds .mask,
+      .maskCount {
+        position: absolute;
+        display: none;
+      }
+      #feeds .mask {
+        inset: 0;
+        background: transparent;
+        image-rendering: pixelated;
+        pointer-events: none;
+        border-color: transparent;
+      }
+      .maskCount {
+        background: #071521df;
+        bottom: 4px;
+        right: 3px;
+        color: #ff9fce;
+        border-radius: 4px;
+        padding: 1px 4px;
+        line-height: 1.3;
+        font-size: 11px;
+      }
+      #feeds.duo.marked:not(.paused) .mask,
+      #feeds.duo.marked:not(.paused) .maskCount {
+        display: block;
+      }
+      #evidence {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-top: 10px;
+        color: #c2d5df;
+        font-size: 11px;
+      }
+      #highlight {
+        padding: 4px 8px;
+        font-size: 12px;
+      }
+      #highlight[aria-pressed="true"] {
+        background: #492838;
+        color: #ffadce;
+        border-color: #9d5676;
+      }
+      #feeds.paused + #evidence span {
+        display: none;
+      }
+      #feeds.paused + #evidence:after {
+        content: "一侧已结束，暂停比较";
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <span class="mark"
+            ><svg viewBox="0 0 30 30">
+              <path d="M3 22Q13 1 26 16M9 23 2 21M26 22l-7 2" />
+              <rect x="12" y="6" width="6" height="14" rx="2" />
+              <circle cx="25" cy="9" r="2.2" fill="currentColor" /></svg
+          ></span>
+          <div>
+            <div class="eyebrow">ROBOT SHIFT &nbsp; / &nbsp; 04</div>
+            <h1>双拍穿窗</h1>
+          </div>
+        </div>
+        <div class="tools">
+          <select id="clip" aria-label="选择录制的球局"></select
+          ><button id="help">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 10v6m0-10v.4" />
+            </svg>
+            规则与操作
+          </button>
+        </div>
+      </header>
+      <div class="workspace">
+        <section id="stage" class="card">
+          <div id="matchTools" hidden>
+            <div id="jumps" aria-label="跳到关键时刻"></div>
+            <div id="pairAngles"></div>
+          </div>
+          <div class="visual">
+            <div id="load" role="status">正在还原两只机械臂的运动…</div>
+            <canvas id="world" aria-label="拖动旋转场景，滚轮缩放"></canvas>
+            <div id="matchHUD" hidden>
+              <div class="lane">
+                <button id="watch0" aria-pressed="true" title="查看第一局的相机和回合记录"></button>
+                <div class="paneScore">
+                  <strong class="mono" id="progress0"></strong><span id="verdict0"></span>
+                </div>
+              </div>
+              <div class="lane">
+                <button id="watch1" aria-pressed="false" title="查看第二局的相机和回合记录"></button>
+                <div class="paneScore">
+                  <strong class="mono" id="progress1"></strong><span id="verdict1"></span>
+                </div>
+              </div>
+            </div>
+            <div class="hud">
+              <div class="row spread upper">
+                <div id="counter">
+                  <div class="score">
+                    <span id="done">00</span><span class="goal"> / <span id="goal"></span></span>
+                  </div>
+                  <span class="small">连续穿窗</span>
+                </div>
+                <div id="singleAngles">
+                  <div id="angles" class="views">
+                    <button data-angle="3d" aria-pressed="true">三维</button
+                    ><button data-angle="front">正面</button><button data-angle="gate">侧面</button
+                    ><button data-angle="above">俯视</button>
+                  </div>
+                </div>
+              </div>
+              <div class="row spread">
+                <div class="badge"><span id="status"></span></div>
+                <div class="floating small" id="last">等待发球</div>
+              </div>
+            </div>
+          </div>
+          <div id="delta" hidden><span id="pixels"></span><span id="predict"></span></div>
+          <div class="toolbar">
+            <div class="caption">
+              <span class="dot text-orange"></span>已走球路<span class="text-sky">◎</span>预判落点
+            </div>
+            <div id="events">
+              <button id="splitIt" aria-pressed="false">分屏复盘</button><button id="prev">‹ 上一拍</button
+              ><button id="next">下一拍 ›</button>
+            </div>
+          </div>
+          <div class="bar">
+            <div class="timeline">
+              <div id="line"><i></i></div>
+              <input id="scrub" type="range" min="0" step=".001" max="6" value="0" aria-label="回放时间" />
+            </div>
+            <div class="controls">
+              <button id="play" title="播放或暂停" aria-label="播放"></button>
+              <button id="reset" title="回到发球" aria-label="回到发球">
+                <svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 .65 6" /></svg>
+              </button>
+              <span class="time"><em id="clock">0.00</em> / <span id="duration"></span> s</span>
+              <div class="fill"></div>
+              <select id="speed" class="speed" aria-label="播放倍速">
+                <option value=".125">⅛ ×</option>
+                <option value=".25">¼ ×</option>
+                <option value=".5">½ ×</option>
+                <option value="1" selected>1 ×</option>
+                <option value="1.5">1½ ×</option>
+              </select>
+              <div class="toggles">
+                <button id="trail" aria-pressed="true">球路</button
+                ><button id="intent" aria-pressed="true">落点</button
+                ><button id="loop" aria-pressed="true">循环</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <aside class="card">
+          <section>
+            <div class="head">
+              <h2 id="feedTitle">控制器视野</h2>
+              <span class="pill mono" id="lag">RGB</span>
+            </div>
+            <div class="pair" id="feeds">
+              <figure>
+                <figcaption>正面 <span class="code">X · Z</span></figcaption>
+                <div class="eye">
+                  <canvas id="front"></canvas><canvas class="mask" id="mask0" aria-hidden="true"></canvas
+                  ><span class="maskCount mono" id="maskCount0"></span>
+                </div>
+              </figure>
+              <figure>
+                <figcaption>俯视 <span class="code">X · Y</span></figcaption>
+                <div class="eye">
+                  <canvas id="top"></canvas><canvas class="mask" id="mask1" aria-hidden="true"></canvas
+                  ><span class="maskCount mono" id="maskCount1"></span>
+                </div>
+              </figure>
+            </div>
+            <div id="evidence" hidden>
+              <button id="highlight" aria-pressed="false">高亮差异</button><span>粉色标出不同的像素</span>
+            </div>
+            <div class="muted" id="reading">识别球心中</div>
+          </section>
+          <section>
+            <div class="head">
+              <h2 id="recordTitle">回合记录</h2>
+              <span class="small mono" id="freq">100 Hz</span>
+            </div>
+            <div id="steps" class="milestones"></div>
+            <div class="pair">
+              <div class="metric">
+                <span class="label">有效击球</span>
+                <div><strong id="hit">0</strong> <small>次</small></div>
+              </div>
+              <div class="metric">
+                <span class="label">上次穿窗余量</span>
+                <div><strong id="clear">—</strong> <small>mm</small></div>
+              </div>
+              <div class="metric">
+                <span class="label">预计接球</span>
+                <div><strong id="side">—</strong></div>
+              </div>
+              <div class="metric">
+                <span class="label">距击球还有</span>
+                <div><strong id="eta">—</strong> <small>ms</small></div>
+              </div>
+            </div>
+          </section>
+          <section>
+            <div class="head">
+              <h2 id="condition"></h2>
+              <span class="small mono" id="twin"></span>
+            </div>
+            <p id="caption" class="ruletext"></p>
+            <select id="compare" aria-label="暂停并切到其他回放的同一时刻"></select>
+          </section>
+        </aside>
+      </div>
+      <div class="foot">
+        <span>MuJoCo · 仿真回放 &nbsp; / &nbsp; <span class="mono" id="seed"></span></span
+        ><span>拖动画面旋转，滚轮缩放，双击复位</span
+        ><button id="license" class="quiet">模型与许可 ↗</button>
+      </div>
+    </main>
+    <dialog id="guide">
+      <div class="head">
+        <h2>怎样才算一次穿窗</h2>
+        <button class="close compact">关闭</button>
+      </div>
+      <p>
+        球要整个穿过移动窗口，接着由对面球拍再次往上、往回打，才加一分。第一次发球不加分。掉球、擦框和同侧连击都会中断。
+      </p>
+      <h3>为什么要看两路画面</h3>
+      <p>
+        正面相机看高度，顶置相机看前后偏移。每次穿窗后会有一阵短风。两路图像都有抖动、反光干扰和偶尔的丢帧。蓝圈是机器人当时预测的接球位置，橙点只显示已经飞过的轨迹。
+      </p>
+      <h3>怎样看出误差</h3>
+      <p>
+        越过窗口后显示的余量是球面到窗边的保守下界，包含两次采样之间的运动。相机图像是控制器可读的原始合成输入，三维画面、风与余量供观众核查。
+      </p>
+      <h3>慢放和对照</h3>
+      <p>
+        按 <kbd>空格</kbd> 播放或暂停，<kbd>←</kbd> <kbd>→</kbd> 每次走 10
+        ms。用上一拍、下一拍跳到触球时刻。切到侧面能看清窗口的前后运动。A、B 两局的风向相反。如果两边都是 A
+        或都是
+        B，两种策略经历相同的风向。用“对照同一时刻”保留时间和视角，切换到同场景的另一种结果。另一局已结束时显示它的最后一帧。
+      </p>
+      <h3>同步分屏</h3>
+      <p>
+        点“分屏复盘”或从球局菜单选一组比较。点击任一编号，查看该局当时的两路相机、预判和计数。两边共用仿真时钟，较早结束的一局停帧。时间轴收录两边的触球时刻。手机上两局上下排列。
+      </p>
+      <p>
+        图像差异按原始正面和俯视画面逐像素比较，任一颜色通道不同就算一个像素。打开“高亮差异”查看粉色标记。起风后图像可能暂时相同。两局都预测同一侧接球时，显示两个预判落点沿
+        Y 轴的距离。策略对照会优先显示计划的侧倾角或抬拍速度。复播局显示相机画面供核对，实际执行录好的指令。
+      </p>
+    </dialog>
+    <dialog id="credits">
+      <div class="head">
+        <h2>模型与许可</h2>
+        <button class="close compact">关闭</button>
+      </div>
+      <p>PiPER · MuJoCo Menagerie / Copula Lab · Three.js</p>
+      <pre>__LICENSES__</pre>
+    </dialog>
+    <script id="payload" type="application/octet-stream">
+      __DATA__
+    </script>
+    <script>
+      __APP__;
+    </script>
+  </body>
+</html>

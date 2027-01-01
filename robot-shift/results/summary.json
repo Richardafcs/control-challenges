@@ -1,0 +1,324 @@
+{
+  "total": 9216,
+  "plan_sha256": "40d69efbe4ba8997303fbdaa0c11c4b41ff53f1c5bd374c8b75ac5db56abebd2",
+  "trials_sha256": "7494a40f147dd662f411d6e461d5282aab3af029e2a6a7a809df92c40e936f7d",
+  "groups": [
+    {
+      "task": "weigh",
+      "level": "standard",
+      "mode": "reference",
+      "trials": 512,
+      "passed": 512,
+      "pairs": 256,
+      "both": 256,
+      "one": 0,
+      "neither": 0,
+      "both_wilson95": [
+        0.985216,
+        1
+      ],
+      "failures": {}
+    },
+    {
+      "task": "weigh",
+      "level": "standard",
+      "mode": "masked",
+      "trials": 512,
+      "passed": 256,
+      "pairs": 256,
+      "both": 0,
+      "one": 256,
+      "neither": 0,
+      "both_wilson95": [
+        0,
+        0.014784
+      ],
+      "failures": {
+        "wrong_box": 256
+      }
+    },
+    {
+      "task": "weigh",
+      "level": "standard",
+      "mode": "permuted",
+      "trials": 512,
+      "passed": 512,
+      "pairs": 256,
+      "both": 256,
+      "one": 0,
+      "neither": 0,
+      "both_wilson95": [
+        0.985216,
+        1
+      ],
+      "failures": {},
+      "different_records": 0
+    },
+    {
+      "task": "weigh",
+      "level": "stress",
+      "mode": "reference",
+      "trials": 512,
+      "passed": 512,
+      "pairs": 256,
+      "both": 256,
+      "one": 0,
+      "neither": 0,
+      "both_wilson95": [
+        0.985216,
+        1
+      ],
+      "failures": {}
+    },
+    {
+      "task": "weigh",
+      "level": "stress",
+      "mode": "masked",
+      "trials": 512,
+      "passed": 256,
+      "pairs": 256,
+      "both": 0,
+      "one": 256,
+      "neither": 0,
+      "both_wilson95": [
+        0,
+        0.014784
+      ],
+      "failures": {
+        "wrong_box": 256
+      }
+    },
+    {
+      "task": "weigh",
+      "level": "stress",
+      "mode": "permuted",
+      "trials": 512,
+      "passed": 512,
+      "pairs": 256,
+      "both": 256,
+      "one": 0,
+      "neither": 0,
+      "both_wilson95": [
+        0.985216,
+        1
+      ],
+      "failures": {},
+      "different_records": 0
+    },
+    {
+      "task": "gate",
+      "level": "standard",
+      "mode": "reference",
+      "trials": 512,
+      "passed": 512,
+      "pairs": 256,
+      "both": 256,
+      "one": 0,
+      "neither": 0,
+      "both_wilson95": [
+        0.985216,
+        1
+      ],
+      "failures": {}
+    },
+    {
+      "task": "gate",
+      "level": "standard",
+      "mode": "masked",
+      "trials": 512,
+      "passed": 201,
+      "pairs": 256,
+      "both": 0,
+      "one": 201,
+      "neither": 55,
+      "both_wilson95": [
+        0,
+        0.014784
+      ],
+      "failures": {
+        "jam": 147,
+        "overtravel": 164
+      }
+    },
+    {
+      "task": "gate",
+      "level": "standard",
+      "mode": "permuted",
+      "trials": 512,
+      "passed": 512,
+      "pairs": 256,
+      "both": 256,
+      "one": 0,
+      "neither": 0,
+      "both_wilson95": [
+        0.985216,
+        1
+      ],
+      "failures": {},
+      "different_records": 0
+    },
+    {
+      "task": "gate",
+      "level": "stress",
+      "mode": "reference",
+      "trials": 512,
+      "passed": 512,
+      "pairs": 256,
+      "both": 256,
+      "one": 0,
+      "neither": 0,
+      "both_wilson95": [
+        0.985216,
+        1
+      ],
+      "failures": {}
+    },
+    {
+      "task": "gate",
+      "level": "stress",
+      "mode": "masked",
+      "trials": 512,
+      "passed": 0,
+      "pairs": 256,
+      "both": 0,
+      "one": 0,
+      "neither": 256,
+      "both_wilson95": [
+        0,
+        0.014784
+      ],
+      "failures": {
+        "jam": 256,
+        "overtravel": 256
+      }
+    },
+    {
+      "task": "gate",
+      "level": "stress",
+      "mode": "permuted",
+      "trials": 512,
+      "passed": 512,
+      "pairs": 256,
+      "both": 256,
+      "one": 0,
+      "neither": 0,
+      "both_wilson95": [
+        0.985216,
+        1
+      ],
+      "failures": {},
+      "different_records": 0
+    },
+    {
+      "task": "beam",
+      "level": "standard",
+      "mode": "reference",
+      "trials": 512,
+      "passed": 512,
+      "pairs": 256,
+      "both": 256,
+      "one": 0,
+      "neither": 0,
+      "both_wilson95": [
+        0.985216,
+        1
+      ],
+      "failures": {},
+      "successful_recovery_median_s": 1.19
+    },
+    {
+      "task": "beam",
+      "level": "standard",
+      "mode": "masked",
+      "trials": 512,
+      "passed": 0,
+      "pairs": 256,
+      "both": 0,
+      "one": 0,
+      "neither": 256,
+      "both_wilson95": [
+        0,
+        0.014784
+      ],
+      "failures": {
+        "unstable": 55,
+        "end_stop": 457
+      }
+    },
+    {
+      "task": "beam",
+      "level": "standard",
+      "mode": "permuted",
+      "trials": 512,
+      "passed": 512,
+      "pairs": 256,
+      "both": 256,
+      "one": 0,
+      "neither": 0,
+      "both_wilson95": [
+        0.985216,
+        1
+      ],
+      "failures": {},
+      "different_records": 0,
+      "successful_recovery_median_s": 1.19
+    },
+    {
+      "task": "beam",
+      "level": "stress",
+      "mode": "reference",
+      "trials": 512,
+      "passed": 483,
+      "pairs": 256,
+      "both": 227,
+      "one": 29,
+      "neither": 0,
+      "both_wilson95": [
+        0.842044,
+        0.919959
+      ],
+      "failures": {
+        "end_stop": 29
+      },
+      "successful_recovery_median_s": 1.54
+    },
+    {
+      "task": "beam",
+      "level": "stress",
+      "mode": "masked",
+      "trials": 512,
+      "passed": 0,
+      "pairs": 256,
+      "both": 0,
+      "one": 0,
+      "neither": 256,
+      "both_wilson95": [
+        0,
+        0.014784
+      ],
+      "failures": {
+        "end_stop": 512
+      }
+    },
+    {
+      "task": "beam",
+      "level": "stress",
+      "mode": "permuted",
+      "trials": 512,
+      "passed": 483,
+      "pairs": 256,
+      "both": 227,
+      "one": 29,
+      "neither": 0,
+      "both_wilson95": [
+        0.842044,
+        0.919959
+      ],
+      "failures": {
+        "end_stop": 29
+      },
+      "different_records": 0,
+      "successful_recovery_median_s": 1.54
+    }
+  ]
+}

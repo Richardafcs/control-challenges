@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <title>Control Challenges · 控制实验室</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --paper: #f7f6f2;
+        --ink: #102b33;
+        --muted: #51656a;
+        --rule: #c9d0ce;
+        --navy: #0a202c;
+        --mint: #76f1c3;
+        --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          16px/1.6 "Noto Sans SC",
+          "PingFang SC",
+          "Microsoft YaHei",
+          system-ui,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      header,
+      footer,
+      .row,
+      .title,
+      .brand,
+      nav {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      main,
+      header,
+      footer {
+        margin: auto;
+        max-width: 1520px;
+        width: 94%;
+      }
+      header {
+        padding: 22px 0;
+      }
+      nav {
+        gap: 30px;
+      }
+      nav a {
+        font-size: 14px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .brand {
+        font: 700 17px var(--mono);
+        letter-spacing: -0.025em;
+        gap: 11px;
+      }
+      .brand svg {
+        height: 36px;
+        width: 42px;
+      }
+      a,
+      button {
+        font: inherit;
+        color: inherit;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      a:hover {
+        text-decoration: underline;
+        text-underline-offset: 5px;
+      }
+      button {
+        background: none;
+        border: 0;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      video:focus-visible {
+        outline: 3px solid #009cb0;
+        outline-offset: 3px;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure,
+      ul {
+        margin: 0;
+      }
+      .mono {
+        font: 600 12px/1.4 var(--mono);
+        letter-spacing: 0.085em;
+      }
+      .feature {
+        display: grid;
+        grid-template-columns: minmax(290px, 0.88fr) 1.7fr;
+        align-items: center;
+        background: var(--navy);
+        border-radius: 22px;
+        color: #f9faf7;
+        overflow: hidden;
+        position: relative;
+      }
+      .intro {
+        padding: clamp(23px, 3.1vw, 44px);
+        padding-right: 16px;
+      }
+      .edition {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--mint);
+        letter-spacing: 0.12em;
+      }
+      .edition::before {
+        content: "";
+        height: 8px;
+        width: 8px;
+        background: var(--mint);
+        border-radius: 50%;
+        box-shadow: 0 0 16px #6dffd5a1;
+      }
+      h1 {
+        font-size: clamp(36px, 3.8vw, 60px);
+        line-height: 1.21;
+        font-weight: 850;
+        letter-spacing: -0.04em;
+        margin: 24px 0 18px;
+      }
+      h1 span {
+        color: var(--mint);
+      }
+      .intro p {
+        font-size: clamp(15px, 1.2vw, 18px);
+        line-height: 1.85;
+        color: #c7d9df;
+        max-width: 20em;
+      }
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 23px;
+        padding: 12px 19px;
+        border-radius: 9px;
+        background: var(--mint);
+        color: #0b2927;
+        margin-top: 28px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .cta:hover {
+        background: #aaefdc;
+        text-decoration: none;
+      }
+      .arr {
+        font:
+          500 1.24em/1 ui-sans-serif,
+          system-ui;
+        transition: transform 0.2s;
+      }
+      .cta:hover .arr,
+      .tile > a:hover .arr {
+        transform: translate(2px, -2px);
+      }
+      figure {
+        padding: 18px 18px 15px;
+        min-width: 0;
+      }
+      video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        object-fit: contain;
+        border-radius: 12px;
+        background: #071824;
+      }
+      figcaption {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin: 13px 2px 0;
+      }
+      .chapters {
+        display: flex;
+        gap: 8px 20px;
+        flex-wrap: wrap;
+      }
+      .chapters button {
+        padding: 3px 0;
+        font-size: 13px;
+        white-space: nowrap;
+        color: #c4dbe1;
+      }
+      .chapters span {
+        color: #8faebc;
+        font: 12px var(--mono);
+        margin-right: 5px;
+      }
+      .chapters button[aria-current="true"],
+      .chapters button:hover,
+      .chapters button[aria-current="true"] span {
+        color: var(--mint);
+      }
+      figcaption a {
+        font: 600 12px var(--mono);
+        color: #c9e0e7;
+        white-space: nowrap;
+        margin-left: auto;
+      }
+      section {
+        scroll-margin-top: 10px;
+      }
+      .after {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px 24px;
+        padding: 20px clamp(19px, 2.9vw, 43px);
+        margin-top: 13px;
+        border-radius: 16px;
+        background: #dfede7;
+      }
+      .detail {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .detail svg {
+        flex-shrink: 0;
+        width: 81px;
+      }
+      .after .mono {
+        color: #087164;
+      }
+      .detail h2 {
+        font-weight: 680;
+        font-size: clamp(16px, 1.5vw, 20px);
+        margin-top: 3px;
+        letter-spacing: -0.01em;
+      }
+      .destinations {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 24px;
+      }
+      .after a {
+        font-size: 15px;
+        font-weight: 600;
+        white-space: nowrap;
+        color: #0c554d;
+        padding: 3px 0;
+        border-bottom: 1px solid #7daea2;
+      }
+      .after a:hover {
+        color: #063c34;
+        text-decoration: none;
+        border-color: currentColor;
+      }
+      .after .portrait {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--navy);
+        padding: 8px 15px;
+        border: 0;
+        border-radius: 8px;
+        color: #f7f6f2;
+      }
+      .after .portrait:hover {
+        color: var(--mint);
+      }
+      .portrait::before {
+        content: "";
+        border: solid transparent;
+        border-width: 6px 0 6px 10px;
+        border-left-color: var(--mint);
+      }
+      .destinations {
+        align-items: center;
+      }
+      @media (max-width: 1030px) {
+        .after {
+          gap: 12px;
+        }
+        .detail svg {
+          width: 54px;
+        }
+        .destinations {
+          gap: 6px 14px;
+        }
+        .after a {
+          font-size: 14px;
+        }
+      }
+      @media (max-width: 790px) {
+        .after {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 7px;
+        }
+        .destinations {
+          margin-left: 72px;
+        }
+      }
+      @media (max-width: 600px) {
+        .after {
+          padding: 15px 16px 19px;
+        }
+        .detail svg {
+          display: none;
+        }
+        .destinations {
+          margin-left: 0;
+          gap: 8px 17px;
+        }
+        .after a {
+          font-size: 13px;
+        }
+      }
+      .title {
+        justify-content: flex-start;
+        margin: 39px 0 20px;
+        gap: 14px;
+      }
+      .title .mono {
+        color: var(--muted);
+      }
+      .title::after {
+        content: "";
+        height: 1px;
+        background: var(--rule);
+        flex: 1;
+      }
+      h2 {
+        font-size: 23px;
+        letter-spacing: 0.01em;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 17px;
+      }
+      .tile {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid #dce0db;
+      }
+      .tile > a {
+        display: block;
+        color: var(--ink);
+        padding: 24px 24px 20px;
+        flex: 1;
+      }
+      .tile > a:hover {
+        text-decoration: none;
+      }
+      .tile > a:hover h3 {
+        color: #08796f;
+      }
+      .ink {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .ink b {
+        font: 700 13px var(--mono);
+        letter-spacing: 0.12em;
+      }
+      .ink {
+        color: var(--color);
+      }
+      .ink svg {
+        width: 104px;
+        height: 57px;
+        overflow: visible;
+      }
+      .tile h3 {
+        margin: 12px 0 7px;
+        font-size: 23px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        justify-content: space-between;
+        line-height: 1.45;
+      }
+      .tile h3 .arr {
+        color: var(--color);
+        font-size: 22px;
+      }
+      .tile p {
+        color: var(--muted);
+        line-height: 1.75;
+        font-size: 15px;
+        max-width: 29em;
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 17px;
+        padding: 15px 24px;
+        font-size: 14px;
+        border-top: 1px solid #e1e5e3;
+        color: var(--color);
+        font-weight: 600;
+      }
+      .rule {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 30px;
+        margin-bottom: 32px;
+      }
+      .rule h3 {
+        font-size: 16px;
+        margin: 0 0 6px;
+      }
+      .rule p {
+        font-size: 14px;
+        color: var(--muted);
+        max-width: 34em;
+      }
+      footer {
+        border-top: 1px solid var(--rule);
+        padding: 18px 0 31px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      @media (max-width: 1110px) {
+        .feature {
+          grid-template-columns: minmax(264px, 0.85fr) 1.6fr;
+        }
+        .intro {
+          padding: 22px 10px 22px 24px;
+        }
+        h1 {
+          margin: 15px 0 10px;
+        }
+        .intro .cta {
+          margin-top: 18px;
+        }
+        .tile > a {
+          padding: 18px;
+        }
+        .links {
+          padding: 14px 18px;
+        }
+        .grid {
+          gap: 12px;
+        }
+        .chapters {
+          gap: 6px 12px;
+        }
+        .ink svg {
+          width: 84px;
+        }
+      }
+      @media (max-width: 900px) {
+        .feature {
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .intro {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          gap: 10px 18px;
+          padding: 24px;
+        }
+        .intro h1 {
+          grid-column: 1/-1;
+          margin: 0;
+          line-height: 1.35;
+          font-size: clamp(29px, 5.2vw, 42px);
+        }
+        h1 br {
+          display: none;
+        }
+        .intro p {
+          max-width: 35em;
+        }
+        .intro .cta {
+          align-self: center;
+          margin-top: 0;
+          grid-column: 2/3;
+          grid-row: 3;
+        }
+        .feature figure {
+          padding: 0 18px 16px;
+        }
+        .title {
+          margin: 29px 0 15px;
+        }
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .rule {
+          gap: 16px;
+        }
+        .brand {
+          font-size: 15px;
+        }
+        nav {
+          gap: 19px;
+        }
+        .ink svg {
+          width: 96px;
+        }
+      }
+      @media (max-width: 600px) {
+        main,
+        header,
+        footer {
+          width: calc(100% - 24px);
+        }
+        header {
+          padding: 14px 3px;
+          gap: 10px;
+        }
+        nav {
+          gap: 14px;
+        }
+        nav a {
+          font-size: 13px;
+        }
+        .brand {
+          gap: 7px;
+          font-size: 13px;
+        }
+        .brand svg {
+          width: 30px;
+          height: 29px;
+        }
+        nav a:last-child {
+          display: none;
+        }
+        .feature {
+          border-radius: 15px;
+        }
+        .intro {
+          display: flex;
+          flex-direction: column;
+          gap: 9px;
+          padding: 20px 16px 15px;
+        }
+        .intro h1 {
+          font-size: clamp(24px, 6.85vw, 32px);
+        }
+        .intro .cta {
+          align-self: flex-start;
+          padding: 9px 14px;
+          margin-top: 5px;
+          font-size: 14px;
+        }
+        .intro p {
+          line-height: 1.65;
+          font-size: 14px;
+        }
+        .edition {
+          font-size: 10px;
+        }
+        .feature figure {
+          padding: 0 9px 12px;
+        }
+        figcaption {
+          margin: 10px 6px 0;
+          flex-wrap: wrap;
+          gap: 5px;
+        }
+        video {
+          border-radius: 8px;
+        }
+        figcaption a {
+          display: none;
+        }
+        .chapters {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          width: 100%;
+          gap: 2px 16px;
+        }
+        .chapters button {
+          text-align: left;
+        }
+        .grid,
+        .rule {
+          grid-template-columns: 1fr;
+        }
+        .title h2 {
+          font-size: 20px;
+        }
+        .title .mono {
+          font-size: 11px;
+        }
+        .tile h3 {
+          font-size: 21px;
+          margin-top: 7px;
+        }
+        .ink svg {
+          height: 45px;
+        }
+        .links {
+          font-size: 13px;
+        }
+        .grid {
+          gap: 13px;
+        }
+        .rule {
+          margin: 0 3px 28px;
+        }
+        .rule p {
+          font-size: 14px;
+        }
+        footer {
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 48 40" aria-hidden="true">
+          <rect x="1" y="2" width="46" height="36" rx="11" fill="#0c2a34" />
+          <path
+            d="M9 26q11-29 29-6M8 29l10-3m12-2 8 4"
+            fill="none"
+            stroke="#78f1c3"
+            stroke-width="2.6"
+            stroke-linecap="round"
+          />
+          <circle cx="27" cy="13" r="4.5" fill="#ffa037" /></svg
+        >CONTROL CHALLENGES
+      </div>
+      <nav><a href="index.html">回到影厅</a><a href="#tasks">任务目录</a><a href="#guide">怎么玩</a></nav>
+    </header>
+    <main>
+      <section class="feature" aria-label="双拍穿窗演示">
+        <div class="intro">
+          <div class="edition mono">ROBOT SHIFT &nbsp;/&nbsp; 04</div>
+          <h1>风向反了，<br /><span>还接得住吗？</span></h1>
+          <p>
+            同一颗球，飞过同一扇窗。一边照搬上局的动作，一边根据两台相机的画面重新出拍。看看它们从哪一帧开始分开。
+          </p>
+          <a class="cta" href="robot-shift/media/window-rally.html"
+            ><span id="moment">逐帧看双拍穿窗</span> <span class="arr">↗</span></a
+          >
+        </div>
+        <figure>
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            poster="robot-shift/media/rally-still.jpg"
+            src="robot-shift/media/robot-shift.mp4"
+            aria-label="机器人四项任务短片"
+          ></video>
+          <figcaption>
+            <div class="chapters" aria-label="跳到短片章节">
+              <button data-at="0" aria-current="true"><span>00:00</span> 开场</button>
+              <button data-at="12"><span>00:12</span> 七次撞挡</button>
+              <button data-at="36"><span>00:36</span> 风向反转</button>
+              <button data-at="68"><span>01:08</span> 一镜到底</button>
+            </div>
+            <a href="robot-shift/media/robot-shift.mp4">MP4 ↗</a>
+          </figcaption>
+        </figure>
+      </section>
+      <aside class="after" aria-label="影片之外的新实验">
+        <div class="detail">
+          <svg viewBox="0 0 84 55" aria-hidden="true" fill="none" stroke-width="2.5" stroke-linecap="round">
+            <path d="M4 7Q29 10 39 37Q52 3 80 8" stroke="#0c6556" stroke-dasharray="2 5" />
+            <path d="M39 37Q46 13 64 4" stroke="#6a8f96" stroke-dasharray="2 5" />
+            <path d="m20 40 39 10" stroke="#82a39d" stroke-width="4" />
+            <path d="m19 47 40-5" stroke="#0c6556" stroke-width="5.5" />
+            <circle cx="39" cy="36" r="6.2" fill="#f89c42" />
+          </svg>
+          <div>
+            <div class="mono">片后实验　/　四种策略与独立复测</div>
+            <h2>触球前再看几帧，还来得及改吗？</h2>
+          </div>
+        </div>
+        <div class="destinations">
+          <a class="portrait" href="robot-shift/media/point38.html">34 秒竖屏短片</a>
+          <a href="robot-shift/media/late-roll.html">看同风向分屏 ↗</a>
+          <a href="robot-shift/media/follow.html">查八条球路 ↗</a>
+        </div>
+      </aside>
+      <section id="tasks">
+        <div class="title">
+          <h2>任务目录</h2>
+          <span class="mono">EXPLORE</span>
+        </div>
+        <div class="grid">
+          <article class="tile" style="--color: #087164">
+            <a href="robot-shift/media/window-rally.html">
+              <div class="ink">
+                <b>RALLY &nbsp; / &nbsp; 04</b>
+                <svg
+                  viewBox="0 0 116 60"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path d="M12 42Q53-27 104 39" stroke="#eb8629" stroke-dasharray="3 4" />
+                  <rect
+                    x="51"
+                    y="6"
+                    width="14"
+                    height="38"
+                    rx="2"
+                    transform="skewY(-6)"
+                    fill="#71ecbd"
+                    fill-opacity=".48"
+                  />
+                  <path d="m2 47 24 6m66 0 22-9" stroke-width="6" stroke-linecap="round" />
+                  <circle cx="82" cy="19" r="6" fill="#fa9728" stroke="none" />
+                </svg>
+              </div>
+              <h3>双拍穿窗 <span class="arr">↗</span></h3>
+              <p>蓝拍和红拍轮流击球。球要整个飞出窗口，再由对面打回来，才算一次。</p></a
+            >
+            <div class="links">
+              <a href="robot-shift/docs/rally.md">动作与识别</a
+              ><a href="robot-shift/docs/endurance.md">64 次挑战</a
+              ><a href="robot-shift/media/clearance.html">穿窗余量</a>
+            </div>
+          </article>
+          <article class="tile" style="--color: #97451b">
+            <a href="robot-shift/media/guard.html">
+              <div class="ink">
+                <b>RESCUE &nbsp; / &nbsp; 03</b
+                ><svg
+                  viewBox="0 0 116 60"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  aria-hidden="true"
+                >
+                  <path d="M6 43 110 27M8 43 6 31m102-16 2 12M58 36 47 54h21Z" stroke-linejoin="round" />
+                  <path d="m72 33 20-3" stroke="#17a78f" stroke-width="5" />
+                  <circle cx="82" cy="20" r="9" fill="#ffa131" stroke="none" />
+                  <path d="M49 18h15m-5-5 5 5-5 5" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3>还有几毫米 <span class="arr">↗</span></h3>
+              <p>重看原先撞到端挡的七局。点数字换局，点曲线跳到最接近端挡的一刻。</p></a
+            >
+            <div class="links">
+              <a href="robot-shift/docs/guard.md">新场景复测</a
+              ><a href="robot-shift/results/adaptive/clearance.json">逐局间隙</a>
+            </div>
+          </article>
+          <article class="tile" style="--color: #275b91">
+            <a href="robot-shift/media/replay.html">
+              <div class="ink">
+                <b>ROBOT SHIFT &nbsp; / &nbsp; 01–03</b
+                ><svg
+                  viewBox="0 0 116 60"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path d="M6 53h103M9 24v17h5m26-17v17h-5M6 24l4-12h28l4 12ZM24 12V3m41 50V16h35v37" />
+                  <rect x="67" y="18" width="31" height="11" fill="#9bcbf2" />
+                  <rect x="15" y="28" width="19" height="19" rx="2" fill="#ffb664" />
+                  <path d="M49 42h37m-6-6 6 6-6 6" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3>双臂实验室 <span class="arr">↗</span></h3>
+              <p>拿起盲盒称重量，按住弹簧闸门送箱，或用两只手稳住跷跷板上的球。</p></a
+            >
+            <div class="links">
+              <a href="robot-shift/media/demo.mp4">26 秒演示</a
+              ><a href="robot-shift/docs/play.md">写控制器</a
+              ><a href="robot-shift/docs/results.md">首轮报告</a>
+            </div>
+          </article>
+          <article class="tile" style="--color: #66539f">
+            <a href="jepa-4plus1/media/replay.html">
+              <div class="ink">
+                <b>JEPA &nbsp; / &nbsp; 4 + 1</b
+                ><svg
+                  viewBox="0 0 116 60"
+                  stroke="currentColor"
+                  fill="none"
+                  stroke-width="2.3"
+                  aria-hidden="true"
+                >
+                  <path d="m13 28 5 25h25l5-25ZM15 35h31m-18-6L18 7m20 22L42 4" stroke-linecap="round" />
+                  <path d="m67 19 20-9 20 9v25l-20 9-20-9z" fill="#e7e1ff" />
+                  <path
+                    d="m67 19 20 9 20-9M87 28v25m-20-17 20 9 20-9M67 27l20 9 20-9M74 47V22l20-9m-13 37V25l20-9"
+                    stroke-width="1.4"
+                  />
+                </svg>
+              </div>
+              <h3>五件桌面小事 <span class="arr">↗</span></h3>
+              <p>摆字母、受扰后复位、双笔入杯、单耳机入盒，再转动魔方的一层。</p></a
+            >
+            <div class="links">
+              <a href="jepa-4plus1/media/demo.mp4">35 秒演示</a
+              ><a href="jepa-4plus1/docs/results.md">恢复动作</a>
+            </div>
+          </article>
+          <article class="tile" style="--color: #16648f">
+            <a href="twin-ice/index.html">
+              <div class="ink">
+                <b>TWIN ICE &nbsp; / &nbsp; PLAY</b
+                ><svg
+                  viewBox="0 0 116 60"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <circle cx="86" cy="30" r="25" fill="#dbeffc" />
+                  <circle cx="86" cy="30" r="14" fill="#fff" />
+                  <circle cx="86" cy="30" r="5" fill="#ffa44a" stroke="none" />
+                  <path d="M2 32h13m-8 7h10m29-4 23-4" stroke-dasharray="3 3" />
+                  <circle cx="32" cy="37" r="13" fill="#8ac9ef" />
+                  <path d="m27 39 10-4" stroke-width="4" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3>双生冰壶 <span class="arr">↗</span></h3>
+              <p>在两片摩擦力不同的冰面上试推一次，再给每只壶单独出手。两只都进圈才算赢。</p></a
+            >
+            <div class="links">
+              <a href="twin-ice/media/twin-ice.mp4">22 秒演示</a><a href="twin-ice/RULES.md">游戏规则</a
+              ><a href="twin-ice/starter.js">策略模板</a>
+            </div>
+          </article>
+          <article class="tile" style="--color: #a33c47">
+            <a href="twin-ice/audit/compare.html">
+              <div class="ink">
+                <b>TWIN ICE &nbsp; / &nbsp; AUDIT</b
+                ><svg
+                  viewBox="0 0 116 60"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path d="M8 31h17Q47-8 98 15" stroke="#1f9a85" stroke-dasharray="3 3" />
+                  <path d="M8 31h17q31 29 72 13" stroke-dasharray="3 3" />
+                  <path d="m46 23 21 4-6 14-19-6Z" fill="#fad8d5" />
+                  <circle cx="11" cy="31" r="7" fill="#fff" />
+                  <path d="m90 38 12 12m0-12L90 50M91 15l5 5 10-12" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3>把冰礁倒序输入 <span class="arr">↗</span></h3>
+              <p>位置没动，只换列表里的先后顺序。看八个反例，找出控制器为什么会往另一边推。</p></a
+            >
+            <div class="links">
+              <a href="twin-ice/audit/REPORT.md">泛化检验</a><a href="twin-ice/audit/rates.csv">各关数据</a>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="guide">
+        <div class="title">
+          <h2>怎么玩</h2>
+          <span class="mono">FIELD NOTES</span>
+        </div>
+        <div class="rule">
+          <div>
+            <h3>01　先按暂停</h3>
+            <p>
+              暂停短片，点标题下方的绿色按钮，打开对应回放。三维画面可拖动旋转，按左右键每次前进或后退 10
+              毫秒。
+            </p>
+          </div>
+          <div>
+            <h3>02　同时看两局</h3>
+            <p>点“分屏复盘”，跳到“图像首次不同”，打开“高亮差异”。换到“复播对照 B”，看第二次过窗。</p>
+          </div>
+          <div>
+            <h3>03　亲自出手</h3>
+            <p>
+              冰壶可直接试玩。机器人任务提供 Python
+              控制器接口，替换策略后可在本地生成自己的回放。运行步骤见各目录的 README.md。
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>所有演示与评测来自仿真。三维回放需支持 WebGL 2 的浏览器。</span
+      ><a class="mono" href="README.md">README ↗</a>
+    </footer>
+    <script>
+      const film = document.querySelector("video"),
+        buttons = Array.from(document.querySelectorAll("[data-at]"));
+      // A native, optional English text track also works when this file is
+      // opened from disk in a browser without embedded MP4 subtitle support.
+      function captions() {
+        if (
+          !window.VTTCue ||
+          !film.addTextTrack ||
+          Array.from(film.textTracks).some((t) => t.language.startsWith("en"))
+        )
+          return;
+        const track = film.addTextTrack("subtitles", "English", "en");
+        const cues = [
+          [0.1, 3.9, "The wind reverses. Can they return it?\nFour tasks in MuJoCo."],
+          [4.0, 6.95, "Lift both boxes.\nMove the heavier one to green."],
+          [7.0, 9.95, "Right arm holds the button down.\nLeft arm pushes the box."],
+          [10.0, 11.95, "Steady the ball. No touching."],
+          [12.0, 14.7, "Same shove. Two ways to brake.\nWill they stop?"],
+          [14.74, 16.48, "Left hits. Right clears by 4.10 mm."],
+          [16.5, 19.45, "All seven saved.\nMinimum gaps in millimetres."],
+          [19.5, 21.7, "New stress test\n4,095/4,096 pairs passed."],
+          [21.71, 23.99, "Hard pushes and sensing shifts\n262/512 passed."],
+          [24.0, 27.97, "Window Rally\nThe window moves. The wind changes, too."],
+          [28.0, 31.98, "To score, clear the window\nand hit back from the other side."],
+          [32.0, 35.95, "Two RGB views lag by 20 ms.\nReassess every 10 ms."],
+          [36.0, 38.49, "Same launch. Opposite gusts\nonce clear."],
+          [38.5, 40.47, "The images still match."],
+          [40.5, 42.25, "Images and commands split at +26 ms."],
+          [42.27, 43.98, "Predictions are 33.4 mm apart."],
+          [44.0, 45.95, "Wind B. Replay A or keep watching?"],
+          [45.96, 47.68, "Both return the first ball."],
+          [47.7, 49.6, "Replay misses the next window."],
+          [49.62, 52.48, "With feedback, the rally keeps going."],
+          [52.5, 55.99, "Eight returns each way.\nReplay passed 0/256, feedback 255/256."],
+          [56.0, 59.99, "Change the window speed and add noise.\nFixed model 60/256. Adaptive 233/256."],
+          [60.0, 62.6, "Flip the wind.\nEven adaptation can fail."],
+          [62.63, 63.99, "Two returns. Pair lost."],
+          [64.0, 67.96, "25 hits for 24 returns.\nOne uncut run at real speed."],
+          [68.02, 71.3, "[Paddle taps alternate between the arms.]"],
+          [79.1, 79.99, "24 in a row."],
+          [80.0, 82.25, "How long?\n128 fresh pairs per group."],
+          [82.26, 85.49, "64 returns in both winds\nStress 121/128. Shift 76/128."],
+          [85.51, 87.91, "Every hit takes a fresh read."],
+        ];
+        for (const [a, b, text] of cues) track.addCue(new VTTCue(a, b, text));
+        track.mode = "disabled";
+      }
+      if (film.readyState >= 1) captions();
+      else film.addEventListener("loadedmetadata", captions, { once: true });
+      const cta = document.querySelector(".cta"),
+        moment = document.querySelector("#moment");
+      // The film contains edits and slow motion. Each link uses the original
+      // simulation clock, with a fixed evidentiary moment for each passage.
+      const moments = [
+        [0, "逐帧看双拍穿窗", "window-rally.html"],
+        [4, "查看前三项回放", "replay.html"],
+        [10, "停在 4.10 毫米", "guard.html#clip=5&t=3.166"],
+        [19.5, "看新布局的失误", "guard.html#clip=11&t=3.014"],
+        [24, "看第一次穿窗", "window-rally.html#clip=2&t=0.424"],
+        [32, "查看两路相机", "window-rally.html#clip=2&t=0.51"],
+        [36, "停在起风一刻", "window-rally.html#clip=10&t=0.424"],
+        [40.5, "找出 68 个像素", "window-rally.html#clip=10&t=0.45&diff=1"],
+        [42.27, "比较预测落点", "window-rally.html#clip=10&t=0.51"],
+        [44, "看第二次过窗", "window-rally.html#clip=11&t=0.806"],
+        [52.5, "核对两种结果", "window-rally.html#clip=11&t=3.784"],
+        [56, "对照两种预测", "window-rally.html#clip=12&t=1.304"],
+        [60, "看变频失误", "window-rally.html#clip=13&t=1.32"],
+        [64, "重看连续 24 次", "window-rally.html#clip=1&t=0"],
+        [80, "逐球看穿窗余量", "clearance.html"],
+        [85.5, "继续看 64 次", "window-rally.html#clip=14&t=0"],
+      ];
+      let prior;
+      function mark(at) {
+        const m = moments.reduce((prev, next) => (next[0] <= at ? next : prev), moments[0]);
+        if (m !== prior) {
+          moment.textContent = m[1];
+          cta.setAttribute("href", "robot-shift/media/" + m[2]);
+          prior = m;
+        }
+        const active = buttons.reduce(
+          (prev, btn) => (Number(btn.dataset.at) <= at ? btn : prev),
+          buttons[0],
+        );
+        for (const b of buttons) b.setAttribute("aria-current", String(b === active));
+      }
+      for (const event of ["timeupdate", "seeked", "pause", "ended"])
+        film.addEventListener(event, () => mark(film.currentTime));
+      mark(film.currentTime);
+      for (const b of buttons)
+        b.addEventListener("click", () => {
+          const at = Number(b.dataset.at);
+          film.currentTime = at;
+          mark(at);
+          film.play().catch(() => film.focus());
+        });
+    </script>
+  </body>
+</html>

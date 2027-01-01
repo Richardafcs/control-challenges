@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081617">
+<title>打中拍心，球就能过窗吗？ · 双燕球社</title>
+<style>
+:root{color-scheme:dark;--mint:#85efcf;--pale:#d9ece3;--ink:#071415;--gold:#ffbf72;--br:rgba(152,228,209,.21);--muted:#9abbae}
+*{box-sizing:border-box}
+html{background:#071315;color:var(--pale);font:16px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 22% 34%,#112b29b8,transparent 60%),radial-gradient(ellipse at 90% 10%,#15323255,transparent 42%)}
+main{max-width:1170px;margin:auto;padding:clamp(14px,3vw,38px) clamp(18px,4vw,60px) 38px}
+header{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:12px;color:#afd2c3;letter-spacing:.18em}
+header a,header .club{display:inline-flex;align-items:center;gap:11px;color:inherit;text-decoration:none}
+svg{vertical-align:middle}
+b{font-weight:600}
+header b{font-size:15px;letter-spacing:.23em}
+#brand{width:69px;height:28px}
+.screen{position:relative;border:1px solid var(--br);border-radius:12px;overflow:hidden;box-shadow:0 26px 82px #0005,0 0 0 4px #0e2220;width:100%;max-width:514px;align-self:center;background:#071516}
+h1{font:700 clamp(32px,3.58vw,48px)/1.34 "Songti SC","STSong","Noto Serif CJK SC",serif;letter-spacing:.01em;color:#fff1d5;margin:5px 0 17px}
+h1 span{display:block}
+button{touch-action:manipulation;font:inherit;color:inherit;border:0;cursor:pointer;transition:background .12s}
+button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#case{display:grid;grid-template-columns:minmax(321px,1fr) minmax(0,1.14fr);gap:clamp(22px,5vw,82px);margin:clamp(20px,4vh,44px) auto 34px;align-items:center}
+.eyebrow{display:flex;gap:10px;align-items:center;color:var(--gold);font-size:13px;letter-spacing:.15em;margin:0 0 14px}
+.eyebrow:before{background:#ffb260;height:1px;content:'';width:22px}
+p{margin:0}
+.lede{font-size:16px;color:#b2c9c0;max-width:382px;line-height:1.82}
+.switches{margin:23px 0 18px;display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.switch{display:grid;grid-template-columns:1fr auto;align-items:center;padding:15px 14px 13px;gap:7px;background:#112625;border:1px solid #37514c;border-radius:7px;text-align:left;color:#ebeee3;white-space:nowrap}
+.switch[aria-pressed=true]{background:#123733;border-color:#4e9785}
+.switch strong{font-size:17px;letter-spacing:.045em}
+.switch small{font-size:13px;display:block;color:#a3c6b9;grid-column:1/-1}
+.switch[aria-pressed=true] small{color:#a4dcce}
+.pill{display:block;height:21px;width:36px;border-radius:13px;background:#304947;position:relative}
+.pill:after{position:absolute;content:"";width:15px;height:15px;top:3px;left:3px;border-radius:12px;background:#abc0b9;transition:left .15s}
+.switch[aria-pressed=true] .pill{background:var(--mint)}
+.switch[aria-pressed=true] .pill:after{left:18px;background:#07211a}
+#play{width:100%;background:var(--mint);color:#0c2725;border-radius:7px;padding:13px;font-weight:700;letter-spacing:.075em;font-size:17px}
+#play:hover{background:#b4ffe5}
+#answer{min-height:106px;margin-top:22px;line-height:1.73;font-size:16px;color:#cfe0d5}
+#answer strong{color:var(--gold);font-size:20px;display:block;margin-bottom:5px}
+#answer strong.ok{color:var(--mint)}
+#data{padding:13px 0;margin-top:7px;border-top:1px solid var(--br);color:var(--muted);font-size:14px}
+#data p{margin:.74em 0;max-width:880px}
+#data p b{color:#e5f5ec}
+a{color:var(--mint);text-underline-offset:3px}
+#data summary{cursor:pointer;font-weight:550;letter-spacing:.02em;color:#bbd6ca;font-size:15px}
+#data small{font-family:ui-monospace,monospace}
+#case button:hover{filter:brightness(1.16)}
+#data button{font-size:inherit;color:var(--mint);background:none;text-decoration:underline;text-underline-offset:.21em;padding:0;border-radius:2px}
+canvas{width:100%;height:auto;display:block;aspect-ratio:480/449}
+.foot{display:flex;align-items:center;gap:14px;border-top:1px solid var(--br);padding:10px 13px;background:#0b2020}
+.foot button{font-size:14px;flex:none;padding:5px 9px;border-radius:5px;background:#16302f}
+.foot input{width:10px;flex:1;margin:0;accent-color:var(--mint);cursor:pointer;height:27px}
+.shead{display:flex;align-items:center;justify-content:space-between;padding:11px 17px;letter-spacing:.1em;color:#c7dbd1;font-size:13px;border-bottom:1px solid var(--br)}
+#status{color:#ffe4b6}
+footer{color:#8baea5;font-size:13px;display:flex;gap:19px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:#accbbb}
+@media(max-width:775px){
+main{max-width:545px;padding-top:16px}
+#case{grid-template-columns:1fr;margin:17px auto 16px;gap:14px}
+#words{display:contents}
+#intro{order:1}.screen{order:2}.console{order:3}
+h1{line-height:1.38;margin:1px 0 7px;font-size:clamp(23px,6.4vw,32px)}
+h1 span{display:inline}
+.lede{max-width:none;font-size:14px;line-height:1.6}
+.eyebrow{display:none}
+.shead{font-size:11px;padding:6px 12px}
+.foot{padding:6px 8px;gap:9px}.foot button{padding:2px 6px;font-size:13px}
+.switches{margin:0 0 11px}.switch{padding:10px 13px;gap:2px}.switch strong{font-size:16px}
+#answer{margin:15px 1px 0;min-height:83px;font-size:15px}#answer strong{font-size:18px}
+#play{padding:10px}
+#brand{width:54px;height:24px}header b{font-size:13px}header{font-size:11px}
+}
+@media(max-width:374px){.switch{padding:9px 8px}.pill{transform:scale(.83)}.switch small{font-size:12px}.foot{gap:4px}#brand{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<main>
+<header><span class="club"><svg id="brand" viewBox="0 0 108 40" aria-hidden="true"><path id="left" d="M44 18Q32 11 16 2L22 14 1 12Q16 18 19 24L9 34 30 27 34 39 38 23 48 18 44 18" fill="#73dcbe"/><circle cx="54" cy="18" r="3.8" fill="#fce1a4"/><use href="#left" transform="translate(108 0) scale(-1 1)" style="filter:hue-rotate(191deg)"/></svg><b>双燕球社</b></span><span>ROBOT SHIFT　/　双拍穿窗</span></header>
+<section id="case">
+<div id="words">
+<div id="intro">
+<div class="eyebrow">试试这一拍</div>
+<h1><span>打中拍心，</span><span>球就能过窗吗？</span></h1>
+<p class="lede">一阵风把球吹偏了。你能让青拍把球送回发光的方框里吗？试试下方的两个开关。</p>
+</div>
+<div class="console">
+<div class="switches" aria-label="选择要替换的回击指令">
+<button type="button" class="switch" id="move" aria-pressed="true"><strong>挪球拍</strong><i class="pill"></i><small>改变横向位置</small></button>
+<button type="button" class="switch" id="tilt" aria-pressed="false"><strong>转拍面</strong><i class="pill"></i><small>改变侧倾角度</small></button>
+</div>
+<button type="button" id="play">▶　试一拍</button>
+<div id="answer" role="status" aria-live="polite"></div>
+</div>
+</div>
+<div class="screen">
+<div class="shead"><span id="mode">只挪球拍</span><span id="status"></span></div>
+<canvas id="view" width="960" height="898" role="img" aria-label="从红拍一侧看青拍回球。橙色小球落向青拍再弹向移动的青色方框。"></canvas>
+<div class="foot">
+<button type="button" id="touch">触拍</button><input id="time" type="range" min="0" max="200" step="1" value="0" aria-label="仿真时刻"><button type="button" id="out">看结果</button>
+</div>
+</div>
+</section>
+<details id="data">
+<summary>这一拍怎么测的？</summary>
+<p>这是同一次来球的四次重新仿真。把上一局的动作原样照搬，两种修正都关掉。打开一个开关，就把这一项指令换成视觉控制器在新风向下算出的值。其他指令保持原样。切换开关可以重播预先算好的结果。</p>
+<p><b>从赤拍看过去</b>　画面按仿真中球心、拍面与窗口的位置作正投影，显示每隔 2 毫秒保存的记录。橙线是已经飞过的球路，触拍后把球拍定格在接球时的姿态，白色短虚线沿拍面延伸，方便比较角度。在三维仿真中，球向远处落下，再向你弹回。图上相叠不代表发生了碰撞。</p>
+<p><b>这一拍的读数</b>　<span id="read"></span></p>
+<p><b>球真的碰到拍面了吗？</b>　仿真每 2 毫秒走一步，选最接近触拍的那一步施加冲量。这里停在这一步的起点。<span id="gap"></span>记录保留了这点误差。</p>
+<p>穿窗判定检查球体在下一步是否仍能安全通过。无法保证时就停止，未模拟之后的碰撞。过窗余量是保守下界。只看这一球，不能据此推算其他布局的成功率。</p>
+<p><b>完整控制器还会改别的指令。</b> <button id="player" type="button">单独看它这一拍的结果</button>。重放两项修正的组合与完整控制器是两次不同的实验。</p>
+<small>MuJoCo　·　8300406382957　·　stress B　·　0.450 ≤ t &lt; 0.600 s</small>
+</details>
+<footer><span>双燕球社　/　单球实验</span><span>受控的合成图像　·　物理仿真</span></footer>
+</main>
+<script type="application/json" id="experiment">%%PLAY%%</script>
+<script>
+'use strict';
+const D = JSON.parse(document.querySelector('#experiment').textContent)
+const find = s => document.getElementById(s)
+const c = find('view').getContext('2d'), width = 480, height = 449, r= D.r
+const sky = '#8feace', yellow='#ffba65', chalk='#f4ead2', red='#ff795d'
+const sans = 'system-ui, "PingFang SC", "Microsoft YaHei", sans-serif'
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+let MOVE=true,TILT=false,whole=false,current=0,origin=null,playing=false,fresh=true,req=0
+let samples,meta,stop,impact,phase=''
+function name(){return whole?'player':TILT?(MOVE?'both':'tilt'):(MOVE?'move':'old')}
+const names={old:'照搬动作',move:'只挪球拍',tilt:'只转拍面',both:'两项都改',player:'完整视觉控制器'}
+const guide={
+ old:['原来的动作还能用吗？','两项修正都关了。留意球落在拍面上的位置，再看它弹向哪儿。'],
+ move:['先试试只挪球拍。','来球不变，把拍心往球下方挪。你猜球会往哪儿弹？'],
+ tilt:['试试只转拍面。','保持原来的横移指令，换个角度接球。'],
+ both:['两种修正一起用。','看球在哪儿落下，再看它往哪儿弹。'],
+ player:['完整策略','让控制器根据两路延迟图像重新算出完整动作。']
+}
+const findings={
+ old:['接到了，没过窗。','球落在拍边附近，弹向窗框左侧。先打开「挪球拍」试试。'],
+ move:['接近拍心，依旧没过窗。','拍面还朝左偏，球也往左飞。关掉「挪球拍」，单独试试「转拍面」。'],
+ tilt:['靠近拍边，反而过了窗。','这一球方向对了，却离窗框很近。再打开「挪球拍」，看看能不能多留些空间。'],
+ both:['这次过窗，留的空隙也大了。','横移让球更靠近拍心，侧倾让球飞向窗口。关掉其中一项，看看有什么不同。'],
+ player:['这一球顺利过窗。','这次所有动作都按新观测重算。这两个开关可以单独试验两种修正。']
+}
+const X=y=>239+(y+.111)*908, Y=z=>477-z*908
+function stroke(a,b,col,w=1,dash=[]){
+ c.beginPath(); c.setLineDash(dash);c.strokeStyle=col;c.lineWidth=w;c.moveTo(...a);c.lineTo(...b);c.stroke();c.setLineDash([])
+}
+function circle(x,y,r,col){
+ c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fillStyle=col;c.fill()
+}
+function words(s,x,y,color,size=15,where='left',weight=500){
+ c.font=weight+' '+size+'px '+sans;c.fillStyle=color;c.textAlign=where;c.textBaseline='middle';c.fillText(s,x,y)
+}
+function glow(amount=0,color=sky){c.shadowBlur=amount*2;c.shadowColor=color}
+function linepath(pts,color,w,fill=null,loop=false){
+ if(!pts.length)return
+ c.beginPath()
+ for(let [x,y] of pts)c.lineTo(x,y)
+ if(loop)c.closePath()
+ if(fill){c.fillStyle=fill;c.fill()}
+ if(w){c.lineWidth=w;c.strokeStyle=color;c.stroke()}
+}
+function windowFrame(row,ok){
+ const [y,z]=[row[15],row[16]]
+ const left=X(y-D.half[0]),right=X(y+D.half[0]),top=Y(z+D.half[1]),btm=Y(z-D.half[1])
+ const rail=right+15
+ for(const y of [top+6,btm-6]){
+  stroke([rail,y],[417,y],'#214843',2);stroke([rail,y-1],[417,y-1],'#48706b',1)
+ }
+ const hue=ok?sky:'#72e8d5'
+ c.lineJoin='round'
+ c.strokeStyle='#133d38';c.lineWidth=11;c.strokeRect(left-5.5,top-5.5,right-left+11,btm-top+11)
+ c.strokeStyle=hue;glow(8,hue);c.lineWidth=2.8;c.strokeRect(left-1.4,top-1.4,right-left+2.8,btm-top+2.8);glow()
+ for(const x of [left-5,right+5])for(const y of [top-5,btm+5]){
+  circle(x,y,4,'#356e67');circle(x,y,2,'#c3ead0')
+ }
+ words('移动窗口',right+28,top+25,'#91c6b3',15)
+}
+function blade(row,frozen=false){
+ const point=(x,y,z)=>[X(row[4]+x*row[9]+y*row[10]+z*row[11]),Y(row[5]+x*row[12]+y*row[13]+z*row[14])]
+ const edge=(h,scale=1)=>Array.from({length:90},(_,i)=>{
+  const a=i*2*Math.PI/90
+  return point(D.face*scale*Math.cos(a),D.face*scale*Math.sin(a),h)
+ })
+ const [x,y]=point(0,0,0)
+ const slope=-row[11]/row[14]
+ const left=point(0,0,D.thick),v=X(0.091)-X(0)
+ c.save()
+ if(frozen)c.globalAlpha=.74
+ {
+  stroke([x,y],[x+140,y-2*slope],'#335958',12)
+  stroke([x,y-3],[x+140,y-3-2*slope],'#6a9f95',3)
+  circle(x+132,y,9,'#769b8b');circle(x+132,y,4,'#224345')
+  linepath(edge(-D.thick),'#6ba79b',1,'#184742',true)
+  linepath(edge(0),sky,1,'#288879',true)
+  linepath(edge(D.thick),'#b2f6d8',1.3,'#247365',true)
+  linepath(edge(D.thick,.86),'#6aa89a',.9,null,true)
+  circle(left[0],left[1],3,'#cdedc8')
+ }
+ c.restore()
+ if(frozen)words('接球时的拍面',left[0],left[1]+41,'#afd9cc',14,'center')
+ if(frozen||Math.abs(current-impact)<2){
+  for(let s of [-1,1])stroke([left[0]+s*47,left[1]-s*47*slope],[left[0]+s*v,left[1]-s*v*slope],'#fff5cd',1.15,[3,4])
+ }
+}
+function ball(f){
+ const x=X(f[1]),y=Y(f[2]),a=908*r
+ glow(16,'#ff8a3e');circle(x,y,a,'#e38a39');glow()
+ const g=c.createRadialGradient(x-6,y-7,1,x-1,y-2,a*1.3)
+ g.addColorStop(0,'#ffefa2');g.addColorStop(.6,'#ffb34a');g.addColorStop(1,'#e87631')
+ circle(x,y,a,g)
+}
+function draw(){
+ c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,width,height)
+ c.lineCap='round'
+ const f=samples[current],done=current===stop,hit=current>=impact
+ const wind=Math.round((D.windTime-D.start)/D.step)
+ const a=c.createRadialGradient(231,211,29,232,251,338)
+ a.addColorStop(0,'#153631');a.addColorStop(1,'#051417')
+ c.fillStyle=a;c.fillRect(0,0,width,height)
+ for(let x=18;x<480;x+=18)for(let y=16;y<445;y+=18)circle(x,y,.66,'#29514c')
+ for(let x of [35,416]){
+  stroke([x,22],[x,422],'#213f3a',1)
+  for(let y=22;y<432;y+=9)stroke([x,y],[x+((y-22)%45===0?10:4),y],'#385b54',1)
+ }
+ windowFrame(f,done&&meta.cleared_second)
+ if(current>=wind&&current<wind+41){
+  const yy=Y(samples[wind][2]),xx=X(samples[wind][1])
+  c.save();c.globalAlpha=Math.min(1,(wind+41-current)/20)
+  for(let i=-2;i<3;i+=1){
+   const t=(current-wind)*.2+i
+   stroke([xx+16+10*Math.sin(t),yy+5*i],[xx+52-9*Math.cos(t),yy+5*i],'#a3eaef',1.6)
+  }
+  c.restore()
+ }
+ const tail=samples.slice(0,Math.min(current,impact)+1).map(a=>[X(a[1]),Y(a[2])])
+ c.setLineDash([2,5]);linepath(tail,'#83a698',2.3);c.setLineDash([])
+ if(hit){
+  const p=samples.slice(impact,current+1).map(q=>[X(q[1]),Y(q[2])])
+  linepath(p,'#f1974d',2.7)
+  for(let i=0;i+6<p.length;i+=12)circle(p[i][0],p[i][1],2.4,yellow)
+ }
+ blade(hit?samples[impact]:f,current>impact+5)
+ ball(f)
+ if(current>=impact&&current<impact+5||done){
+  const h=samples[impact]
+  const label=meta.radial_mm>20?'靠近拍边':'靠近拍心'
+  const z=Y(h[2])
+  stroke([125,z],[X(h[1])-21,z],'#b9905b',1)
+  words(label,118,z,yellow,16,'right')
+ }
+ const phrase=current<wind?'球正穿窗':current<wind+29?'风从右边吹来':current<impact?'接球前':current===impact?'触拍前一瞬':done?(meta.cleared_second?'整球已过窗':'停在窗前'):'球被打回'
+ find('status').textContent=phrase
+ find('time').value=current
+ find('time').setAttribute('aria-valuetext',phrase)
+ find('view').setAttribute('aria-label',names[name()]+'，'+phrase)
+}
+function showDone(done){
+ if(phase===name()+done)return
+ phase=name()+done
+ const [head,line]=(done?findings:guide)[name()]
+ const b=document.createElement('strong');b.textContent=head
+ if(done&&meta.cleared_second)b.className='ok'
+ find('answer').replaceChildren(b,line)
+}
+function halt(){
+ playing=false;cancelAnimationFrame(req)
+ find('play').textContent=current===stop?'▶　再看一次':current===0||fresh?'▶　试一拍':'▶　继续'
+}
+function seek(i){
+ current=Math.max(0,Math.min(stop,Math.round(i)))
+ draw();showDone(current===stop)
+}
+function start(){
+ halt();if(current===stop||fresh)seek(0)
+ fresh=false
+ origin=null;playing=true
+ const first=current
+ const hold=first<impact?640:0
+ find('play').textContent='Ⅱ　暂停'
+ function tick(t){
+  if(!playing)return
+  if(origin===null)origin=t
+  const dt=t-origin,pre=(impact-first)*15
+  const p=dt<=pre?dt:Math.max(pre,dt-hold)
+  seek(first+Math.floor(p/15))
+  if(current===stop)halt()
+  else req=requestAnimationFrame(tick)
+ }
+ req=requestAnimationFrame(tick)
+}
+function load(auto){
+ halt()
+ const key=name()
+ samples=D.frames[key];meta=D.data.return[key]
+ impact=Math.round((meta.pre_step_s-D.start)/D.step)
+ stop=samples.length-1
+ find('time').max=stop
+ find('move').setAttribute('aria-pressed',String(MOVE))
+ find('tilt').setAttribute('aria-pressed',String(TILT))
+ find('mode').textContent=names[key]
+ find('read').textContent='触球点离拍心 '+meta.radial_mm.toFixed(2)+' 毫米。'+(meta.cleared_second?'整球过窗，间隙下界为 '+meta.bound_mm.toFixed(2)+' 毫米。':'过窗间隙下界不大于零，记录在 '+meta.outcome_s.toFixed(3)+' 秒终止。')
+ find('gap').textContent='这次球面与拍面'+(meta.normal_gap_mm<0?'已重叠约 ':'还相隔约 ')+Math.abs(meta.normal_gap_mm).toFixed(2)+' 毫米。'
+ fresh=!auto
+ seek(auto?0:impact);halt()
+ if(auto)start()
+}
+for(let id of ['move','tilt'])find(id).onclick=()=>{
+ whole=false
+ if(id==='move')MOVE=!MOVE
+ else TILT=!TILT
+ load(!reduced)
+}
+find('play').onclick=()=>playing?halt():start()
+find('time').oninput=e=>{fresh=false;halt();seek(+e.target.value);halt()}
+find('touch').onclick=()=>{fresh=false;seek(impact);halt()}
+find('out').onclick=()=>{fresh=false;seek(stop);halt()}
+find('player').onclick=()=>{whole=true;MOVE=true;TILT=true;load(!reduced);find('case').scrollIntoView({block:'nearest'})}
+load(false)
+</script>
+</html>

@@ -4,6 +4,9 @@
 *.gif binary
 *.gz binary
 *.mp4 binary
+*.m4a binary
+*.ttf binary
+*.npz binary
 *.csv text eol=lf
 *.html -text -diff linguist-generated=true
 twin-ice/results/cases.json -diff linguist-generated=true

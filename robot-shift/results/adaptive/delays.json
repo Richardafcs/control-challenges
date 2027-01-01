@@ -1,0 +1,630 @@
+{
+  "trials_sha256": "096bb7c50123c71755c5edd68d0776dace66c64ef2d7b742dee9f3936fb68ef3",
+  "audit_sha256": "34d9d2fc2cd397d2bb94b07fd3aefd2b852f3b29d410eabc71afc53563120ab4",
+  "cases": [
+    {
+      "seed": 2788790333,
+      "flip": false,
+      "source": "replay/old_stress",
+      "kick_s": 2.79,
+      "observations": [
+        {
+          "delay_ms": 20,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 18.4783,
+          "at_kick": {
+            "x_mm": 81.6983,
+            "vx_mm_s": -4.2898
+          }
+        },
+        {
+          "delay_ms": 30,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 14.2369,
+          "at_kick": {
+            "x_mm": 81.1483,
+            "vx_mm_s": -1.2059
+          }
+        },
+        {
+          "delay_ms": 40,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 12.5236,
+          "at_kick": {
+            "x_mm": 81.201,
+            "vx_mm_s": -3.5722
+          }
+        },
+        {
+          "delay_ms": 50,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 9.0102,
+          "at_kick": {
+            "x_mm": 81.7872,
+            "vx_mm_s": -7.7292
+          }
+        },
+        {
+          "delay_ms": 60,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 6.0655,
+          "at_kick": {
+            "x_mm": 80.3884,
+            "vx_mm_s": -6.8902
+          }
+        },
+        {
+          "delay_ms": 70,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 1.8643,
+          "at_kick": {
+            "x_mm": 80.9037,
+            "vx_mm_s": -4.5733
+          }
+        }
+      ],
+      "extra_reserve_50ms": {
+        "delay_ms": 50,
+        "reason": "pass",
+        "event_s": null,
+        "minimum_mm": 9.8294,
+        "at_kick": {
+          "x_mm": 81.2777,
+          "vx_mm_s": -5.1064
+        }
+      }
+    },
+    {
+      "seed": 2626357202,
+      "flip": false,
+      "source": "replay/old_stress",
+      "kick_s": 2.79,
+      "observations": [
+        {
+          "delay_ms": 20,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 16.4524,
+          "at_kick": {
+            "x_mm": 88.3464,
+            "vx_mm_s": -0.623
+          }
+        },
+        {
+          "delay_ms": 30,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 12.6162,
+          "at_kick": {
+            "x_mm": 87.821,
+            "vx_mm_s": 2.2185
+          }
+        },
+        {
+          "delay_ms": 40,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 8.5797,
+          "at_kick": {
+            "x_mm": 88.1478,
+            "vx_mm_s": 1.0179
+          }
+        },
+        {
+          "delay_ms": 50,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 5.476,
+          "at_kick": {
+            "x_mm": 87.0594,
+            "vx_mm_s": -0.7052
+          }
+        },
+        {
+          "delay_ms": 60,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 1.905,
+          "at_kick": {
+            "x_mm": 88.2517,
+            "vx_mm_s": 4.5823
+          }
+        },
+        {
+          "delay_ms": 70,
+          "reason": "end_stop",
+          "event_s": 3.198,
+          "minimum_mm": null,
+          "at_kick": {
+            "x_mm": 88.2234,
+            "vx_mm_s": 1.8952
+          }
+        }
+      ],
+      "extra_reserve_50ms": {
+        "delay_ms": 50,
+        "reason": "pass",
+        "event_s": null,
+        "minimum_mm": 6.5483,
+        "at_kick": {
+          "x_mm": 86.3269,
+          "vx_mm_s": 0.6256
+        }
+      }
+    },
+    {
+      "seed": 3107438172,
+      "flip": false,
+      "source": "replay/old_stress",
+      "kick_s": 2.56,
+      "observations": [
+        {
+          "delay_ms": 20,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 19.4568,
+          "at_kick": {
+            "x_mm": -86.2375,
+            "vx_mm_s": 0.3659
+          }
+        },
+        {
+          "delay_ms": 30,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 15.7085,
+          "at_kick": {
+            "x_mm": -86.2989,
+            "vx_mm_s": -0.0254
+          }
+        },
+        {
+          "delay_ms": 40,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 11.8663,
+          "at_kick": {
+            "x_mm": -86.4697,
+            "vx_mm_s": -1.8287
+          }
+        },
+        {
+          "delay_ms": 50,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 8.0183,
+          "at_kick": {
+            "x_mm": -86.7967,
+            "vx_mm_s": -1.7109
+          }
+        },
+        {
+          "delay_ms": 60,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 3.8124,
+          "at_kick": {
+            "x_mm": -87.0721,
+            "vx_mm_s": -2.7447
+          }
+        },
+        {
+          "delay_ms": 70,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 2.234,
+          "at_kick": {
+            "x_mm": -86.3278,
+            "vx_mm_s": 0.1489
+          }
+        }
+      ],
+      "extra_reserve_50ms": {
+        "delay_ms": 50,
+        "reason": "pass",
+        "event_s": null,
+        "minimum_mm": 9.5743,
+        "at_kick": {
+          "x_mm": -85.9755,
+          "vx_mm_s": 0.1439
+        }
+      }
+    },
+    {
+      "seed": 4081491004,
+      "flip": false,
+      "source": "replay/old_stress",
+      "kick_s": 2.43,
+      "observations": [
+        {
+          "delay_ms": 20,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 20.6711,
+          "at_kick": {
+            "x_mm": -86.7664,
+            "vx_mm_s": 6.0588
+          }
+        },
+        {
+          "delay_ms": 30,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 16.985,
+          "at_kick": {
+            "x_mm": -86.3727,
+            "vx_mm_s": 3.886
+          }
+        },
+        {
+          "delay_ms": 40,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 13.7115,
+          "at_kick": {
+            "x_mm": -86.672,
+            "vx_mm_s": 4.5192
+          }
+        },
+        {
+          "delay_ms": 50,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 8.875,
+          "at_kick": {
+            "x_mm": -87.1933,
+            "vx_mm_s": 6.4204
+          }
+        },
+        {
+          "delay_ms": 60,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 4.0956,
+          "at_kick": {
+            "x_mm": -87.6887,
+            "vx_mm_s": 2.1712
+          }
+        },
+        {
+          "delay_ms": 70,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 1.5596,
+          "at_kick": {
+            "x_mm": -88.446,
+            "vx_mm_s": 10.8895
+          }
+        }
+      ],
+      "extra_reserve_50ms": {
+        "delay_ms": 50,
+        "reason": "pass",
+        "event_s": null,
+        "minimum_mm": 9.4864,
+        "at_kick": {
+          "x_mm": -86.4998,
+          "vx_mm_s": 5.2225
+        }
+      }
+    },
+    {
+      "seed": 4074399360,
+      "flip": true,
+      "source": "replay/old_stress",
+      "kick_s": 2.7,
+      "observations": [
+        {
+          "delay_ms": 20,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 15.7427,
+          "at_kick": {
+            "x_mm": 82.1736,
+            "vx_mm_s": -0.788
+          }
+        },
+        {
+          "delay_ms": 30,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 12.1326,
+          "at_kick": {
+            "x_mm": 81.8078,
+            "vx_mm_s": -0.1061
+          }
+        },
+        {
+          "delay_ms": 40,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 8.5262,
+          "at_kick": {
+            "x_mm": 82.1122,
+            "vx_mm_s": -0.4713
+          }
+        },
+        {
+          "delay_ms": 50,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 4.0955,
+          "at_kick": {
+            "x_mm": 81.8107,
+            "vx_mm_s": 2.0963
+          }
+        },
+        {
+          "delay_ms": 60,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 1.0866,
+          "at_kick": {
+            "x_mm": 81.8597,
+            "vx_mm_s": 0.4934
+          }
+        },
+        {
+          "delay_ms": 70,
+          "reason": "end_stop",
+          "event_s": 3.114,
+          "minimum_mm": null,
+          "at_kick": {
+            "x_mm": 82.2383,
+            "vx_mm_s": 0.0191
+          }
+        }
+      ],
+      "extra_reserve_50ms": {
+        "delay_ms": 50,
+        "reason": "pass",
+        "event_s": null,
+        "minimum_mm": 3.8699,
+        "at_kick": {
+          "x_mm": 81.4871,
+          "vx_mm_s": 0.4992
+        }
+      }
+    },
+    {
+      "seed": 3527266882,
+      "flip": false,
+      "source": "replay/old_stress",
+      "kick_s": 2.69,
+      "observations": [
+        {
+          "delay_ms": 20,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 20.1055,
+          "at_kick": {
+            "x_mm": -86.7421,
+            "vx_mm_s": 0.1165
+          }
+        },
+        {
+          "delay_ms": 30,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 14.7978,
+          "at_kick": {
+            "x_mm": -86.2361,
+            "vx_mm_s": 0.2917
+          }
+        },
+        {
+          "delay_ms": 40,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 12.0624,
+          "at_kick": {
+            "x_mm": -86.6096,
+            "vx_mm_s": 0.7461
+          }
+        },
+        {
+          "delay_ms": 50,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 8.2321,
+          "at_kick": {
+            "x_mm": -87.0418,
+            "vx_mm_s": -0.5217
+          }
+        },
+        {
+          "delay_ms": 60,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 4.6425,
+          "at_kick": {
+            "x_mm": -87.2467,
+            "vx_mm_s": -0.6097
+          }
+        },
+        {
+          "delay_ms": 70,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 1.7186,
+          "at_kick": {
+            "x_mm": -87.3319,
+            "vx_mm_s": 2.6192
+          }
+        }
+      ],
+      "extra_reserve_50ms": {
+        "delay_ms": 50,
+        "reason": "pass",
+        "event_s": null,
+        "minimum_mm": 8.7768,
+        "at_kick": {
+          "x_mm": -86.1361,
+          "vx_mm_s": -1.1375
+        }
+      }
+    },
+    {
+      "seed": 2204567880,
+      "flip": false,
+      "source": "replay/old_stress",
+      "kick_s": 2.74,
+      "observations": [
+        {
+          "delay_ms": 20,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 18.9278,
+          "at_kick": {
+            "x_mm": 87.4078,
+            "vx_mm_s": -3.1411
+          }
+        },
+        {
+          "delay_ms": 30,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 15.3135,
+          "at_kick": {
+            "x_mm": 87.513,
+            "vx_mm_s": -2.8655
+          }
+        },
+        {
+          "delay_ms": 40,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 10.9651,
+          "at_kick": {
+            "x_mm": 87.1307,
+            "vx_mm_s": -1.7575
+          }
+        },
+        {
+          "delay_ms": 50,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 7.9467,
+          "at_kick": {
+            "x_mm": 86.8659,
+            "vx_mm_s": -0.8345
+          }
+        },
+        {
+          "delay_ms": 60,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 4.2679,
+          "at_kick": {
+            "x_mm": 86.4815,
+            "vx_mm_s": -1.1992
+          }
+        },
+        {
+          "delay_ms": 70,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 3.9097,
+          "at_kick": {
+            "x_mm": 89.3059,
+            "vx_mm_s": -2.6173
+          }
+        }
+      ],
+      "extra_reserve_50ms": {
+        "delay_ms": 50,
+        "reason": "pass",
+        "event_s": null,
+        "minimum_mm": 10.4431,
+        "at_kick": {
+          "x_mm": 88.5715,
+          "vx_mm_s": -3.2738
+        }
+      }
+    },
+    {
+      "seed": 3232695491926930,
+      "flip": true,
+      "source": "stress",
+      "kick_s": 2.6,
+      "observations": [
+        {
+          "delay_ms": 20,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 9.2734,
+          "at_kick": {
+            "x_mm": 86.5325,
+            "vx_mm_s": 5.2206
+          }
+        },
+        {
+          "delay_ms": 30,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 5.9421,
+          "at_kick": {
+            "x_mm": 87.6374,
+            "vx_mm_s": 5.4622
+          }
+        },
+        {
+          "delay_ms": 40,
+          "reason": "pass",
+          "event_s": null,
+          "minimum_mm": 1.54,
+          "at_kick": {
+            "x_mm": 87.7025,
+            "vx_mm_s": 6.8965
+          }
+        },
+        {
+          "delay_ms": 50,
+          "reason": "end_stop",
+          "event_s": 3.014,
+          "minimum_mm": null,
+          "at_kick": {
+            "x_mm": 86.2567,
+            "vx_mm_s": 3.4418
+          }
+        },
+        {
+          "delay_ms": 60,
+          "reason": "end_stop",
+          "event_s": 3.0,
+          "minimum_mm": null,
+          "at_kick": {
+            "x_mm": 88.0754,
+            "vx_mm_s": 2.408
+          }
+        },
+        {
+          "delay_ms": 70,
+          "reason": "end_stop",
+          "event_s": 2.978,
+          "minimum_mm": null,
+          "at_kick": {
+            "x_mm": 83.2052,
+            "vx_mm_s": 1.2897
+          }
+        }
+      ],
+      "extra_reserve_50ms": {
+        "delay_ms": 50,
+        "reason": "pass",
+        "event_s": null,
+        "minimum_mm": 3.6509,
+        "at_kick": {
+          "x_mm": 87.193,
+          "vx_mm_s": 1.4923
+        }
+      }
+    }
+  ]
+}

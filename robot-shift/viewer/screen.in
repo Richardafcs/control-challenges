@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060e12">
+<title>借光 · Borrowed Light — ROBOT SHIFT</title>
+<style>
+:root{
+  --black:#060e12;--text:#f5eacd;--mist:#abc1c1;--copper:#ffbf73;--cream:#fcdba3;
+  --sea:#79dad0;--rail:#294144;--rule:1px solid var(--rail);
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif CN","STSong",serif;
+  --read:system-ui,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark;background:var(--black)}
+body{margin:0;font:16px/1.72 var(--read);color:var(--text);background:
+ radial-gradient(ellipse 80% 26% at 75% 9%,#0b1d22,transparent),
+ linear-gradient(#060f13,#050c10 67%,#0a171a);overflow-wrap:anywhere}
+button,a,select{color:inherit;font:inherit;cursor:pointer;text-decoration:none;touch-action:manipulation}
+button,select{background:none;border:0;padding:0}
+a,button,select,summary{-webkit-tap-highlight-color:#73e4d92d}
+:is(a,button,summary):hover{color:white}
+:focus-visible{outline:2px solid var(--sea);outline-offset:5px}
+small{font-size:13px}h1,h2,h3,p,figure{margin:0}
+.visually{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;border:0;white-space:nowrap;clip-path:inset(50%)}
+[hidden]{display:none!important}
+.line{width:min(91vw,1360px,calc(184svh + 50px));margin:auto}
+.mono{font:13px/1.4 var(--mono);letter-spacing:.08em}
+header,nav,.club,.controls,footer,.echo-line,summary,.play,.rootlinks{display:flex;align-items:center}
+header,footer,summary,.controls{justify-content:space-between}
+header{padding:27px 0 22px;min-height:80px}
+.club{gap:14px;color:var(--cream)}
+.club svg{width:62px;height:auto;overflow:visible}
+.club b{font:700 21px/1.2 var(--serif);letter-spacing:.16em}
+.club small{font:11px/1 var(--mono);color:#7da19f;letter-spacing:.22em;padding-left:6px}
+nav{gap:33px;font-size:14px;letter-spacing:.055em;color:#ced6c9}
+nav a,nav button{display:inline-flex;align-items:center;min-height:36px;gap:6px}
+#house{position:relative;aspect-ratio:2048/858;background:#000;box-shadow:0 8px 70px #0006}
+video{display:block;width:100%;background:black}
+#picture{height:100%;object-fit:contain}
+#bill{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#bill img{display:block;width:100%;height:100%;object-fit:cover}
+#bill:focus-visible{outline-offset:-4px}
+video::cue{font:500 clamp(14px,1.68vw,29px)/1.4 var(--read);background-color:#040809df;color:#fff7df}
+#picture.inlinecc::cue{color:transparent;background-color:transparent;text-shadow:none}
+.band{font-size:clamp(15px,1.72vw,25px);line-height:1.55;padding:.28em 6px;min-height:2.11em;text-align:center;background:black;color:#fff3d6;position:relative;z-index:2}
+#split{position:relative}
+.watch{position:absolute;inset:0;display:grid;place-items:center;width:100%;color:#ffe6ba}
+.watch span{box-sizing:content-box;display:flex;align-items:center;justify-content:center;width:46px;height:46px;
+ background:#091a1ce8;border:1.5px solid var(--cream);border-radius:50%;box-shadow:0 3px 15px #000a}
+.watch span svg{width:14px;height:16px;fill:currentColor;transform:translateX(2px)}
+.watch[aria-pressed=true] span{visibility:hidden}
+.transport{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:9px;color:var(--cream)}
+.transport button{min-height:40px;font-size:14px;white-space:nowrap}
+.transport input{margin:0;flex:1;width:0;min-height:37px;accent-color:var(--sea);cursor:pointer}
+.transport input:focus-visible{outline-offset:0}
+.transport .mono{color:var(--mist);font-size:12px;letter-spacing:0}
+#sentence{display:none}
+.controls{padding:21px 0;gap:26px}
+.play{justify-content:center;color:#22160d;background:var(--cream);border-radius:3px;line-height:1;min-height:48px;padding:12px 21px;gap:13px;font-size:16px;font-weight:650;letter-spacing:.06em}
+.play:hover{background:#ffefcd;color:#171209}
+.play .mono{font-size:13px;letter-spacing:.025em;opacity:.75}
+#symbol{height:13px;width:12px;fill:currentColor}
+.controls>p{flex:1;color:#dcdace;letter-spacing:.055em;font:500 clamp(16px,1.52vw,23px)/1.65 var(--serif)}
+.ccbox{display:flex;align-items:center;gap:14px;color:var(--mist);font-size:13px}
+select{appearance:none;display:block;padding:8px 25px 8px 12px;border:var(--rule);border-radius:3px;background:#0a1619;color:#ecdfbe;min-height:41px;font-size:14px}
+.sel{position:relative}
+.sel::after{content:"";position:absolute;right:11px;top:44%;width:5px;height:5px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.25px 1.25px 0;pointer-events:none}
+.error{color:#f5b88e}
+details{border-block:var(--rule);margin:9px 0 0}
+summary{padding:16px 0;cursor:pointer;color:var(--mist);font-size:14px;letter-spacing:.04em;list-style:none;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary>span{display:flex;align-items:center;gap:11px}
+summary .hinge{color:var(--cream);font:24px/1 var(--read)}
+summary .hinge::before{content:"+"}
+details[open] summary .hinge::before{content:"−"}
+.note{display:grid;grid-template-columns:.85fr 1fr;gap:42px;align-items:center;padding:28px 5% 44px;background:#081519;margin-bottom:18px}
+#listen{display:inline-flex;align-items:center;gap:12px;font-weight:550;color:var(--copper);padding-block:6px;border-bottom:1px solid #9c784d}
+#pass{display:inline-block;color:var(--copper);white-space:nowrap;padding:4px 0 4px 6px}
+#listen svg{width:18px;height:18px;fill:currentColor}
+#listen[aria-pressed=true] svg{opacity:.5}
+.note p{font-size:15px;max-width:35em;color:var(--mist);margin:13px 0 0}
+.echo-line{gap:23px;font-size:13px;letter-spacing:.07em;color:var(--mist)}
+.echo-line b{position:relative;flex:1;height:56px}
+.score{display:inline-block;vertical-align:top;width:11.2em;height:1.55em;position:relative}
+.score:lang(en){width:14.6em;margin-left:.45em}
+.score b{position:absolute;white-space:nowrap;transform:translateX(-50%);font-weight:560}
+.score .high{color:#81eddb;top:-.17em}
+.score .low{color:#ff9e83;top:.095em}
+.echo-line b::before{content:"";position:absolute;inset:50% 0 auto;border-top:var(--rule)}
+.echo-line i{position:absolute;height:13px;width:13px;border-radius:50%;background:var(--black);border:1.5px solid #3a6660;top:50%;transform:translate(-50%,-50%)}
+.echo-line i:nth-child(odd){color:#ff8c70;border-color:#884b34}
+.echo-line i:nth-child(even){color:#75f1da}
+.echo-line i.on{background:currentColor;box-shadow:0 0 17px currentColor;border-color:currentColor}
+.pair{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);column-gap:6%;padding:clamp(61px,8vw,120px) 0}
+@media(min-width:801px){
+ .pair>div:first-child{align-self:end}
+ .pair figure{grid-area:1 / 2 / 3 / 3}
+ .next{align-self:start}
+}
+.rubric{display:flex;align-items:center;gap:10px;color:#85ccb9;font-size:13px;letter-spacing:.09em}
+.rubric:before{content:"";width:28px;border-top:1px solid currentColor}
+h2{font:650 clamp(25px,2.65vw,42px)/1.38 var(--serif);letter-spacing:.055em;margin:18px 0}
+.pair p{font-size:clamp(16px,1.28vw,19px);max-width:26em;color:#bdcecb;line-height:1.94}
+.pair video{aspect-ratio:16/9;outline:1px solid #1c3436}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:13px clamp(20px,3vw,43px);justify-items:start;align-items:center;margin-top:24px;font-size:16px;color:var(--copper)}
+.links a{padding-block:7px;border-bottom:1px solid #805f38}
+#foyer{padding:40px 0;border-top:var(--rule);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:6%}
+#foyer h2{font-size:23px;margin:0 0 9px}
+#foyer p{color:var(--mist);font-size:14px;max-width:26em}
+.rootlinks{flex-wrap:wrap;align-content:center;align-items:baseline;gap:10px 28px;color:#d4dfd4;font-size:15px}
+.rootlinks a:first-child{color:var(--sea)}
+footer{border-top:var(--rule);font-size:13px;color:#86a5a3;gap:16px;padding:24px 0 42px}
+footer>div{display:flex;flex-wrap:wrap;gap:20px}
+html.playing #house{box-shadow:0 0 0 100vmax #000b;z-index:1}
+html.playing .controls,html.playing header{position:relative;z-index:1}
+html.playing .line>:not(#first):not(header){position:relative;z-index:1}
+@media(prefers-reduced-motion:no-preference){
+ #house,header,.controls,.line>section,footer,details{transition:opacity .42s,box-shadow .8s}
+ .echo-line i{transition:background-color .08s}
+}
+@media(min-width:801px){
+ html.playing header:not(:hover):not(:focus-within),
+ html.playing .controls:not(:hover):not(:focus-within),
+ html.playing #post:not(:hover):not(:focus-within){opacity:.21}
+}
+@media(max-width:1000px){
+ .controls{gap:18px}.controls>p{letter-spacing:.01em}.ccbox>span:first-child{display:none}
+ .pair,#foyer{column-gap:4%;grid-template-columns:.95fr 1.12fr}.links{gap:10px 18px;font-size:15px}.club small{display:none}
+ .pair h2{font-size:26px}.note{padding-inline:3%;gap:28px}
+}
+@media(max-width:800px){
+ .line{width:min(91vw,720px)}
+ header{min-height:65px;padding:16px 0 14px}nav{gap:22px;font-size:13px}
+ .club{gap:10px}.club b{font-size:18px}.club svg{width:51px}
+ .play{min-height:44px;font-size:15px;padding-inline:17px}
+ .controls{flex-wrap:wrap;padding:16px 0;gap:17px 10px}
+ .controls>p{order:3;flex-basis:100%;font-size:18px}
+ .ccbox>span:first-child{display:block}
+ .pair,#foyer,.note{grid-template-columns:1fr;gap:26px}
+ .pair h2{margin-bottom:0}.pair h2 br{display:none}.pair p,#foyer p{max-width:none}
+ .pair{padding-block:56px}.note{padding:16px 5%}
+ #foyer{padding:32px 0;gap:18px}footer{align-items:flex-start;flex-direction:column-reverse}
+ .links{margin-top:12px;gap:9px 20px}.notes{font-size:15px}
+}
+@media(max-width:560px){
+ #house{width:100vw;margin-left:-4.5vw}
+ .club b{letter-spacing:.06em}.club svg{width:42px}nav{gap:15px}nav svg{display:none}
+ .ccbox{gap:9px;font-size:12px}select{font-size:13px}
+ #first .controls>p{font-size:clamp(16px,4.4vw,20px);line-height:1.7}
+ .pair h2{font-size:clamp(24px,6.35vw,32px)}.pair h2 br{display:block}
+ .pair{padding-block:46px;gap:22px}.pair p{line-height:1.8}
+ .note{padding:11px 4% 16px;gap:9px}.note p{font-size:14px}
+ .echo-line{gap:12px}.echo-line b{height:43px}
+ .rootlinks{font-size:14px;gap:12px 24px}
+ #sentence{display:block;min-height:3.7em;width:100%;line-height:1.6;font-size:15px;text-align:center;color:#d4ded9}
+ .band{font-size:clamp(14px,4.1vw,17px);margin:0 -4.5vw}
+ .watch span{width:39px;height:39px}
+ .transport{margin-top:2px}
+ .transport button{min-height:44px}
+}
+@media(max-width:420px){
+ .ccbox>span:first-child{display:none}nav{gap:12px}.play{gap:10px}
+ .links{font-size:clamp(14px,4.08vw,16px);column-gap:4vw}
+ footer>div{gap:15px}
+}
+@media(max-width:358px){
+ .club svg{width:36px}.club{gap:6px}.club b{font-size:16px}
+ .play{font-size:14px;padding-inline:14px}
+ .links{column-gap:3vw}
+ summary{font-size:13px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .line{width:min(91vw,185svh)}header{padding:9px 0;min-height:0}
+ .controls{padding:10px 0}.controls>p{display:none}
+}
+</style>
+</head>
+<body>
+<main class="line">
+<header>
+  <div class="club">
+    <svg viewBox="0 0 110 48" aria-hidden="true">
+      <defs><path id="swallow" d="M16-3Q13-5 11-4Q10-6 6-5Q4-4 2-9Q-3-15-13-21Q-8-15-6-11Q-5-6-9-3L-20-2L-13 1L-22 8L-10 6Q-5 6-3 4Q-1 4-3 13L-6 20Q2 14 5 9Q7 5 6 2Q11 1 16-3Z"/></defs>
+      <use href="#swallow" transform="translate(28 25) rotate(7)" fill="#79d6c3"/>
+      <circle cx="55" cy="24" r="3.6" fill="#ffd48c"/>
+      <use href="#swallow" transform="translate(82 25) scale(-1 1) rotate(7)" fill="#f88462"/>
+    </svg>
+    <b>双燕球社</b><small>TWIN SWALLOW</small>
+  </div>
+  <nav aria-label="放映厅">
+    <button type="button" id="choose" aria-label="载入本地正片《借光》" hidden>本地正片</button>
+    <input type="file" id="localFilm" accept="video/mp4,.mp4" hidden>
+    <a href="@@HALL@@">任务目录 <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<section id="first" aria-labelledby="title">
+  <h1 class="visually" id="title">借光 · Borrowed Light / ROBOT SHIFT</h1>
+  <div id="house">
+    <video id="picture" playsinline preload="metadata"
+           poster="@@R@@media/borrowed-light.jpg" aria-label="借光，科幻短片，片长一分四十五秒，无对白"></video>
+    <button id="bill" aria-label="看 15 秒分屏对照" hidden><img alt="" src="@@R@@media/borrowed-light.jpg"></button>
+  </div>
+  <div class="band" id="line" aria-hidden="true" hidden></div>
+  <div class="controls">
+    <button type="button" class="play" aria-controls="pair" id="toggle" hidden>
+      <svg viewBox="0 0 12 14" aria-hidden="true" id="symbol"><path d="M0 0v14l12-7Z"/></svg>
+      <span>看分屏对照</span><span class="mono">00:15</span>
+    </button>
+    <p>末班车开走了。两只球拍还想再打一局。</p>
+    <label class="ccbox" hidden><span>无对白 · 建议开声音</span>
+      <span class="sel"><select id="cc" aria-label="声音字幕 / Captions">
+        <option value="">字幕关</option><option value="zh-CN">中文字幕</option><option value="en">English CC</option>
+      </select></span>
+    </label>
+  </div>
+  <p role="alert" id="problem" class="error" hidden></p>
+</section>
+<details id="post">
+  <summary>
+    <span>
+      <svg viewBox="0 0 34 22" width="31" height="20" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" aria-hidden="true">
+        <path d="M1 10v2m5-6v10m5-14v18m5-12v6m5-10v14m5-11v8m5-5v2"/>
+      </svg>
+      看完再拆 · 片尾的回声
+    </span>
+    <span class="hinge" aria-hidden="true"></span>
+  </summary>
+  <div class="note">
+    <div>
+      <audio id="echo" src="@@R@@media/five.m4a" controls preload="none" aria-label="片中两处声音，按出现顺序播放"></audio>
+      <button id="listen" type="button" aria-controls="echo" aria-pressed="false" hidden>
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M0 6h4l5-4v14l-5-4H0z"/><path d="M12 6q3 3 0 6m2-9q6 6 0 12" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
+        <span>闭上眼，听两段</span>
+      </button>
+      <p id="hint">先听球声，再听黑暗里的敲击声。它们之间有什么关系？</p>
+      <p id="found" hidden>灯灭了，它们用按钮把最后五拍又打了一遍。快慢和左右都一样。这段回应是为电影编排的。<a id="pass" href="#grille">轮到你了 ↓</a></p>
+    </div>
+    <div aria-label="按片中时刻依次亮起的红灯和青灯">
+      <div class="echo-line"><span>有球</span><b></b></div>
+      <div class="echo-line"><span>无球</span><b></b></div>
+    </div>
+  </div>
+  @@ENCORE@@
+</details>
+<section class="pair" aria-labelledby="compare">
+  <div>
+    <div class="rubric">慢放同一颗球 · 15 秒</div>
+    <h2 id="compare">两边都接住了。<br>然后呢？</h2>
+  </div>
+  <figure>
+    <div id="split">
+    <video id="pair" controls playsinline preload="none" poster="@@R@@media/one-ball.jpg" src="@@R@@media/one-ball.mp4"
+         aria-label="同一阵风下的两种打法，中文分屏慢放"></video>
+      <button class="watch" aria-controls="pair" aria-label="播放分屏" id="watch" aria-pressed="false" hidden>
+        <span><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7Z"/></svg></span>
+      </button>
+    </div>
+    <div class="transport" id="transport" hidden>
+      <button id="run" type="button" aria-controls="pair">播放</button>
+      <input id="slider" type="range" value="0" min="0" max="14.875" step="0.01" aria-label="分屏进度">
+      <time class="mono" id="elapsed">0:00</time>
+      <button id="big" type="button">全屏</button>
+    </div>
+    <figcaption id="sentence"></figcaption>
+  </figure>
+  <div class="next">
+    <p>去《余光》看完右边这局。下方两块小屏是机械臂收到的画面。最后一拍前，球还在吗？</p>
+    <div class="links">
+      <a href="@@R@@media/twelve.mp4">《余光》原速 · 13 秒 ↗</a>
+      <a href="@@R@@media/eight.html">能连打几拍？ ↗</a>
+      <a href="@@R@@book.html#aim">《这一拍》图解 ↗</a>
+      <a href="@@R@@media/one-return.html">自己试一拍 ↗</a>
+    </div>
+  </div>
+</section>
+<section id="foyer" aria-labelledby="other">
+  <div>
+    <h2 id="other">球路来自物理仿真。<br>心事是我们猜的。</h2>
+    <p>机械臂从两路画面推算落点，再调整拍子的位置和角度。这套视觉反馈策略由人手写。球馆和两位球手的故事属于虚构。</p>
+  </div>
+  <div class="rootlinks">
+    @@LAB@@
+    <a href="@@R@@book.html#last-hit">最后一拍，球去哪儿了？</a>
+    <a href="@@R@@media/delay.html">球到了，照片还在路上</a>
+    <a href="@@R@@media/one-more.html">这球低了，怎么救？</a>
+    <a href="@@R@@media/one-look.html">风起后，给它看几眼？</a>
+    <a href="@@R@@media/window-rally.html">球路和相机原图</a>
+    <a href="@@R@@media/point38.html">第 38 次穿窗</a>
+    <a href="@@R@@media/guard.html">七次撞挡</a>
+    <a href="@@R@@book.html#one-return">一球实验记录</a>
+    <a href="@@R@@book.html#borrowed-light">《借光》制作手记</a>
+  </div>
+</section>
+<footer>
+  <span class="mono">ROBOT SHIFT</span>
+  <div>
+    <a href="@@R@@media/borrowed-light.zh.srt" download>中文字幕</a>
+    <a href="@@R@@media/borrowed-light.en.srt" download lang="en">English CC</a>
+    <a href="@@R@@book.html#notice">制作与来源</a>
+  </div>
+</footer>
+</main>
+<script>
+"use strict";
+const by = id => document.getElementById(id);
+const film = by("picture"), front = by("bill"), toggle = by("toggle"), problem = by("problem");
+const echo = by("echo"), pair = by("pair"), post = by("post"), listen = by("listen");
+function fail(message) {
+  problem.textContent = message;
+  problem.hidden = false;
+}
+function showControls() {
+  if (!film.src) return;
+  const playing = !film.paused && !film.ended;
+  document.documentElement.classList.toggle("playing",playing);
+  toggle.querySelector("span").textContent = playing ? "暂停" : film.ended ? "重映" : film.currentTime>0 ? "继续" : "放映";
+  by("symbol").firstElementChild.setAttribute("d",playing ? "M1 0h3.5v14H1zM7.5 0H11v14H7.5z" : "M0 0v14l12-7Z");
+}
+function project() {
+  if (!film.src) {
+    by("split").scrollIntoView({block:"center"});
+    watch.focus({preventScroll:true});
+    if (pair.paused) togglePair();
+    return;
+  }
+  if (!film.paused) return film.pause();
+  if (film.ended) film.currentTime = 0;
+  film.play().catch(e => {
+    if (e.name==="AbortError") return;
+    front.hidden = true;
+    film.controls = true;
+    fail("请点「本地正片」重新选择《借光》MP4，或用本地播放器打开。");
+  });
+}
+for (const player of [film,pair,echo]) {
+  player.addEventListener("play",() => {
+    for (const other of [film,pair,echo]) if (other!==player && !other.paused) other.pause();
+  });
+}
+film.addEventListener("play",() => {
+  problem.hidden = true;
+  const moveFocus = document.activeElement===front;
+  front.hidden = true;
+  film.controls = true;
+  if (moveFocus) film.focus({preventScroll:true});
+  showControls();
+});
+film.addEventListener("pause",showControls);
+film.addEventListener("ended",() => {
+  front.hidden = false;
+  front.setAttribute("aria-label","重映《借光》");
+  film.controls = false;
+  showControls();
+});
+film.controls = false;
+front.hidden = toggle.hidden = false;
+front.addEventListener("click",project);
+toggle.addEventListener("click",project);
+
+// The captions live inside this file. No file-URL fetch or cross-origin track is needed.
+const subs = @@CAPTIONS@@;
+const selector = by("cc");
+if (film.addTextTrack && window.VTTCue) {
+  const tracks = {};
+  for (const [lang,rows] of Object.entries(subs)) {
+    const t = film.addTextTrack("captions",lang==="en" ? "English CC" : "中文声音字幕",lang);
+    t.mode="hidden";
+    for (const [a,b,text] of rows) t.addCue(new VTTCue(a,b,text));
+    t.mode="disabled";
+    tracks[lang]=t;
+  }
+  const strip=by("line");
+  const [clocks,sides]=@@RHYTHM@@;
+  const words={
+    "zh-CN":[["〔球拍〕","嗒","咚"],["〔按键〕","叮","当"]],
+    "en":[["[Ball]","tick","tock"],["[Keys]","tink","tonk"]]
+  };
+  let follow, previous, marks=[], language;
+  function typeset(cue) {
+    previous=cue;
+    marks=[];
+    const row=clocks.findIndex(times=>times[0]===cue?.[0]);
+    if (row<0) {
+      strip.textContent=cue?.[2]||"";
+      return;
+    }
+    // Typeset each sound once. The position, colour and baseline stay fixed.
+    // No moving words, preview of upcoming beats or second playback timer.
+    const notes=clocks[row], syllables=words[language][row];
+    const run=document.createElement("span");
+    run.lang=language;
+    run.className="score";
+    marks=notes.map((t,i)=>{
+      const el=document.createElement("b");
+      el.className=sides[i]?"low":"high";
+      el.style.left=(9+82*(t-notes[0])/(notes[notes.length-1]-notes[0]))+"%";
+      el.textContent=syllables[1+sides[i]];
+      run.append(el);
+      return [t,el];
+    });
+    strip.replaceChildren(syllables[0],run);
+  }
+  function advance() {
+    // Browser cuechange events can be delayed enough to swallow an attack.
+    // Read the same clock for the start of the line and every following note.
+    const now=film.currentTime;
+    const cue=subs[language].find(([a,b])=>a<=now && now<b);
+    if (cue!==previous) typeset(cue);
+    for (const [t,el] of marks) if (el.hidden!==(now<t)) el.hidden=now<t;
+    if (!film.paused && !film.ended) follow=requestAnimationFrame(advance);
+  }
+  function paint() {
+    // Keep the image clear at phone sizes. The real text track remains
+    // available for native full-screen, system captions and picture in picture.
+    cancelAnimationFrame(follow);
+    language=Object.keys(tracks).find(k=>tracks[k].mode==="showing");
+    const inline=!document.fullscreenElement && !document.webkitFullscreenElement &&
+                 !film.webkitDisplayingFullscreen && !document.pictureInPictureElement;
+    strip.hidden=!inline || !language || !front.hidden;
+    film.classList.toggle("inlinecc",!strip.hidden);
+    if (strip.hidden) typeset(null);
+    else advance();
+  }
+  for(const name of ["play","pause","ended","seeked","enterpictureinpicture","leavepictureinpicture",
+                     "webkitbeginfullscreen","webkitendfullscreen"]) film.addEventListener(name,paint);
+  for(const name of ["fullscreenchange","webkitfullscreenchange"]) document.addEventListener(name,paint);
+  selector.addEventListener("change",() => {
+    for (const [lang,t] of Object.entries(tracks)) t.mode=selector.value===lang ? "showing" : "disabled";
+  });
+  film.textTracks.addEventListener("change",() => {
+    paint();
+    selector.value=Object.keys(tracks).find(lang=>tracks[lang].mode==="showing")||"";
+  });
+}
+
+// Only an explicit file selection can supply the full film. No network requests.
+const picker=by("localFilm");
+by("choose").hidden=false;
+by("choose").onclick=()=>picker.click();
+picker.onchange=()=>{
+  const file=picker.files[0];
+  if (!file) return;
+  picker.value="";
+  film.pause();
+  if (film.src) URL.revokeObjectURL(film.src);
+  film.src=URL.createObjectURL(file);
+  front.hidden=false;
+  film.controls=false;
+  front.setAttribute("aria-label","放映《借光》");
+  toggle.setAttribute("aria-controls","picture");
+  toggle.querySelector(".mono").textContent="01:45";
+  selector.closest(".ccbox").hidden=film.textTracks.length===0;
+  problem.hidden=true;
+  showControls();
+};
+film.addEventListener("error",()=>{
+  if (!film.src) return;
+  URL.revokeObjectURL(film.src);
+  film.removeAttribute("src");
+  film.load();
+  document.documentElement.classList.remove("playing");
+  front.hidden=false;
+  front.setAttribute("aria-label","看 15 秒分屏对照");
+  toggle.setAttribute("aria-controls","pair");
+  toggle.querySelector("span").textContent="看分屏对照";
+  toggle.querySelector(".mono").textContent="00:15";
+  selector.closest(".ccbox").hidden=by("line").hidden=true;
+  fail("无法读取这部影片。请在「本地正片」中选择可播放的《借光》MP4。");
+});
+
+// Keep native controls off the short comparison's burned-in words on phones.
+const slider=by("slider"), watch=by("watch"), run=by("run"), big=by("big");
+const lines=[
+  [0,"两边是同一颗来球，同一阵风。"],
+  [56,"看青拍，右边往左挪了。"],
+  [123,"两边都接住了。左边靠近拍边，右边靠近拍心。"],
+  [177,"右边还改了拍面倾角。看球往哪儿飞。"],
+  [230,"哪颗球能过窗？"],
+  [271,"左边停在窗前。"],
+  [312,"右边过窗了。这一局连续回击了 24 次。"]
+];
+function pairState() {
+  const paused=pair.paused||pair.ended, now=pair.currentTime;
+  run.textContent=pair.ended ? "重看" : paused ? "播放" : "暂停";
+  watch.setAttribute("aria-label",run.textContent+"分屏");
+  watch.setAttribute("aria-pressed",String(!paused));
+  slider.value=now;
+  by("elapsed").textContent="0:"+String(Math.floor(now)).padStart(2,"0");
+  by("sentence").textContent=now || !paused ? lines.filter(row=>now*24>=row[0]).pop()[1] : "左边照搬动作，右边看球调整。";
+}
+function pairMode() {
+  const bigNow=document.fullscreenElement===pair || document.webkitFullscreenElement===pair || pair.webkitDisplayingFullscreen;
+  pair.controls=!!bigNow;
+  watch.hidden=by("transport").hidden=!!bigNow;
+}
+function togglePair() {
+  if (!pair.paused) return pair.pause();
+  pair.play().catch(e=>{
+    if(e.name==="AbortError") return;
+    watch.hidden=by("transport").hidden=true;
+    pair.controls=true;
+  });
+}
+run.onclick=watch.onclick=togglePair;
+big.hidden=!(pair.requestFullscreen || pair.webkitEnterFullscreen);
+big.onclick=async()=>{
+  try {
+    if(pair.requestFullscreen) await pair.requestFullscreen();
+    else pair.webkitEnterFullscreen();
+  } catch {window.open(pair.currentSrc||pair.src,"_blank","noopener");}
+};
+slider.oninput=() => { pair.currentTime=Number(slider.value); };
+for(const name of ["play","pause","ended","timeupdate","seeked"]) pair.addEventListener(name,pairState);
+for(const name of ["fullscreenchange","webkitfullscreenchange"]) document.addEventListener(name,pairMode);
+for(const name of ["webkitbeginfullscreen","webkitendfullscreen"]) pair.addEventListener(name,pairMode);
+pairMode();
+pairState();
+
+const touches=@@CUES@@;
+const marks=[];
+document.querySelectorAll(".echo-line b").forEach((rail,k) => {
+  for (const time of touches[k]) {
+    const dot=document.createElement("i");
+    dot.style.left=10+80*(time-touches[k][0])/(touches[k][4]-touches[k][0])+"%";
+    rail.append(dot);
+    marks.push([time,dot]);
+  }
+});
+function position(t){
+  for(const [moment,dot] of marks) dot.classList.toggle("on",t>=moment);
+}
+let raf;
+function tick() {
+  position(echo.currentTime);
+  if (!echo.paused) raf=requestAnimationFrame(tick);
+}
+function soundButton(label) {
+  listen.setAttribute("aria-pressed",String(!echo.paused));
+  listen.querySelector("span").textContent=label;
+}
+listen.hidden=false;
+echo.controls=false;
+listen.addEventListener("click",() => {
+  if(!echo.paused) return echo.pause();
+  echo.currentTime=0;
+  echo.play().catch(e => {
+    if(e.name==="AbortError") return;
+    echo.controls=true;
+    listen.hidden=true;
+    by("hint").hidden=true;
+    by("found").hidden=false;
+    by("alley").dispatchEvent(new Event("encore"));
+  });
+});
+echo.addEventListener("play",() => {
+  soundButton("停止");
+  cancelAnimationFrame(raf);
+  tick();
+});
+echo.addEventListener("pause",() => {
+  cancelAnimationFrame(raf);
+  soundButton("再听两段");
+});
+echo.addEventListener("ended",() => {
+  position(Infinity);
+  by("hint").hidden=true;
+  by("found").hidden=false;
+});
+post.addEventListener("toggle",() => { if(!post.open) echo.pause(); });
+</script>
+</body>
+</html>

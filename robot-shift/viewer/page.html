@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none';">
+<title>Robot Shift · 双臂实验室</title>
+<style>
+:root{--paper:#f3f5f4;--ink:#102d40;--sub:#566e7b;--border:#d7e0e2;--deep:#102a3e;--green:#00765f;--mint:#62e5bb;--fire:#db631c;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+button,select{color:inherit;font:inherit;border:0;cursor:pointer;border-radius:7px;background:transparent;line-height:1.4;touch-action:manipulation}
+button{font-weight:600;transition:color .12s,background .12s,box-shadow .12s}
+a{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,canvas:focus-visible{outline:3px solid #ed8a2b;outline-offset:3px}
+button:hover{background:#e3edeb}
+button:disabled{cursor:default}
+svg{display:block}
+[hidden]{display:none!important}
+.wrap{width:min(1272px,94%);margin:0 auto}
+header{background:#fff;border-bottom:1px solid var(--border)}
+.top,.brand,.guide,.row,.cluster,.head,.tools,.details,footer,.metas,.modes,.transport,.plot-head,.subtitle{display:flex;align-items:center}
+.top,.row,.head,.tools,.details,footer,.metas,.plot-head{justify-content:space-between}
+.top{min-height:79px;gap:18px}
+.brand{gap:11px}
+.word{font:800 20px/1.1 Arial,sans-serif;letter-spacing:-.7px}
+.brand small{display:block;font-weight:550;font-size:11px;letter-spacing:3.2px;color:var(--sub);margin-top:3px}
+nav{display:flex;gap:8px;align-items:center}
+nav button{padding:11px 16px;font-size:15px;min-height:44px}
+nav b{color:#788d96;margin-right:9px;font:700 13px var(--mono)}
+nav button[aria-pressed=true]{color:#fff;background:var(--ink)}
+nav button[aria-pressed=true] b{color:var(--mint)}
+.guide{gap:7px;font-size:13px;font-weight:600;color:var(--sub);text-decoration:none}
+.head{margin:30px 0 24px;gap:18px}
+.subtitle{gap:12px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(24px,2.2vw,32px);letter-spacing:-.6px;line-height:1.35}
+.subtitle span,.eyebrow,.unit,.numbers,.seed,code,.clock,.speed,#level-id{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.subtitle span{color:var(--green);letter-spacing:1.6px;font-size:12px;font-weight:700;border-left:1px solid #bdccce;padding-left:12px}
+.head p{margin-top:6px;color:var(--sub);font-size:15px}
+.cluster{gap:9px;flex-wrap:wrap}
+.available{position:relative;margin:0;flex:none}
+.available select{padding:10px 34px 10px 15px;font-size:14px;font-weight:650;border:1px solid #ccd9dd;background:white;appearance:none}
+.available svg{position:absolute;right:12px;top:calc(50% - 7px);pointer-events:none}
+.highlight{display:flex;align-items:center;gap:6px;background:#d7f5e9;color:#075f50;font-size:14px;font-weight:700;padding:11px 13px}
+.highlight:hover{background:#bff1df}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:18px;align-items:stretch}
+.player{border-radius:16px;overflow:hidden;background:var(--deep);color:white;display:flex;flex-direction:column;box-shadow:0 5px 14px #162c3910}
+.stage{background:#1e3545;position:relative;aspect-ratio:1.87/1;min-height:342px;flex:1}
+#screen{display:block;position:absolute;width:100%;height:100%;inset:0;cursor:grab;touch-action:none}
+#screen:active{cursor:grabbing}
+#badges{display:grid;gap:0;pointer-events:none;position:absolute;inset:0}
+.pane{padding:16px;position:relative}
+.pane+.pane{border-left:2px solid #0f2638}
+.pane button,.flag{display:inline-flex;align-items:center;gap:8px;background:#081c2dd9;border:1px solid #ffffff30;color:white;padding:6px 10px;border-radius:7px;font-size:13px}
+.pane button{pointer-events:auto}
+.pane button i{border-radius:10px;background:#b8c7d2;width:7px;height:7px}
+.pane button[aria-pressed=true] i{background:var(--mint)}
+.pane button:hover,.pane button[aria-pressed=true]{background:#0a2339f5;border-color:#70e4c8a6}
+.flag{position:absolute;bottom:12px;left:16px;font-weight:650;min-height:31px}
+.flag.win{color:#6ffbc7}
+.flag.hit{color:#ffc578}
+.flag.loss{color:#ffac87}
+#loading{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#143149;color:#dce8ed;padding:18px;z-index:1}
+#loading a{color:var(--mint)}
+#loading b{margin-bottom:5px}
+.tools{gap:6px;flex-wrap:wrap;background:#18374d;padding:9px 15px}
+.angles{display:flex;gap:4px;align-items:center}
+.angles button,.icon{color:#c6d7e0;font-size:13px;font-weight:500;padding:6px 10px;line-height:1.28}
+.angles button:hover,.icon:hover,.angles button[aria-pressed=true]{background:#355266;color:#fff}
+.angles button[aria-pressed=true]{font-weight:700}
+.tools small{font-size:12px;color:#b2c6ce}
+.transport{gap:12px;padding:16px 18px 18px}
+.icon{display:grid;place-items:center;width:32px;height:34px;padding:0;flex-shrink:0}
+#play{height:40px;width:40px;color:#102d40;background:var(--mint);border-radius:50%}
+#play:hover{background:#9ef6da}
+.clock{font-size:13px;white-space:nowrap;letter-spacing:-.3px;color:#b2c6d2}
+.clock b{font-weight:600;color:#fff}
+.slider{position:relative;flex:1;height:32px;min-width:36px}
+.slider input{position:absolute;left:0;top:0;width:100%;margin:0;height:32px;appearance:none;cursor:pointer;background:none;z-index:1;accent-color:var(--mint)}
+.slider input::-webkit-slider-runnable-track{height:4px}
+.slider input::-webkit-slider-thumb{appearance:none;height:14px;width:14px;background:white;box-shadow:0 0 0 3px #102d402f;border-radius:50%;margin-top:-5px}
+.slider input::-moz-range-track{height:4px;background:transparent}
+.slider input::-moz-range-thumb{height:14px;width:14px;background:white;border:none;border-radius:50%}
+#rail{height:4px;top:14px;position:absolute;inset-inline:6px;border-radius:5px;overflow:visible;background:#496071}
+#fill{position:absolute;inset-block:0;left:0;background:var(--mint);border-radius:5px}
+#mark{position:absolute;top:-3px;height:10px;background:#ffbb77;width:2px}
+.speed{padding:6px;color:white;font-size:13px;line-height:22px;background-color:#274458;max-width:80px}
+.sidebar{background:white;padding:20px;border:1px solid var(--border);border-radius:16px;display:flex;flex-direction:column;gap:12px}
+h2{font-size:18px;font-weight:720}
+h3{font-size:14px;font-weight:680}
+.eyebrow,.seed,.unit{color:var(--sub);font-size:12px;font-weight:500}
+.eyebrow{color:var(--green);letter-spacing:1.4px;font-weight:700}
+.modes{background:#eef3f3;border-radius:9px;padding:4px;gap:3px}
+.modes button{flex:1;padding:7px 2px;font-size:13px;color:var(--sub)}
+.modes button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 4px #102d401c}
+#twin button{font-size:14px}
+#compare{background:#e7f7f1;color:#096453;padding:9px;font-size:13px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+#compare:hover,#compare[aria-pressed=true]{background:#caeee1}
+#explain{font-size:13px;color:var(--sub);line-height:1.76;min-height:45px}
+.separator{margin:2px 0;border-top:1px solid var(--border)}
+.plot-head{gap:10px}
+#jump{font-size:12px;color:var(--green);font-weight:650;padding:4px 6px;margin-right:-6px}
+.metas{gap:10px;align-items:flex-start}
+.metric{flex:1;min-width:0}
+.metric .label{font-size:12px;display:flex;gap:6px;align-items:center;color:var(--sub);white-space:nowrap;margin-bottom:3px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#008168}
+.dot.orange{background:#d66a21}
+.metric strong{font:650 25px/1.25 var(--mono);letter-spacing:-1px;white-space:nowrap}
+.metric .unit{margin-left:5px}
+.plot{position:relative;cursor:crosshair;width:100%;height:94px}
+#chart{width:100%;height:100%;display:block}
+#readout{background:#f3f7f6;font-size:13px;color:#294753;line-height:1.7;border-radius:9px;padding:10px 12px;min-height:61px}
+.details{margin:14px 0 37px;gap:16px;color:var(--sub);font-size:13px;flex-wrap:wrap}
+#command{background:#e7eded;padding:6px 11px;border-radius:7px;max-width:100%;overflow-wrap:anywhere;color:#294653;font-size:12px;user-select:all}
+.stats{border-top:1px solid #c6d3d6;padding:30px 0 12px}
+.stats h2{font-size:24px;font-weight:750;line-height:1.5;margin:5px 0 7px}
+.stats p,.footnote{color:var(--sub);font-size:14px;line-height:1.85}
+.scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:19px 0 20px}
+.score{padding:18px 20px 21px;border:1px solid var(--border);border-radius:13px;background:white}
+.score p{font-size:13px;min-height:40px;line-height:1.65}
+.score h3{font-size:17px;display:flex;align-items:center;gap:9px;margin:0 0 6px}
+.score b{font:600 15px var(--mono)}
+.bar{height:7px;border-radius:3px;margin-top:7px;background:#e4edee;overflow:hidden}
+.bar div{height:100%;background:#089776;border-radius:3px}
+.bar .warn{background:#e48240}
+.score .row{font-size:13px;margin-top:14px}
+#second{margin-top:18px;padding:18px 20px;border-radius:12px;background:#e1eee9}
+#second b{color:#005942}
+#second p{color:#224e49}
+details{margin:18px 0 8px;color:#506574;font-size:13px}
+summary{cursor:pointer;font-weight:600}
+pre{overflow:auto;white-space:pre-wrap;padding:12px 16px;font-size:12px;max-height:300px}
+footer{padding:16px 0 29px;font-size:12px;color:#697e8a;gap:12px;flex-wrap:wrap}
+@media(min-width:1700px){.wrap{width:1390px}.layout{grid-template-columns:minmax(0,1fr) 370px}}
+@media(max-width:1130px){.wrap{width:95%}.layout{grid-template-columns:minmax(0,1fr) 317px;gap:14px}.sidebar{padding:16px;gap:11px}.tools small{display:none}.head{margin:24px 0 18px}.top{gap:10px}.brand small{font-size:10px}nav button{padding:10px 12px}.transport{gap:8px;padding:14px}.stage{aspect-ratio:auto}}
+@media(max-width:920px){.top{min-height:68px}.guide{display:none}.layout{grid-template-columns:1fr}.stage{aspect-ratio:1.75/1}.sidebar{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;align-content:start}.sidebar>:nth-child(-n+5){grid-column:1}.sidebar>:nth-child(n+7){grid-column:2}.sidebar>.plot-head{grid-row:1}.sidebar>.metas{grid-row:2}.sidebar>.plot{grid-row:3/5;height:auto;min-height:80px}.sidebar>#readout{grid-row:5}.separator{display:none}.tools small{display:block}.scores{gap:10px}.score{padding:15px}.head{flex-wrap:wrap}.head p{font-size:14px}.subtitle span{font-size:11px}.cluster{gap:7px}}
+@media(max-width:690px){.wrap{width:calc(100% - 28px)}.top{flex-wrap:wrap;padding:14px 0 10px;gap:14px}.brand{gap:8px}.brand svg{width:33px;height:33px}.word{font-size:18px}.brand small{letter-spacing:2.2px;font-size:10px}.guide{display:flex;font-size:12px}nav{order:3;width:100%;gap:4px}nav button{flex:1;font-size:13px;padding:10px 1px;min-height:38px;white-space:nowrap}nav b{font-size:11px;margin-right:5px}.head{margin:18px 0 14px;gap:12px}.head p{font-size:13px;line-height:1.7}.cluster{width:100%;justify-content:space-between}.available select{font-size:13px;padding:8px 30px 8px 12px}.highlight{font-size:13px;padding:9px 12px}.stage{aspect-ratio:1.2/1;min-height:254px}.stage.dual{aspect-ratio:1.18/1;min-height:225px}.pane{padding:10px}.pane button,.flag{font-size:11px;line-height:1.36;gap:6px;padding:6px 8px}.flag{bottom:10px;left:10px;min-height:25px}.player,.sidebar{border-radius:12px}.transport{padding:11px 9px;gap:7px}.clock{font-size:11px}#play{width:33px;height:33px}.icon{width:24px}.speed{font-size:11px;padding:5px;max-width:66px}.angles{gap:3px}.angles button{font-size:12px;padding:6px 9px}.tools{padding:6px 8px}.tools small{display:none}.sidebar{display:flex;gap:11px}.separator{display:block}.sidebar>.plot{height:96px}.metric strong{font-size:23px}.details{margin:12px 0 25px;gap:8px;font-size:12px}.scores{grid-template-columns:1fr}.score p{min-height:unset}.score .row{margin-top:10px}.stats{padding-top:20px}.stats h2{font-size:21px}.stats p{font-size:13px}.scores{margin:16px 0}#explain,#readout{min-height:auto}}
+@media(max-width:370px){.clock span{display:none}.wrap{width:calc(100% - 18px)}nav b{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="top wrap">
+  <div class="brand">
+    <svg viewBox="0 0 44 44" width="42" height="42" aria-hidden="true">
+      <rect width="44" height="44" rx="12" fill="#102d40"/>
+      <path d="M10 10v16l6 6M34 10v16l-6 6" stroke="#66eac3" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="22" cy="21" r="5" fill="#ffb570"/>
+    </svg>
+    <div><div class="word">ROBOT SHIFT</div><small>双臂实验室</small></div>
+  </div>
+  <nav aria-label="选择任务" id="tasks">
+   <button data-key="weigh" aria-pressed="true"><b>01</b>盲盒称重</button>
+   <button data-key="gate"><b>02</b>弹簧闸门</button>
+   <button data-key="beam"><b>03</b>跷跷板稳球</button>
+  </nav>
+  <a class="guide" href="#results">查看配对成绩 <svg width="15" height="15" viewBox="0 0 16 16"><path d="M3 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+</div>
+</header>
+<main class="wrap">
+ <div class="head">
+  <div>
+   <div class="subtitle"><h1 id="title">盲盒称重</h1><span id="topic">FORCE SENSING</span></div>
+   <p id="taskbrief">同时举起两个一样的箱子，把重箱放进绿框，轻箱放回原处。</p>
+  </div>
+  <div class="cluster">
+   <label class="available">
+    <select id="level" aria-label="选择测试场景">
+     <option value="standard">常规测试</option><option value="stress">压力测试</option>
+     <option value="fail">撞挡后改进</option><option value="limit">两版都失手</option><option value="custom" hidden>我的测试</option>
+    </select>
+    <svg width="15" height="15" viewBox="0 0 16 16"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+   </label>
+   <button class="highlight" id="rescue"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2l11 6-11 6z" fill="currentColor"/></svg>看急刹救球</button>
+  </div>
+ </div>
+ <div class="layout">
+  <section class="player" aria-label="双臂三维回放">
+   <div class="stage" id="viewport">
+    <canvas id="screen" aria-label="拖动旋转，滚轮缩放，双击复原" tabindex="0"></canvas>
+    <div id="badges"></div>
+    <div id="loading" role="status">正在解压物理轨迹…</div>
+   </div>
+   <div class="tools">
+    <div id="angles" class="angles" aria-label="视角">
+      <button data-key="auto" aria-pressed="true">工位</button><button data-key="wide">全景</button><button data-key="close">近看</button><button data-key="top">俯视</button>
+      <button id="reset" aria-label="复原当前视角" title="复原视角"><svg width="16" height="16" viewBox="0 0 20 20"><g stroke="currentColor" stroke-width="1.8" fill="none"><circle cx="10" cy="10" r="6"/><path d="M10 0v5m0 10v5M0 10h5m10 0h5"/></g></svg></button>
+    </div>
+    <small>拖动旋转 · 滚轮缩放 · 双击复原</small>
+   </div>
+   <div class="transport">
+    <button class="icon" id="play" aria-label="播放"><svg width="17" height="17" viewBox="0 0 16 16"><path fill="currentColor" d="M3 2l11 6-11 6z"/></svg></button>
+    <button class="icon" id="restart" aria-label="从头播放" title="从头播放"><svg width="21" height="21" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 .6 6M4 4v6h6" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></svg></button>
+    <div class="slider">
+     <div id="rail"><div id="fill"></div><div id="mark"></div></div>
+     <input id="time" type="range" min="0" max="4.3" step=".01" value="0" aria-label="回放进度">
+    </div>
+    <div class="clock"><b id="now">0.00</b><span> / <span id="end">4.30</span> s</span></div>
+    <select class="speed" id="speed" aria-label="速度">
+     <option value=".25">0.25×</option><option value=".5">0.5×</option><option value=".75" selected>0.75×</option><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+    </select>
+   </div>
+  </section>
+  <aside class="sidebar">
+   <div class="row"><h2>同一开场</h2><span class="seed" id="seed"></span></div>
+   <div id="twin" class="modes" aria-label="选择同一布局的变体">
+    <button data-key="A">原局 A</button><button data-key="B">交换 B</button><button data-key="both">并排看</button>
+   </div>
+   <div id="modes" class="modes" aria-label="选择策略">
+    <button data-key="reference">原版</button><button data-key="masked">关闭反馈</button><button data-key="braking">急刹版</button><button data-key="custom" hidden>我的策略</button>
+   </div>
+   <button id="compare"><svg width="18" height="16" viewBox="0 0 18 16"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.2" y="2.2" width="15.6" height="11.6" rx="1.5"/><path d="M9 2v12"/></g></svg><span id="compare-text">对比两种策略</span></button>
+   <p id="explain"></p>
+   <div class="separator"></div>
+   <div class="plot-head"><h3 id="focus">传感器读数</h3><button id="jump">定位称重时刻 ↗</button></div>
+   <div class="metas">
+    <div class="metric"><span class="label"><i class="dot"></i><span id="meas0"></span></span><strong id="val0">—</strong><span class="unit" id="unit0"></span></div>
+    <div class="metric"><span class="label"><i class="dot orange"></i><span id="meas1"></span></span><strong id="val1">—</strong><span class="unit" id="unit1"></span></div>
+   </div>
+   <div id="plot" class="plot" title="点击图中的位置跳转"><svg id="chart" viewBox="0 0 312 94" preserveAspectRatio="none" role="img" aria-label="读数随时间的曲线"></svg></div>
+   <p id="readout"</p>
+  </aside>
+ </div>
+ <div class="details">
+  <span id="help">空格暂停或继续，左右键前后移动 0.1 秒。点击画面标签切换读数。</span>
+  <code id="command"></code>
+ </div>
+ <section class="stats" id="results">
+  <div class="eyebrow">PAIRED TESTS &nbsp; / &nbsp; 01</div>
+  <h2>只换一个隐藏条件，两局都能完成吗？</h2>
+  <p>每个任务抽取 256 个布局。A、B 两局的场景和初始姿态相同，只有隐藏条件改变。下方是原版策略两局都过关的对数，压力测试还会增加干扰。</p>
+  <div class="scores" id="scores"></div>
+  <p id="control"></p>
+  <div id="second"><p id="followup"></p></div>
+ </section>
+ <p class="footnote">回放来自 MuJoCo 中的双臂 PiPER，每秒记录 100 帧。轨迹之间做位置与姿态插值。传感器噪声、碰撞体和驱动均为仿真设定，未做真机验证。</p>
+ <details><summary>如何读图及选择片段</summary>
+  <p>绿线和橙线对应上方同色数字。竖线是当前帧，淡色曲线是后续记录，浅绿底为称重窗口或允许位置范围。橙色进度标记是关键时刻。双画面里先结束的一侧停在末帧。关闭反馈的对照仍记录传感器数据。</p>
+  <p>常规和压力片段使用第一轮每项任务的首个布局。稳球的另外两个布局分别是原版首次失败和改进后仍失败的例子。急刹版为开发后的复跑，独立评测另抽 512 对。右侧读数及末帧判定来自选中的一局，隐藏参数供回放分析，控制器运行时看不到。</p>
+ </details>
+ <details><summary>开源许可 · PiPER / Copula Lab / Three.js</summary><pre>__LICENSES__</pre></details>
+</main>
+<footer class="wrap"><span>ROBOT SHIFT &nbsp; / &nbsp; 双臂实验室</span><span>离线回放 &nbsp; · &nbsp; MuJoCo 4.2 &nbsp; · &nbsp; WebGL 2</span></footer>
+<script type="application/octet-stream" id="archive">__DATA__</script>
+<script>__APP__</script>
+</body>
+</html>

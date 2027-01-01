@@ -1,0 +1,59 @@
+{
+  "pairs": 256,
+  "conditions": {
+    "player": {
+      "hit_pairs": 255,
+      "clear_pairs": 255,
+      "safe5_pairs": 253,
+      "hits": 510,
+      "clears": 510
+    },
+    "old": {
+      "hit_pairs": 210,
+      "clear_pairs": 0,
+      "safe5_pairs": 0,
+      "hits": 432,
+      "clears": 0
+    },
+    "move": {
+      "hit_pairs": 255,
+      "clear_pairs": 0,
+      "safe5_pairs": 0,
+      "hits": 510,
+      "clears": 1
+    },
+    "tilt": {
+      "hit_pairs": 201,
+      "clear_pairs": 20,
+      "safe5_pairs": 14,
+      "hits": 412,
+      "clears": 65
+    },
+    "both": {
+      "hit_pairs": 255,
+      "clear_pairs": 254,
+      "safe5_pairs": 252,
+      "hits": 510,
+      "clears": 509
+    }
+  },
+  "tilt_vs_move": {
+    "tilt_only": 20,
+    "move_only": 0,
+    "both": 0,
+    "neither": 236
+  },
+  "difference_pairs": 20,
+  "reversals": {
+    "both_hit": 412,
+    "move_closer": 412,
+    "tilt_closer": 0,
+    "move_nearer_tilt_pass": 65,
+    "tilt_nearer_move_pass": 0,
+    "repeated_in_both": 20
+  },
+  "sha256": {
+    "plan": "1b64b27f16b3fafbf996fb348cb615e9e6d12e9ea637719adfa4166a6042e27f",
+    "trials": "cc30be830bce41a9d18ee6ef46e4054de19b68047627cb4ff6544a13b09a6fa4"
+  }
+}

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#09151e" />
+    <title>离端挡还有多远 · Robot Shift</title>
+    <style>
+      __STYLE__
+      .workspace{grid-template-columns:minmax(0,1fr) clamp(288px,24vw,344px)}
+      #stage{display:block}
+      .how{display:flex;align-items:center;justify-content:space-between;padding:11px 15px;border-bottom:1px solid var(--line);gap:8px;flex-wrap:wrap;}
+      #push{font-weight:500;font-size:13px}
+      .visual{width:100%;min-width:0;aspect-ratio:2.6;min-height:300px;max-height:49vh}
+      .hud{padding:0;display:grid;grid-template-columns:1fr 1fr;background:none}
+      .compare{display:flex;justify-content:space-between;flex-direction:column;align-items:flex-start;padding:14px;background:linear-gradient(#03172a66,transparent 23%,transparent 79%,#07192f66)}
+      .compare+.compare{border-left:2px solid #091a29}
+      .compare .badge{background:#0e2034ed;font-size:12px}
+      .floating{font-size:12px}
+      #caption{margin-top:4px}
+      .tabs{gap:6px;display:grid;grid-template-columns:repeat(7,1fr)}
+      .tabs button{min-width:0;padding:8px 0;font-family:var(--mono);font-size:14px;position:relative}
+      .tabs button::after{content:"";display:block;width:4px;height:4px;margin:5px auto 0;background:var(--mint);border-radius:50%}
+      #summary{gap:7px}
+      #summary .num{color:var(--mint);font:700 32px var(--mono);letter-spacing:-.08em}
+      .fields{display:flex;justify-content:space-between;gap:4px;font-size:13px;padding:8px 0;border-top:1px solid var(--line2)}
+      .fields strong{font-family:var(--mono);font-size:14px}
+      #gap{color:var(--mint);font:700 32px var(--mono)}
+      .plotarea{padding:14px 14px 0;border-top:1px solid var(--line);background:#0e202e}
+      .plotarea .head{margin-bottom:4px}
+      #chart{display:block;cursor:crosshair;width:100%;height:114px;touch-action:none}
+      .tabs button[aria-pressed=true]{background:#154944;border-color:#5ce2bb;color:white}
+      #seeknear,#inspect{margin-top:12px;width:100%;font-size:13px}#before{padding-top:6px;color:var(--coral);font-size:12px}
+      #seed{overflow-wrap:anywhere}
+      #legend{display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
+      #legend b{font:600 12px var(--mono)}
+      #stage .bar{padding-top:1px}
+      #events{display:flex;gap:6px}
+      #events button{font-size:12px;padding:7px 8px}
+      .helpnote{display:inline-block;margin-top:10px}
+      @media(max-width:1100px){.visual{min-height:270px}.compare{padding:10px}.how{padding:10px}.plotarea{padding:10px 10px 0}.floating{font-size:11px;padding:6px 8px}}
+      @media(max-width:900px){.visual{aspect-ratio:2.3}.workspace{display:block}aside section:last-child{grid-column:1/-1}.tabs button{font-size:13px}}
+      @media(max-width:600px){.hud{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.visual{aspect-ratio:.87;max-height:560px}.compare+.compare{border-left:0;border-top:2px solid #091a29}.how{padding:8px}.compare{padding:7px 9px}.compare .badge{font-size:11px;padding:4px 8px}.views button{padding:4px 5px}#push{font-size:11px}.plotarea .head{flex-wrap:wrap;gap:3px}#chart{height:96px}#legend{gap:6px}#legend b{font-size:11px}#events{display:none}.controls .toggles{width:auto}.controls .toggles #loop{display:none}.visual .floating{font-size:11px;padding:4px 7px}}
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <span class="mark"
+            ><svg viewBox="0 0 30 30">
+              <path d="M3 17l24-6M10 26l6-11 6 11ZM4 11l1 6m20-11 1 6" />
+              <circle cx="17" cy="9" r="3" fill="currentColor" /></svg
+          ></span>
+          <div>
+            <div class="eyebrow">ROBOT SHIFT &nbsp; / &nbsp; 03</div>
+            <h1>离端挡还有多远</h1>
+          </div>
+        </div>
+        <div class="tools">
+          <select id="clip" aria-label="选择场景"></select
+          ><button id="help">规则与操作</button>
+        </div>
+      </header>
+      <div class="workspace">
+        <section class="card" id="stage">
+          <div class="how">
+            <span id="push"></span>
+            <div class="views">
+              <button data-angle="near" aria-pressed="true">端挡特写</button
+              ><button data-angle="board">全板</button><button data-angle="wide">双臂</button>
+            </div>
+          </div>
+          <div class="visual">
+            <div id="load" role="status">正在同步两次仿真…</div>
+            <canvas id="world" aria-label="同一推球方向的两种控制。拖动旋转视角。"></canvas>
+            <div class="hud">
+              <div class="compare">
+                <div class="badge">
+                  <i class="dot text-red"></i><span id="old"></span> <span id="left"></span>
+                </div>
+                <div class="floating" id="gapA"></div>
+              </div>
+              <div class="compare">
+                <div class="badge"><i class="dot text-mint"></i><span id="version">分段防护</span> <span id="right"></span></div>
+                <div class="floating" id="gapB"></div>
+              </div>
+            </div>
+          </div>
+          <div class="plotarea">
+            <div class="head">
+              <h2>球面到端挡的距离 <small class="muted mono">mm</small></h2>
+              <div class="small" id="legend">
+                <b class="text-red" id="valA"></b><b class="text-mint" id="valB"></b>
+              </div>
+            </div>
+            <canvas id="chart" aria-label="端挡间隙随时间变化曲线，点按定位时刻"></canvas>
+          </div>
+          <div class="bar">
+            <div class="timeline">
+              <div id="line"><i></i></div>
+              <input
+                id="scrub"
+                type="range"
+                min="0"
+                step=".001"
+                max="5.25"
+                value="0"
+                aria-label="回放时间"
+              />
+            </div>
+            <div class="controls">
+              <button id="play" aria-label="播放"></button>
+              <button id="reset" title="从开场看起" aria-label="从开场看起">
+                <svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 .65 6" /></svg>
+              </button>
+              <span class="time"><em id="clock">0.00</em> / <span id="duration"></span> s</span>
+              <div class="fill"></div>
+              <div id="events">
+                <button id="prev">‹ 上一事件</button><button id="next">下一事件 ›</button>
+              </div>
+              <select id="speed" class="speed" aria-label="播放速度">
+                <option value=".125">⅛ ×</option>
+                <option value=".25">¼ ×</option>
+                <option value=".5" selected>½ ×</option>
+                <option value="1">1 ×</option>
+              </select>
+              <div class="toggles"><button id="loop" aria-pressed="true">循环</button></div>
+            </div>
+          </div>
+        </section>
+        <aside class="card">
+          <section>
+            <div class="head">
+              <h2>原来的七次撞挡</h2>
+              <div class="row" id="summary">
+                <span class="num">7/7</span><span class="small">救回</span>
+              </div>
+            </div>
+            <div class="tabs" id="cases"></div>
+            <p class="small helpnote">点击数字查看原局。下拉菜单里还收录了后续测试发现的失误。</p>
+          </section>
+          <section>
+            <div class="head">
+              <h2 id="verdict">新版最小间隙</h2>
+              <span class="pill mono">500 Hz</span>
+            </div>
+            <div><span id="gap"></span> <span class="mono small" id="units">mm</span></div>
+            <p class="ruletext" id="caption"></p>
+            <div class="ruletext" id="drift" hidden><p id="before"></p><button id="inspect">跳到受推前最后一次越界</button></div>
+            <button id="seeknear">跳到最接近端挡的一刻</button>
+          </section>
+          <section>
+            <div class="head">
+              <h2>相同的施力条件</h2>
+              <span id="caseNo" class="small mono"></span>
+            </div>
+            <div class="fields"><span class="muted">目标横坐标</span><strong id="target"></strong></div>
+            <div class="fields"><span class="muted">推力开始</span><strong id="when"></strong></div>
+            <div class="fields"><span class="muted">名义速度增量</span><strong id="speedIn"></strong></div>
+            <div class="fields"><span class="muted">位置延迟</span><strong id="lag"></strong></div>
+          </section>
+        </aside>
+      </div>
+      <div class="foot">
+        <span>MuJoCo · 物理回放 &nbsp; / &nbsp; <span id="seed" class="mono"></span></span
+        ><span>硬接触后停帧，另一侧继续运行。</span
+        ><button class="quiet" id="license">模型与许可 ↗</button>
+      </div>
+    </main>
+    <dialog id="guide">
+      <div class="head">
+        <h2>如何过关</h2>
+        <button class="close compact">关闭</button>
+      </div>
+      <p>
+        左右或上下两段回放使用完全相同的推球条件，只有控制器不同。机器人只知道时钟、目标和有噪声、有延迟的球心位置。
+      </p>
+      <h3>两侧都要检查</h3>
+      <p>
+        两只手只能压跷跷板的两端。外力施加前连续 350 ms 和最后 500 ms，球心横向误差须不超过 12 mm，速度低于
+        35 mm/s。撞端挡直接失败。
+      </p>
+      <h3>读数口径</h3>
+      <p>
+        间隙是球面到较近端挡的三维距离。图表和读数每 2 ms 采样，最小值从开始受推算起。三维画面在每 10 ms
+        的位姿记录间插值。碰撞局以仿真器接触事件为准。恢复时间从开始受推算到首次连续稳定 400 ms。
+      </p>
+      <h3>控制回放</h3>
+      <p>
+        拖动时间轴或点击曲线定位。前后方向键步进 10
+        ms，空格播放和暂停。拖动画面可旋转，滚轮缩放，双击复位。点击重置可查看初始控球动作。
+      </p>
+    </dialog>
+    <dialog id="credits">
+      <div class="head">
+        <h2>模型与许可</h2>
+        <button class="close compact">关闭</button>
+      </div>
+      <p>PiPER · MuJoCo Menagerie / Copula Lab · Three.js</p>
+      <pre>__LICENSES__</pre>
+    </dialog>
+    <script id="payload" type="application/octet-stream">
+      __DATA__
+    </script>
+    <script>
+      __APP__
+    </script>
+  </body>
+</html>

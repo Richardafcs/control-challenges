@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081b20">
+<title>这球低了 · 双燕球社</title>
+<style>
+:root{color-scheme:dark;--ink:#08191f;--paper:#fff1d6;--muted:#acc4bf;--live:#80ecd6;--amber:#ffba77;--line:#32515a;--sans:system-ui,"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;--serif:"Songti SC","Noto Serif CJK SC","Source Han Serif CN","SimSun",serif}
+*{box-sizing:border-box}
+html{background:#061419}body{margin:0;padding:0;color:var(--paper);min-height:100svh;display:flex;align-items:center;background:radial-gradient(ellipse 72% 95% at 8% 16%,#16343966,transparent),linear-gradient(#091e24,#08191f 65%,#061419);font:16px/1.67 var(--sans)}
+main{width:min(90%,1170px);margin:auto;padding:23px 0 35px}
+header,footer,.bar,.stamp,.leg,.tools,.hint,.mark,.line,.bed,.row{display:flex;align-items:center}
+header{justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.mark{gap:13px;font-size:19px;letter-spacing:.09em}
+.mark svg{width:70px}.mark small,header>span,.stamp,footer{font:600 12px/1.6 var(--sans);letter-spacing:.14em;color:var(--muted)}
+header>span{color:var(--amber);letter-spacing:.16em}
+article{display:grid;align-items:center;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);column-gap:clamp(28px,6vw,90px);padding:clamp(24px,4vw,50px) 0;grid-template-rows:auto auto}
+.intro{grid-column:2;align-self:end}
+h1{font:800 clamp(36px,4vw,57px)/1.34 var(--serif);margin:0 0 19px;letter-spacing:.025em}
+.intro p{color:#c6d4cb;margin:0 0 24px;max-width:26em;font-size:clamp(16px,1.38vw,18px)}
+.actions{grid-column:2;align-self:start}
+figure{margin:0;grid-column:1;grid-row:1/span 2;width:100%;position:relative}
+#window{display:block;width:100%;max-height:min(62svh,554px);border-radius:5px;background:#07141b;border:1px solid #36535a}
+svg text{font-family:var(--sans)}
+svg .notes{font-size:29px;letter-spacing:.03em;fill:#b7cfc9}
+.bar{gap:15px;margin-top:13px}
+button,input{font:inherit;color:inherit;touch-action:manipulation}
+button{appearance:none;cursor:pointer;background:transparent;border:1px solid var(--line);border-radius:5px;min-height:42px;display:flex;align-items:center;justify-content:center;transition:color .17s,border-color .17s,background .17s}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+button:hover{border-color:#c2e2de}
+.bar button{background:#16303a;gap:9px;padding:0 16px;min-width:101px;font-size:15px}
+#icon{width:13px;fill:currentColor}
+input{min-width:0;flex:1;margin:0;cursor:ew-resize;height:32px;accent-color:var(--live)}
+#reset{font-size:15px;min-width:5em;color:var(--muted);background:transparent;border-color:transparent;padding:0 6px}
+#reset:hover{color:var(--paper)}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tools button{font-size:17px;font-weight:650;position:relative;padding:14px 3px 10px;flex-direction:column;gap:6px;background:#0e272e;border-color:#39535a}
+.tools button::after{content:"";width:6px;height:6px;position:absolute;right:10px;top:10px;border-radius:50%;background:#415e63}
+.tools button[aria-pressed=true]{box-shadow:inset 0 0 20px #52e4d50a;border-color:#6de7d2;color:var(--live);background:#133738}
+.tools button[aria-pressed=true]::after{background:var(--live);box-shadow:0 0 7px var(--live)}
+.tools button:hover{border-color:#85c2b9}
+.tools svg{width:58px;height:33px;stroke:currentColor;color:var(--live);fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.5}
+.actions>.hint{font-size:14px;gap:.4em;margin:0 0 11px;color:var(--muted)}
+.hint:before{display:inline-block;height:1px;width:16px;background:var(--amber);content:""}
+.result{margin-top:23px;border-top:1px solid var(--line);padding:17px 0 0;min-height:124px}
+.result h2{margin:0;font-size:clamp(20px,1.86vw,25px);font-weight:650;color:var(--amber)}
+.ok h2{color:var(--live)}.run h2{color:var(--paper)}
+.result p{font-size:clamp(15px,1.29vw,17px);color:#c6d9d6;max-width:26em;margin:.43em 0 0}
+.row{justify-content:space-between;gap:12px;padding-top:10px}
+.legend{font-size:13px;display:flex;gap:16px;color:var(--muted)}
+.leg:before{content:"";display:block;width:20px;margin-right:6px;height:0;border-bottom:2px dashed #e4ae76}
+.leg+span:before{border-bottom:2px solid var(--live)}.first .leg:first-child:before{border-color:#8da7af}
+.bar+.row small{color:#98b8b6;letter-spacing:.02em}
+details{border-block:1px solid var(--line);color:#c0d1cc;font-size:15px}
+summary{display:flex;align-items:center;gap:20px;justify-content:space-between;list-style:none;cursor:pointer;color:#c2dbd4;padding:16px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";font-size:18px;color:var(--amber)}details[open] summary::after{content:"－"}
+.data{display:grid;grid-template-columns:1fr 1.2fr;gap:16px 42px;padding:0 0 25px}
+.data p{margin:0 0 12px}.data strong{color:var(--paper)}
+table{font-variant-numeric:tabular-nums;width:100%;font-size:15px;align-self:start;border-collapse:collapse}
+td,th{padding:9px 7px;border-bottom:1px solid #28434c;text-align:right}td:first-child,th:first-child{text-align:left}
+td{color:#dbe7d9}th{font-size:13px;color:var(--muted)}
+.cap{grid-column:1/-1;font-size:14px;color:#9fb7b4}
+footer{margin-top:23px;font-weight:500;justify-content:space-between;letter-spacing:.04em}
+footer span+span{letter-spacing:.2em}
+@media(max-width:974px){.mark small{display:none}h1{font-size:3.85vw}#window{max-height:none}main{width:93%}.result{min-height:134px}.bar{gap:8px}.tools{gap:6px}.tools button{font-size:16px}.tools svg{width:48px}.bar button{min-width:84px;padding:0 8px}.data{display:block}.data table{margin-bottom:16px}.intro p{margin-bottom:14px}}
+@media(max-width:740px){
+ body{align-items:flex-start}main{width:91%;max-width:520px;padding-top:14px}
+ header{padding-bottom:11px}.mark svg{width:52px}.mark{font-size:15px;gap:8px}header>span{font-size:11px}
+ article{display:flex;flex-direction:column;gap:0;align-items:stretch;padding:15px 0 21px}
+ .intro,.actions{align-self:stretch}h1{font-size:clamp(27px,7vw,36px);margin-bottom:7px}
+ .intro p{font-size:15px;line-height:1.6;max-width:none}
+ figure{margin-inline:auto;max-width:min(100%,max(290px,55svh))}.bar{gap:9px;margin-top:4px}
+ .bar button,#reset{min-height:37px;font-size:14px}.bar+.row{padding-top:2px}
+ .legend{font-size:12px;gap:11px}.row small{font-size:12px}.leg:before{width:16px}
+ .actions>.hint{margin:16px 0 7px;font-size:13px}.tools button{padding:8px 2px 6px;gap:2px;font-size:15px}.tools svg{height:26px}
+ .tools button::after{top:8px;right:8px;width:5px;height:5px}
+ .result{margin-top:15px;padding-top:9px;min-height:0}.result h2{font-size:20px}.result p{font-size:15px;line-height:1.6;margin-top:4px}
+ footer{font-size:11px;gap:12px}footer span+span{letter-spacing:.03em}
+ summary{font-size:14px;padding:11px 0;gap:5px}table{font-size:13px}td,th{padding:6px 3px}th{font-size:12px}.data{font-size:14px}
+}
+@media(max-width:375px){.intro p{font-size:14px}.mark{gap:5px;font-size:14px}.mark svg{width:45px}header>span{letter-spacing:.1em;font-size:10px}h1{font-size:7.1vw}.bar button{min-width:72px}.tools button{font-size:14px}.bar+.row{gap:3px}.legend{font-size:11px}.row small{font-size:11px}.intro p{margin-bottom:10px}.actions>.hint{margin-top:11px}.result h2{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<body>
+<main>
+<header>
+  <div class="mark"><svg viewBox="0 0 110 48" aria-hidden="true">
+    <defs><path id="bird" d="M16-3Q13-5 11-4Q10-6 6-5Q4-4 2-9Q-3-15-13-21Q-8-15-6-11Q-5-6-9-3L-20-2L-13 1L-22 8L-10 6Q-5 6-3 4Q-1 4-3 13L-6 20Q2 14 5 9Q7 5 6 2Q11 1 16-3Z"/></defs>
+    <use href="#bird" transform="translate(28 25) rotate(7)" fill="#79d6c3"/><circle cx="55" cy="24" r="3.6" fill="#ffd48c"/>
+    <use href="#bird" transform="translate(82 25) scale(-1 1) rotate(7)" fill="#f88462"/>
+  </svg><b>双燕球社</b><small>TWIN SWALLOW</small></div>
+  <span>ROBOT SHIFT 　/　 加 赛</span>
+</header>
+<article>
+  <section class="intro">
+    <h1>这球低了，怎么救？</h1>
+    <p>风变了。青拍调整过左右位置和侧倾，回球还是够不着窗口。留意正在下降的窗沿。</p>
+  </section>
+  <figure>
+    <svg id="window" viewBox="0 0 900 850" role="img" aria-labelledby="pic-title pic-desc">
+      <title id="pic-title">第一记回球的侧视图</title>
+      <desc id="pic-desc">球拍在左下方，把球打向右上方正在下降的方窗。放大镜对准窗口下沿。每次按键后显示同一次来球的另一种仿真结果。</desc>
+      <defs>
+        <pattern id="dot" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#3d6870" opacity=".5"/></pattern>
+        <radialGradient id="room"><stop stop-color="#0b2c36"/><stop offset="1" stop-color="#06131b"/></radialGradient>
+        <radialGradient id="rubber" cx=".5" cy=".25" r=".9"><stop stop-color="#faffeb"/><stop offset=".32" stop-color="#79eddb"/><stop offset="1" stop-color="#31756f"/></radialGradient>
+        <radialGradient id="ball-g" cx=".31" cy=".19" r=".9"><stop stop-color="#fff6b9"/><stop offset=".27" stop-color="#ffc04c"/><stop offset=".7" stop-color="#ff8329"/><stop offset=".94" stop-color="#e95321"/><stop offset="1" stop-color="#ffc964"/></radialGradient>
+        <radialGradient id="flare"><stop stop-color="#ff7a2a" stop-opacity=".72"/><stop offset="1" stop-color="#ff5821" stop-opacity="0"/></radialGradient>
+        <linearGradient id="light" x1="0%" x2="0%" y1="0%" y2="100%"><stop stop-color="#8af5d9" stop-opacity=".18"/><stop offset=".48" stop-color="#4fdabf" stop-opacity=".04"/><stop offset="1" stop-color="#8af5d9" stop-opacity=".24"/></linearGradient>
+        <g id="ball"><circle r="50" fill="url(#flare)"/><circle id="disk" r="26.24" fill="url(#ball-g)" stroke="#ffcd78" stroke-width="1.1"/><path d="M-16-9Q-11-18-4-18" stroke="#fff9db" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/></g>
+        <clipPath id="crop"><circle cx="187" cy="202" r="152"/></clipPath>
+        <g id="sill">
+          <rect x="-6.56" width="13.12" y="0" height="13.12" fill="#398280"/>
+          <rect x="-6.56" width="13.12" y="0" height="5" fill="#aef8dc"/>
+          <path d="M-7 2H7" stroke="#8af4db" stroke-width="4" opacity=".5"/>
+        </g>
+      </defs>
+      <path fill="url(#room)" d="M0 0H900V850H0Z"/><path fill="url(#dot)" d="M0 0H900V850H0Z"/>
+      <g stroke="#487478" fill="none" stroke-width="2" opacity=".75">
+        <path d="M26 53V26H53M26 797V824H53M847 824H874V797M847 26H874V53"/>
+        <path d="M450 22V35M450 815V828M28 419V430M872 419V430"/>
+      </g>
+      <g id="ghost" fill="none" stroke="#e4ae76" stroke-linecap="round" opacity=".67">
+        <path id="baseline" stroke-width="3" stroke-dasharray="9 12"/>
+        <g id="last"><circle r="26.24" stroke-width="2.8" stroke-dasharray="5 5"/></g>
+        <path id="old-height" stroke-dasharray="5 7" stroke-width="2"/>
+      </g>
+      <g id="rail">
+        <rect x="-6.56" y="-100.04" width="13.12" height="200.08" fill="url(#light)"/>
+        <path d="M0 -100V100" stroke="#6ce3c9" stroke-width="2" stroke-dasharray="3 9" opacity=".76"/>
+        <use href="#sill" y="100.04"/><use href="#sill" transform="translate(0 -100.04) scale(1 -1)"/>
+        <g fill="none" stroke="#6abfb1" stroke-width="2.4"><path d="M28-100H48V100H28"/><path d="M88-14V58M75 42L88 60L101 42"/></g>
+        <text x="80" y="-44" font-size="33" fill="#a6e4d3">窗口</text>
+      </g>
+      <g class="notes">
+        <path id="trail" fill="none" stroke="#7eeed2" stroke-width="4.5" stroke-linecap="round"/>
+        <path id="inbound" fill="none" stroke="#799aa2" stroke-width="3.4" stroke-dasharray="3 9" stroke-linecap="round"/>
+        <circle id="strike" r="26.24" stroke="#b6eace" stroke-width="1.65" opacity=".42" fill="none"/>
+        <path id="thumb" fill="none" stroke="#e6c691" opacity=".36" stroke-width="4" stroke-linecap="round"/>
+        <g id="bat">
+          <path id="bracket" fill="#254351" stroke="#3f6472" stroke-width="2"/>
+          <path id="rim" fill="url(#rubber)" stroke="#b3f8dc" stroke-width="1.5"/>
+          <path id="strip" fill="none" stroke="#53d0c4" stroke-width="4.5" stroke-linecap="round"/>
+        </g>
+        <use id="orb" href="#ball"/>
+      </g>
+      <g id="scope">
+        <circle cx="187" cy="202" r="153" fill="#071b22" stroke="#37676c" stroke-width="3"/>
+        <g clip-path="url(#crop)">
+          <g id="magnified">
+            <path d="M0 -100V0" stroke="#589d96" stroke-width=".8" stroke-dasharray="2 3" opacity=".62"/>
+            <use href="#sill"/>
+            <use id="big-orb" href="#ball"/>
+          </g>
+        </g>
+        <path d="M25 202H46M328 202H349M187 40V60" stroke="#60948f" stroke-width="3"/>
+        <text x="187" y="403" font-size="29" text-anchor="middle" fill="#94b7b8" letter-spacing="4">窗沿放大</text>
+        <path d="M80 361Q62 346 56 330M301 361Q312 348 319 334" fill="none" stroke="#36555b" stroke-width="2"/>
+      </g>
+      <g id="badge" transform="translate(743 677)">
+        <circle r="14" cx="-23" fill="currentColor"/>
+        <text x="0" y="12" fill="currentColor" font-size="37" id="stamp" font-weight="700">判停</text>
+      </g>
+      <path d="M715 720H832" stroke="#32545d" stroke-width="2"/>
+      <text x="831" y="771" text-anchor="end" class="notes">仿真侧视</text>
+    </svg>
+    <div class="bar">
+      <button type="button" id="play"><svg id="icon" viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0L14 8L0 16Z"/></svg><span>重放</span></button>
+      <input type="range" min="0" max="132" step="1" value="132" aria-label="逐步查看这一球" id="clock">
+      <button type="button" id="reset">恢复原球</button>
+    </div>
+    <figcaption class="row">
+      <div class="legend" id="legend"><span class="leg">来球</span><span class="leg">回球</span></div>
+      <small>拖动看慢动作</small>
+    </figcaption>
+  </figure>
+  <section class="actions" aria-label="尝试另一种动作">
+    <p class="hint">点一下换动作。可以叠加，再点就撤回。</p>
+    <div class="tools">
+      <button aria-pressed="false" data-bit="1"><svg viewBox="0 0 60 34" aria-hidden="true"><path d="M2 26H42M12 29V32M20 11H54M48 4L55 11L48 18"/></svg>往前接</button>
+      <button aria-pressed="false" data-bit="2"><svg viewBox="0 0 60 34" aria-hidden="true"><path d="M8 28H52M30 32V5M22 13L30 4L38 13"/></svg>升高一点</button>
+      <button aria-pressed="false" data-bit="4"><svg viewBox="0 0 60 34" aria-hidden="true"><path d="M6 13L43 30M30 25L27 31M50 21Q54 12 44 6M51 3L42 5L44 13"/></svg>仰起拍面</button>
+    </div>
+    <div id="result" class="result" role="status" aria-live="polite" aria-atomic="true">
+      <h2 id="outcome">原球在窗前判停。</h2><p id="why">试着换一项动作。看左上角，放大镜跟着窗沿走。</p>
+    </div>
+  </section>
+</article>
+<details>
+ <summary>为什么这一球值得重打？</summary>
+ <div class="data">
+  <div>
+    <p>把上一局的横移和侧倾换成这局算出的动作，有两处场地没通过双向测试。一处发球就失败了。这里重放另一处场地，<strong>只试其中失败的那个风向</strong>。</p>
+    <p>每个按钮再换一项接球臂的速度指令。动作来自这局完整的视觉反馈控制，只改接第一拍之前的部分。每种组合都从发球重新仿真。点亮全部按钮，第一记回球的过窗时刻和余量与完整控制一致。</p>
+  </div>
+  <table>
+    <thead><tr><th>选择</th><th>拍心距离</th><th>过窗余量</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="cap">事后复盘，场地 48773608669903，B 风向。轮廓按实测拍姿画出，图形是沿横向投影的仿真侧视示意。放大镜以窗口下沿为参照。画面每步 2 毫秒，整球安全穿过才算成功。余量为保守下界。判停后没有撞击或反弹模拟。这里没有重新计分。</div>
+ </div>
+</details>
+<footer><span>MuJoCo 物理仿真　·　手写视觉反馈控制</span><span>双拍穿窗</span></footer>
+<noscript>请在浏览器中启用 JavaScript 查看离线回放。</noscript>
+</main>
+<script id="records" type="application/json">@@ONE@@</script>
+<script>
+"use strict";
+const get=k=>document.getElementById(k), source=JSON.parse(get("records").textContent);
+const {frames,meta,step,start}=source, slider=get("clock"), buttons=[...document.querySelectorAll("[data-bit]")];
+const safe=matchMedia("(prefers-reduced-motion: reduce)");
+const names=["原球","前移","升高","前移＋升高","仰拍","前移＋仰拍","升高＋仰拍","全部"];
+const explanations=[
+  "在左上角看窗的下沿。如果只能多改一项，你会选哪项？",
+  "青拍早一点接到了球。这次落点更靠近拍心，回球也飞得更高。",
+  "听起来最直接的办法，这次却只把拍子抬高了一点点。回球和原球几乎重合。",
+  "把升高关掉再看。单靠前移，能不能救回这一球？",
+  "球依然离拍心挺远。它往上飞得更快，往前飞得更慢，等它到时，窗沿又降了一截。",
+  "球拍早一点接上球，球也飞得更高了。试着关掉前移，看看仰拍自己能不能过。",
+  "只升高时过不了。再让拍面仰一点，球向前飞得慢了，到窗前时窗沿已经更低了。",
+  "现在五项动作都换过了。球从窗口中间附近穿过。只留前移或仰拍，能不能也过？"
+];
+const S=1640,X=660,Y=858;
+const xy=([x,,z])=>[X+x*S,Y-z*S], tr=(x,y)=>"translate("+x+" "+y+")";
+const attr=(k,a,s)=>get(k).setAttribute(a,s);
+const line=pts=>pts.length?"M"+pts.map(a=>a.map(x=>x.toFixed(2)).join(",")).join("L"):"";
+const impact=k=>Math.round((meta.runs[k].impact_ms/1000-start)/step);
+let key=0,n=frames[0].length-1,nextFrame=0,origin=0,active=false;
+const original=frames[0], p0=original.at(-1), [x0,y0]=xy(p0), bottom=Y-(p0[10]-source.win[1])*S;
+attr("baseline","d",line(original.slice(impact(0)).map(xy)));
+attr("last","transform",tr(x0,y0));
+attr("old-height","d","M"+(X-8)+","+bottom+"h88");
+function blade(row,reference){
+  // Orthographic support function of a circular cylinder, projected on XZ.
+  const [x,,z,u,,w]=row.slice(3),cx=X+S*x,cy=Y-S*z;
+  const points=[];
+  for(let j=0;j<96;j++){
+    const t=(j+.5)*Math.PI/48,a=Math.cos(t),b=Math.sin(t),d=a*u+b*w;
+    const r=source.bat/Math.sqrt(Math.max(1e-12,1-d*d));
+    const l=Math.sign(d)*source.thickness-d*r;
+    points.push([cx+S*(a*r+l*u),cy-S*(b*r+l*w)]);
+  }
+  const shell=line(points)+"Z";
+  if(reference){attr("thumb","d",shell);return}
+  attr("rim","d",shell);
+  const g=Math.hypot(u,w),a=(u/g),b=(w/g);
+  function p(f,r){return [cx+f*b-a*r,cy+f*a+b*r]}
+  attr("bracket","d",line([p(-20,5),p(-9,26),p(10,26),p(20,5)])+"Z");
+  attr("strip","d",line([p(-80,4),p(80,4)]));
+}
+function show(){
+  const rows=frames[key], row=rows[n], [x,y]=xy(row), k=impact(key);
+  const gate=Y-S*row[10],sill=gate+S*source.win[1];
+  slider.value=String(n);
+  attr("orb","transform",tr(x,y));
+  attr("rail","transform",tr(X,gate));
+  attr("magnified","transform",tr(178,286)+" scale(1.89)");
+  attr("strike","transform",tr(...xy(rows[k])));
+  attr("strike","visibility",n>k+5?"visible":"hidden");
+  attr("big-orb","transform",tr(x-X,y-sill));
+  attr("inbound","d",line(rows.slice(0,Math.min(n,k)+1).map(xy)));
+  attr("trail","d",line(rows.slice(k,n+1).map(xy)));
+  attr("ghost","visibility",key?"visible":"hidden");
+  attr("thumb","visibility",key&&n<=k+13?"visible":"hidden");
+  blade(original[Math.min(n,original.length-1)],true);
+  blade(row,false);
+  let ended=n===rows.length-1,ok=meta.runs[key].clear;
+  let word=n<k?"来球":n===k?"触球":"回球";
+  if(ended)word=ok?"过窗":"判停";
+  get("stamp").textContent=word;
+  const label=ended?(ok?"#80ecd6":"#ffba77"):"#fff1d6";
+  attr("badge","color",label);
+  slider.setAttribute("aria-valuetext",word+"，第 "+(n+1)+" 步，共 "+rows.length+" 步");
+  let title=word,why="拖动滑块，看看球离开拍面时，窗口还要往下走多远。";
+  if(ended){
+    title=key?(ok?"过了。":"还是太低。"):"原球在窗前判停。";
+    why=explanations[key];
+  }else if(active){
+    title="看窗沿。";
+    why="放大镜里，窗沿固定在同一个位置。";
+  }
+  if(get("outcome").textContent!==title || get("why").textContent!==why){
+    get("result").className="result "+(ended?(ok?"ok":"stop"):"run");
+    get("outcome").textContent=title;
+    get("why").textContent=why;
+  }
+  get("play").querySelector("span").textContent=active?"暂停":ended?"重放":"播放";
+  get("icon").firstChild.setAttribute("d",active?"M0 0H4V16H0ZM9 0H13V16H9Z":"M0 0L14 8L0 16Z");
+}
+function pause(){
+  cancelAnimationFrame(nextFrame);
+  active=false;
+}
+function frame(t){
+  if(!active)return;
+  // 18 ms on screen per 2 ms step, with a single short hold at impact.
+  let k=impact(key),d=t-origin;
+  const i=d<=k*18?Math.floor(Math.max(0,d)/18):Math.max(k,Math.floor((d-420)/18));
+  n=Math.min(i,frames[key].length-1);
+  if(n===frames[key].length-1)pause();
+  show();
+  if(active)nextFrame=requestAnimationFrame(frame);
+}
+function play(){
+  if(n===frames[key].length-1)n=0;
+  active=true;
+  origin=performance.now()-n*18-(n>impact(key)?420:0);
+  show();
+  nextFrame=requestAnimationFrame(frame);
+}
+function select(k,animated){
+  pause();key=k;
+  buttons.forEach(b=>b.setAttribute("aria-pressed",String(Boolean(k&Number(b.dataset.bit)))));
+  n=frames[key].length-1;
+  slider.max=String(n);
+  get("legend").classList.toggle("first",key===0);
+  get("legend").firstElementChild.textContent=key?"原球":"来球";
+  get("legend").lastElementChild.textContent=key?"这次的回球":"回球";
+  if(animated&&!safe.matches)play();else show();
+}
+buttons.forEach(b=>b.addEventListener("click",()=>select(key^Number(b.dataset.bit),true)));
+get("reset").addEventListener("click",()=>select(0,false));
+get("play").addEventListener("click",()=>{
+  if(!active)return play();
+  pause();show();
+});
+slider.addEventListener("input",()=>{pause();n=Number(slider.value);show()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){pause();show()}});
+for(const i of [0,1,2,4,3,5,6,7]){
+  const r=meta.runs[i],tr=document.createElement("tr");
+  for(const value of [names[i],r.radial_mm.toFixed(2)+" mm",r.clear?r.lower_mm.toFixed(2)+" mm":"判停"]){
+    let td=document.createElement("td");td.textContent=value;tr.append(td);
+  }
+  get("rows").append(tr);
+}
+select(0,false);
+</script>
+</body>
+</html>

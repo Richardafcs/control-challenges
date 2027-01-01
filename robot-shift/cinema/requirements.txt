@@ -1,0 +1,12 @@
+# Debian 13 on x86-64, CPython 3.12. See README.md for the system libraries.
+-r ../requirements.txt
+scipy==1.18.1
+oidn==0.2.1
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+pybind11==3.1.0
+# Optional when repacking piper.npz from upstream meshes.
+# trimesh==5.2.6
+# Optional when supplying original sound takes instead of reusing the mix.
+# soundfile==0.14.0
+# pyloudnorm==0.2.0

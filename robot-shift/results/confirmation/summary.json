@@ -1,0 +1,143 @@
+{
+  "total": 7168,
+  "plan_sha256": "0372e697a7dc4bd69355c01c8a3096159331761824709908da90b8b3c6b10191",
+  "trials_sha256": "b70dee0806e784161b0daf51745033c52875f023ab632d861de6e7ef1a2a8d50",
+  "groups": [
+    {
+      "level": "standard",
+      "mode": "reference",
+      "trials": 1024,
+      "passed": 1024,
+      "pairs": 512,
+      "both": 512,
+      "both_wilson95": [
+        0.992553,
+        1.0
+      ],
+      "pairs_gained": 0,
+      "pairs_lost": 0,
+      "trials_gained": 0,
+      "trials_lost": 0,
+      "failures": {},
+      "successful_recovery_median_s": 1.19
+    },
+    {
+      "level": "standard",
+      "mode": "braking",
+      "trials": 1024,
+      "passed": 1024,
+      "pairs": 512,
+      "both": 512,
+      "both_wilson95": [
+        0.992553,
+        1.0
+      ],
+      "pairs_gained": 0,
+      "pairs_lost": 0,
+      "trials_gained": 0,
+      "trials_lost": 0,
+      "failures": {},
+      "successful_recovery_median_s": 1.14
+    },
+    {
+      "level": "stress",
+      "mode": "reference",
+      "trials": 1024,
+      "passed": 971,
+      "pairs": 512,
+      "both": 459,
+      "both_wilson95": [
+        0.867078,
+        0.919985
+      ],
+      "pairs_gained": 0,
+      "pairs_lost": 0,
+      "trials_gained": 0,
+      "trials_lost": 0,
+      "failures": {
+        "end_stop": 53
+      },
+      "successful_recovery_median_s": 1.54
+    },
+    {
+      "level": "stress",
+      "mode": "tilt",
+      "trials": 1024,
+      "passed": 993,
+      "pairs": 512,
+      "both": 481,
+      "both_wilson95": [
+        0.915341,
+        0.95702
+      ],
+      "pairs_gained": 22,
+      "pairs_lost": 0,
+      "trials_gained": 22,
+      "trials_lost": 0,
+      "failures": {
+        "end_stop": 31
+      },
+      "successful_recovery_median_s": 1.46
+    },
+    {
+      "level": "stress",
+      "mode": "margin",
+      "trials": 1024,
+      "passed": 1012,
+      "pairs": 512,
+      "both": 500,
+      "both_wilson95": [
+        0.959484,
+        0.986543
+      ],
+      "pairs_gained": 41,
+      "pairs_lost": 0,
+      "trials_gained": 41,
+      "trials_lost": 0,
+      "failures": {
+        "end_stop": 12
+      },
+      "successful_recovery_median_s": 1.46
+    },
+    {
+      "level": "stress",
+      "mode": "fast",
+      "trials": 1024,
+      "passed": 1004,
+      "pairs": 512,
+      "both": 492,
+      "both_wilson95": [
+        0.940437,
+        0.974573
+      ],
+      "pairs_gained": 33,
+      "pairs_lost": 0,
+      "trials_gained": 33,
+      "trials_lost": 0,
+      "failures": {
+        "end_stop": 20
+      },
+      "successful_recovery_median_s": 1.42
+    },
+    {
+      "level": "stress",
+      "mode": "braking",
+      "trials": 1024,
+      "passed": 1017,
+      "pairs": 512,
+      "both": 505,
+      "both_wilson95": [
+        0.972051,
+        0.993362
+      ],
+      "pairs_gained": 46,
+      "pairs_lost": 0,
+      "trials_gained": 46,
+      "trials_lost": 0,
+      "failures": {
+        "end_stop": 7
+      },
+      "successful_recovery_median_s": 1.42
+    }
+  ]
+}

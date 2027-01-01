@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081215">
+<title>借光 · 风起后，给它看几眼？</title>
+<style>
+:root{
+ --ink:#081215;--frost:#e5eee7;--dim:#a0b8b6;--line:#274447;--jade:#73e4cd;
+ --amber:#ffd084;--red:#ff9b85;--type:system-ui,"PingFang SC","Noto Sans CJK SC","Microsoft Yahei",sans-serif;
+ --song:"Songti SC","Noto Serif CJK SC",STSong,serif;--mono:Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--ink);color-scheme:dark}
+body{margin:0;font:16px/1.65 var(--type);color:var(--frost);min-height:100svh;
+ background:radial-gradient(ellipse 53% 47% at 21% 31%,#103033,transparent),linear-gradient(155deg,#0a1719,#060d10)}
+button,summary,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{appearance:none;background:none;border:0;padding:0;min-height:42px}
+:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+h1,h2,p,figure,figcaption{margin:0}
+main{width:min(92%,976px);margin:auto;padding:clamp(20px,4vh,50px) 0 42px}
+header,footer,.caption,.switch,.step,.headline,.slot,.clock{display:flex;align-items:center;justify-content:space-between}
+header,footer,.hint{color:var(--dim);font-size:13px}
+.tag{font:13px/1.3 var(--mono);letter-spacing:.08em}
+header{margin-bottom:18px;gap:10px;letter-spacing:.08em}
+header b{color:var(--amber);font-family:var(--song);font-size:18px;letter-spacing:.18em}
+header span:first-child{display:flex;align-items:center;gap:14px}
+.rule{height:1px;background:var(--line);flex:1;margin:0 13px}
+h1,h2{font-family:var(--song);font-weight:bold;color:#fbebcc;letter-spacing:.035em;line-height:1.38}
+h1{font-size:clamp(29px,3.42vw,45px)}
+.lede{color:#c8d9d3;font-size:16px;margin-top:8px}
+.booth{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);gap:clamp(23px,5vw,65px);align-items:center;margin:26px 0 25px}
+.result{display:flex;flex-direction:column;align-items:stretch}
+.headline{font-size:14px;color:var(--dim);gap:6px}
+#state{color:var(--jade);font-weight:bold}
+#state.err{color:var(--red)}
+.view{position:relative;margin:auto;width:min(100%,382px);isolation:isolate}
+svg{display:block;width:100%;height:auto;overflow:visible}
+#film{width:100%;height:auto;margin:1px 0}
+.caption{font-size:13px;color:var(--dim);border-top:1px solid var(--line);gap:10px;min-height:44px;line-height:1.5}
+.caption button{white-space:nowrap;color:#ffe1a4}
+.caption button:hover,summary:hover{color:#fff}
+#gap{font:600 15px/1.5 var(--mono);letter-spacing:.02em;color:#ffe4a9}
+.switch{border:1px solid #3b5b5b;border-radius:6px;overflow:hidden;gap:0}
+.switch button{flex:1;font-size:15px;white-space:nowrap;border-left:1px solid #335252;min-height:46px;color:#ceded9}
+.switch button:first-child{border:0}
+.switch button[aria-pressed=true]{color:#0a2021;background:var(--amber);font-weight:700}
+.switch button:not([aria-pressed=true]):hover{background:#143636}
+.switch button:focus-visible{outline-offset:-4px;outline-color:white}
+.switch button[aria-pressed=true]:focus-visible{outline-color:#23190d}
+.step{margin:9px 0 12px;gap:13px}
+.step button{font:24px/1 var(--mono);color:var(--jade);width:41px;flex:none}
+.step button:disabled{opacity:.36;cursor:default}
+input{width:100%;min-width:0;accent-color:var(--jade);height:36px;margin:0}
+.slot{gap:8px;margin-bottom:13px}
+.slot b{font-size:16px;color:var(--frost)}
+output{font-size:16px;color:var(--amber);font-weight:600}
+h2{font-size:clamp(23px,2.3vw,30px);color:#f6eacc;margin-bottom:6px}
+#story{font-size:16px;line-height:1.8;color:#ccdcd6;min-height:3.6em}
+.eyes{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:20px}
+.eyes figure{position:relative}
+.eyes img{display:block;width:100%;aspect-ratio:7/5;image-rendering:pixelated;background:#102830;border:1px solid #234349}
+.eyes figcaption{position:absolute;bottom:5px;left:8px;font-size:12px;color:#ccdfdc;text-shadow:0 1px 3px #020a0a}
+.key{display:flex;gap:6px;justify-content:space-between;margin-top:6px;align-items:center;font-size:12px;color:#b4c8c2}
+.key i{display:inline-block;vertical-align:middle;margin-right:5px;color:#ff993e;width:10px;height:10px;border-radius:50%;background:currentColor}
+.key span:nth-child(2) i{width:13px;height:4px;transform:rotate(17deg);color:#90aac5;border-radius:1px}
+.key span:nth-child(3) i{width:12px;height:3px;color:#41dbbe;border-radius:0}
+.key span:nth-child(4) i{width:4px;height:4px;border-radius:0}
+.clock{font-size:13px;gap:9px;line-height:1.6;color:var(--dim);margin-top:7px}
+#when{font-family:var(--mono);color:#b5d3d0}
+.other{border-block:1px solid var(--line);padding:20px 0 21px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6%;align-items:center}
+.other h2{font-size:21px}
+.other p{font-size:14px;line-height:1.8;color:#bfd0cd}
+#score{color:var(--jade);font:bold 22px/1 var(--mono)}
+.lamps p{margin:0 0 10px;line-height:1.5}
+#field{display:grid;grid-template-columns:repeat(64,minmax(0,1fr));gap:clamp(2px,.22vw,3px)}
+#field i{background:#254044;display:block;aspect-ratio:1;border-radius:50%;min-height:2px}
+#field i.yes{background:#8aedcf;box-shadow:0 0 6px #63ffed44}
+details{padding:13px 0 0}
+summary{padding:7px 0;font-size:14px;letter-spacing:.04em;color:#d4dfd8}
+details p{margin:7px 0 10px;font-size:14px;color:var(--dim);line-height:1.85}
+footer{padding-top:23px}
+#playback{max-width:765px;margin:8px auto 4px}
+#playback p{color:#cadaD6}
+#predict{margin:11px 0 7px;width:100%;background:linear-gradient(120deg,#0f292b,#112328);border:1px solid var(--line);border-radius:4px}
+#guess summary{color:#ffe0a1;font-size:15px}
+#choice{display:flex;gap:10px;margin:14px 0 2px}
+#choice button{min-height:42px;padding:5px 17px;border:1px solid #416365;border-radius:5px;color:var(--frost)}
+#choice button:hover{background:#163739}
+#choice button[aria-pressed=true]{border-color:var(--jade);background:#173632}
+#choice span{font-family:var(--mono);font-size:18px;vertical-align:middle}
+#playback .hint{font-size:13px;color:var(--dim)}
+#playback b{color:var(--amber)}
+#again{font-size:14px;color:var(--jade)}
+#again:disabled{visibility:hidden;cursor:default}
+#answer:empty{margin:0}
+[hidden]{display:none!important}
+@media(max-width:850px){
+ .booth{gap:26px}
+ .switch button{font-size:14px}
+ .other{gap:22px}
+ .step{margin-bottom:5px}
+ #story{min-height:5.35em}
+}
+@media(max-width:690px){
+ main{width:min(92%,480px);padding-top:15px}
+ header{margin-bottom:10px}
+ header .tag{font-size:11px}
+ header span:first-child{gap:9px}
+ header b{font-size:15px}
+ header .rule{margin:0}
+ h1{font-size:clamp(24px,6.5vw,30px)}
+ .lede{margin-top:6px;font-size:14px}
+ .booth,.console{display:contents}
+ .whole{display:flex;flex-direction:column;align-items:stretch}
+ .choices{order:1;margin-top:15px}
+ .result{order:2}
+ .description{order:3;margin-top:13px}
+ .incoming{order:5}
+ .other{order:4;grid-template-columns:1fr;gap:10px;margin-top:15px;padding:15px 0}
+ .other p{font-size:13px}
+ #field{grid-template-columns:repeat(32,minmax(0,1fr));gap:4px}
+ .slot{margin-bottom:9px}
+ .slot b,output{font-size:14px}
+ .step{margin:0 0 3px}
+ .switch button{min-height:42px}
+ .view{width:min(73vw,34svh,292px);min-width:188px}
+ .key{font-size:12px}
+ #choice{gap:8px}#choice button{padding:3px 11px;font-size:14px}
+ #playback .hint{font-size:12px}
+ .caption{font-size:13px}
+ .headline{font-size:13px;width:100%}
+ .eyes{margin-top:19px}
+ h2,.other h2{font-size:20px}
+ #story{min-height:initial;font-size:15px}
+ #score{font-size:19px}
+ .other h2{margin-bottom:5px}
+ .clock{font-size:12px}
+}
+@media(max-width:355px){
+ header .tag{font-size:10px}.headline{font-size:12px}.caption{font-size:12px}#gap{font-size:14px}
+ .switch button{font-size:13px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span><b>借光</b><span class="tag">ROBOT SHIFT</span></span><i class="rule"></i><span>双燕球社 · 回球实验</span></header>
+<h1>风起后，给它看几眼？</h1>
+<p class="lede">风把球吹偏了。青拍要把它打回移动的小窗。让它看几组风后拍的照片？</p>
+<div class="whole">
+<div class="booth">
+ <div class="result">
+  <div class="headline"><span>片中这一球 · 正对着窗看回球</span><span id="state"></span></div>
+  <figure class="view">
+   <svg id="film" role="img" aria-labelledby="crossing" viewBox="-72 -72 144 144">
+    <title id="crossing">球穿过窗框时的截面</title>
+    <defs>
+     <radialGradient id="well" cy=".42" r=".72">
+      <stop stop-color="#15343a"/><stop offset=".75" stop-color="#081a1e"/><stop offset="1" stop-color="#040d0f"/>
+     </radialGradient>
+     <radialGradient id="orb" cx=".32" cy=".24" r=".79">
+      <stop stop-color="#ffffcd"/><stop offset=".35" stop-color="#ffdd89"/><stop offset=".74" stop-color="#ffa147"/><stop offset="1" stop-color="#c45617"/>
+     </radialGradient>
+     <radialGradient id="glow">
+      <stop stop-color="#ffaa3c" stop-opacity=".28"/><stop offset="1" stop-color="#ff872d" stop-opacity="0"/>
+     </radialGradient>
+     <pattern id="net" patternUnits="userSpaceOnUse" width="8" height="8">
+       <path d="M0 8V0H8" fill="none" stroke="#81d6c5" stroke-width=".32" opacity=".24"/>
+     </pattern>
+     <path id="bracket" d="M-60 -50V-64H-46" fill="none" stroke="#a8fae4" stroke-width="1.3"/>
+     <clipPath id="inside"><rect x="-57" y="-61" width="114" height="122"/></clipPath>
+    </defs>
+    <rect x="-63" y="-67" width="126" height="134" rx="2.7" fill="#122b2e" stroke="#3a5151" stroke-width=".35"/>
+    <rect x="-60" y="-64" width="120" height="128" fill="#102021" stroke="#a3bcaa" stroke-opacity=".35" stroke-width=".32"/>
+    <rect x="-57" y="-61" width="114" height="122" fill="url(#well)"/>
+    <rect x="-57" y="-61" width="114" height="122" fill="url(#net)"/>
+    <g fill="none" stroke="#88bbaf" stroke-width=".24" opacity=".75">
+     <path d="M-57 0h4m106 0h4M0 -61v4m0 114v4M-4 0h8M0 -4v8"/>
+     <circle r="7" stroke-dasharray=".7 2"/>
+     <path d="M-58 -61v122M-58 0h-4M58 0h4M0 -61v-4M0 61v4"/>
+    </g>
+    <g fill="#081212" stroke="#416866" stroke-width=".45">
+     <circle cx="-61.2" cy="-65.2" r=".83"/><circle cx="61.2" cy="-65.2" r=".83"/>
+     <circle cx="-61.2" cy="65.2" r=".83"/><circle cx="61.2" cy="65.2" r=".83"/>
+    </g>
+    <g clip-path="url(#inside)"><circle id="aura" fill="url(#glow)"/></g>
+    <rect id="shadow" fill="#fcd579"/>
+    <circle id="ball" fill="url(#orb)"/>
+    <path id="measure" fill="none" stroke="#ffe0a4" stroke-width=".48"/>
+    <rect id="edge" x="-57.35" y="-61.35" width="114.7" height="122.7" fill="none" stroke="#62d3c0" stroke-width=".7"/>
+    <use href="#bracket"/><use href="#bracket" transform="scale(-1 1)"/>
+    <use href="#bracket" transform="scale(1 -1)"/><use href="#bracket" transform="scale(-1 -1)"/>
+   </svg>
+  </figure>
+  <div class="caption"><span id="read"></span><button id="slow" type="button">▷ 慢看过窗</button></div>
+ </div>
+<div class="console">
+  <div class="choices">
+   <div class="slot"><b>风后的画面</b><output id="label" for="level"></output></div>
+   <div class="switch" aria-label="选择给青拍的画面" role="group">
+    <button type="button" data-n="0" id="none">一眼不看</button>
+    <button type="button" data-n="1" id="one">看一眼</button>
+    <button type="button" data-n="5" id="five">看五眼</button>
+    <button type="button" data-n="9" id="all">一直看</button>
+   </div>
+   <div class="step">
+    <button id="prev" type="button" aria-label="少看一眼">−</button>
+    <input id="level" type="range" aria-label="风后再看几眼" min="0" max="9" step="1" value="0">
+    <button id="next" type="button" aria-label="多看一眼">+</button>
+   </div>
+  </div>
+  <div class="description" aria-live="polite" aria-atomic="true">
+   <h2 id="title"></h2>
+   <p id="story"></p>
+  </div>
+  <div class="incoming">
+   <div class="eyes">
+    <figure><img id="front" alt="来球的正面相机原图"><figcaption>正面</figcaption></figure>
+    <figure><img id="top" alt="来球的俯视相机原图"><figcaption>俯视</figcaption></figure>
+   </div>
+   <div class="key">
+    <span><i></i>来球</span><span><i></i>球拍</span>
+    <span><i></i>窗边</span><span><i></i>干扰点</span>
+   </div>
+   <div class="clock"><span>青拍最后改计划时用的原图</span><span id="when"></span></div>
+  </div>
+ </div>
+</div>
+<section class="other" aria-labelledby="fieldTitle">
+ <div>
+  <h2 id="fieldTitle">换批新场地，能过多少？</h2>
+  <p>每盏灯是一个新场地，两个风向各打一局。这些打法都击中了球，两局都把回球送过窗才亮灯。片中这球不计入。</p>
+ </div>
+ <div class="lamps">
+  <p aria-live="polite" aria-atomic="true"><span id="score"></span> / 256 盏亮起<span id="gain"></span></p>
+  <div id="field" aria-hidden="true"></div>
+ </div>
+</section>
+</div>
+<details id="guess">
+ <summary>刚才那球，让你来猜落点呢？</summary>
+ <div id="playback">
+  <p>回到「看五眼」这一档。现在从上往下看，球从右向左飞。灰点来自起风前拍的照片，橙点是之后的五眼。</p>
+  <svg role="img" id="predict" viewBox="-217 128 406 163" aria-labelledby="flightcaption">
+   <title id="flightcaption">五眼后，球降到预定高度时会更接近左侧哪个记号？</title>
+   <g fill="none" stroke="#477572" stroke-width=".55" opacity=".55">
+    <path d="M-217 165H189M-217 210H189M-217 255H189" stroke-dasharray="2 4"/>
+    <path d="M-24 148H58m-72-5-10 5 10 5" stroke="#aedccc" stroke-width="1.1" opacity="1"/>
+   </g>
+   <g id="observed"></g>
+   <g id="prediction" fill="none" stroke="#ffe5ae" stroke-width="1.7">
+    <circle id="circle" r="5.4"/>
+    <path id="diamond" d="M0 -6.5 6.5 0 0 6.5 -6.5 0Z"/>
+   </g>
+   <g id="actual" visibility="hidden">
+    <path id="flight" stroke="#8aedcf" fill="none" stroke-width="1.4"/>
+    <path id="cross" d="M-3.6 -3.6 3.6 3.6M-3.6 3.6 3.6 -3.6" stroke="#9ffff0" fill="none" stroke-width="2.1"/>
+   </g>
+  </svg>
+  <p class="hint">为了看清小偏移，图中上下方向放大了两倍。两个记号是两种算法对同一颗来球的预测。</p>
+  <p>球心降到接球高度时，会离哪个记号更近？</p>
+  <div id="choice" role="group" aria-label="任选一个预测位置">
+   <button type="button" id="up" aria-pressed="false"><span>○</span> 上方</button>
+   <button type="button" id="down" aria-pressed="false"><span>◇</span> 下方</button>
+   <button type="button" id="again" disabled>再猜</button>
+  </div>
+  <p id="answer" aria-live="polite"></p>
+ </div>
+</details>
+<details>
+ <summary>一眼有多久？怎样看懂这个圆？</summary>
+ <p>青拍每隔 10 毫秒收到一组正面和俯视图。每组图晚到 20 毫秒。图里的大橙球是目标，小橙点是干扰。片中这局在发球后 424 毫秒起风，420 毫秒拍的图到 440 毫秒才送达。虽然风已经起来了，青拍仍能用这张旧照片改计划。这里的「一眼」指再给一组风后拍的图，哪怕球恰好被挡住。</p>
+ <p>按拍摄时间数眼数。起风那一刻和更早拍的图，每一档都能用。看完给定的图，青拍就不再改计划，仍照着时钟控制球拍。每一档都从同一次发球重新仿真，网页读取保存好的结果。青拍没有风速计，起风时间只用来安排这次实验。「一眼不看」仍用自己收到的旧照片来瞄准。《借光》里那次免费的重放，直接照搬了另一风向的动作。</p>
+ <p>青色框是会移动的小窗，这里让视线跟着它走。橙色圆画出球经过窗框时的截面。慢放每步代表 2 毫秒，每一步取这一小段内最大的截面，再把这一步中球和窗的相对移动也算进去。画面停在最挤的一步，留缝读数是整段能保证的最小空隙，按毫米取近似值。</p>
+ <p>一旦不能保证整颗球过窗，仿真就会判停。判停不等于已经撞到窗框。慢放只画球进入框内厚度的那一段，截面变小是球正在离开。能过这一扇窗也还不等于下一拍接得到。</p>
+ <p id="extra"></p>
+</details>
+<footer><span>双拍穿窗 · 压力组 · 物理仿真</span><span class="tag">L07 / R08</span></footer>
+<noscript><p>此离线交互需要启用 JavaScript。</p></noscript>
+</main>
+<script id="source" type="application/json">%%LOOK%%</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const raw=JSON.parse($("source").textContent);
+const switchers=document.querySelectorAll("button[data-n]");
+const lit=Array.from({length:256},()=>{
+ const i=document.createElement("i");
+ $("field").append(i);
+ return i;
+});
+let level=0,timer,playing=false;
+const activate=k=>String(k)=== "9"?"full":String(k);
+const count=key=>Array.from(raw.field[key]).filter(i=>i==="1").length;
+const attrs=(k,o)=>{for(const [a,b] of Object.entries(o)) $(k).setAttribute(a,String(b));};
+function frame(f){
+ const {x,y,r,dx,dy,edge,gap}=f;
+ attrs("aura",{cx:x,cy:y,r:r*2.1});
+ attrs("ball",{cx:x,cy:y,r});
+ attrs("shadow",{x:x-r-dx,y:y-r-dy,width:2*(r+dx),height:2*(r+dy),rx:r,ry:r});
+ const a={top:[x,-61,x,y-r-dy],bottom:[x,61,x,y+r+dy],
+          left:[-57,y,x-r-dx,y],right:[57,y,x+r+dx,y]}[edge];
+ attrs("measure",{d:gap>.5?`M${a[0]} ${a[1]} L${a[2]} ${a[3]}`:""});
+ attrs("edge",{stroke:gap<=0?"#ffba67":"#62d3c0","stroke-dasharray":gap<=0?"3 1.6":"none"});
+}
+function pause(){
+ clearTimeout(timer);
+ playing=false;
+ $("slow").textContent="▷ 慢看过窗";
+}
+function outcome(record){
+ pause();
+ const f=record.frames[record.closest];
+ frame(f);
+ $("state").textContent=record.pass?"✓ 过窗":"× 判停";
+ $("state").classList.toggle("err",!record.pass);
+ if(record.pass){
+  $("read").innerHTML='最窄处保守估计 <b id="gap">'+f.gap.toFixed(2)+' mm</b>';
+ }else{
+  $("read").textContent="有风险，未确认撞框";
+ }
+ $("crossing").textContent=$("state").textContent+"。"+$("read").textContent;
+}
+$("slow").addEventListener("click",()=>{
+ const r=raw.runs[activate(level)];
+ if(playing) return outcome(r);
+ let ix=0;playing=true;
+ $("slow").textContent="Ⅱ 回到最窄处";
+ $("state").classList.remove("err");
+ function next(){
+  if(ix===r.frames.length) return outcome(r);
+  const f=r.frames[ix++];
+  frame(f);
+  $("read").textContent=`放慢 40 倍 · 第 ${ix} / ${r.frames.length} 步`;
+  $("state").textContent=f.gap>0?"穿窗中":"× 判停";
+  timer=setTimeout(next,80);
+ }
+ next();
+});
+const lines=[
+ ["球过了，几乎贴着左边。","只用起风前拍的照片，这球勉强过窗。按「看一眼」，试试能不能多留点空隙。"],
+ ["多看一眼，反倒判停。","球又挨着窗边。仿真一发现风险就停下了，没算球到底撞没撞。再试「看五眼」。"],
+ ["这一回，过了。","球仍贴着左边走，能留的空隙很小。再多看一眼试试。"],
+ ["窗边露出一条缝。","青拍重新估计了落点，也改了角度。回球离左边远了一点。"],
+ ["还是偏左。","这回空隙大了一些。再多给它一组画面，留意同一颗球会从哪边穿过去。"],
+ ["这次，球从右半边过去了。","青拍重算了落点，也转了拍面。最挤的地方，球和窗框之间还能放下大半颗球。"],
+ ["过窗时，离两侧都远了。","这一拍朝着窗口中间打。现在，限制这颗球的变成了窗的上沿。"],
+ ["这一球接近了窗的中线。","最挤的地方，球和上沿之间还差一点就能再放下一颗球。"],
+ ["青拍定好了这次挥拍。","这一球后来即便一直看，青拍也没有再改主意。试试「一直看」，留意下面的新场地。"],
+ ["给足画面，这一球没再变。","青拍临近触球就锁定了计划。片中这一球在第八眼就定了，其他球不一定。"]
+];
+function set(n){
+ level=Math.max(0,Math.min(9,Number(n)));
+ const tag=activate(level), record=raw.runs[tag];
+ $("label").textContent=level===9?"一直看":level?`再看 ${level} 眼`:"零眼";
+ $("level").value=level;
+ $("level").setAttribute("aria-valuetext",$("label").textContent);
+ switchers.forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.n===level)));
+ $("prev").disabled=level===0;
+ $("next").disabled=level===9;
+ outcome(record);
+ [$("title").textContent,$("story").textContent]=lines[level];
+ ["front","top"].forEach((id,i)=>{$(id).src=raw.images[record.stamp][i].src;});
+ const relative=record.stamp-raw.onset;
+ $("when").textContent=`风${relative<0?"前":"后"} ${Math.abs(relative)} ms`;
+ $("score").textContent=count(tag);
+ const diff=count(tag)-count("0");
+ $("gain").textContent=diff?`，比零眼多 ${diff} 盏`:"";
+ lit.forEach((light,i)=>light.classList.toggle("yes",raw.field[tag][i]==="1"));
+ const extra=`青拍在这一步把球的横向落点估在相对场地中心 ${(record.landing+116).toFixed(1)} 毫米处，目标侧倾角为 ${record.roll.toFixed(2)}°。`;
+ $("extra").textContent=extra+"这是控制器设的目标。两路相机原图只展示计算当前计划时收到的最后一组，估计球路还用到了前面的图。";
+}
+switchers.forEach(b=>b.addEventListener("click",()=>set(b.dataset.n)));
+$("next").addEventListener("click",()=>set(level+1));
+$("prev").addEventListener("click",()=>set(level-1));
+$("level").addEventListener("input",e=>set(e.target.value));
+function guessing(){
+ const {history,single,split,truth}=raw.guess;
+ const xy=p=>[p[0],-2*p[1]];
+ const place=p=>"translate("+xy(p).join(" ")+")";
+ history.forEach((p,i)=>{
+  const el=document.createElementNS("http://www.w3.org/2000/svg","circle");
+  const fresh=i>=history.length-5;
+  el.setAttribute("transform",place(p));
+  el.setAttribute("r",fresh?"3.35":"2.1");
+  el.setAttribute("fill",fresh?"#ffb055":"#9ebfba");
+  $("observed").append(el);
+ });
+ for(const [id,p] of [["circle",single],["diamond",split],["cross",truth[truth.length-1]]])
+  attrs(id,{transform:place(p)});
+ attrs("flight",{d:"M"+truth.map(p=>xy(p).join(" ")).join("L")});
+ function reveal(side){
+  const on=side!=="again";
+  $("again").disabled=!on;
+  ["up","down"].forEach(id=>attrs(id,{"aria-pressed":id===side}));
+  attrs("actual",{visibility:on?"visible":"hidden"});
+  $("answer").innerHTML=on?("<b>"+(side==="down"?"猜对了。":"这次更靠近下方。")+"</b>"+
+    "青色线是后来飞出的真实仿真轨迹，叉号是球心降到预定高度时的位置。上方的圆圈按同一个侧向速度往前推。下方的菱形允许球过窗后改变侧向速度。看那五个橙点，球已经几乎不再往图的上面偏了。"):"";
+  $("flightcaption").textContent=on?"仿真轨迹更接近下方的菱形。":"五眼后，球降到预定高度时会更接近左侧哪个记号？";
+ }
+ for(const id of ["up","down","again"])$(id).addEventListener("click",()=>reveal(id));
+}
+guessing();
+set(0);
+</script>
+</body>
+</html>

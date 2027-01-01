@@ -1,0 +1,158 @@
+{
+  "seed": 48773608669903,
+  "wind": "B",
+  "mode": "stress",
+  "original_pairs": 256,
+  "opposite": {
+    "seed": 48773608669903,
+    "flip": false,
+    "condition": "both",
+    "wind_ms": 494,
+    "hit_ms": 736,
+    "radial_mm": 18.30595193592962,
+    "clear_ms": 1038,
+    "bound_mm": 13.515009423548094,
+    "stop": null
+  },
+  "runs": {
+    "0": {
+      "extra": [],
+      "impact_ms": 734,
+      "radial_mm": 19.747,
+      "launch_mps": [
+        0.901617,
+        -0.104989,
+        1.994247
+      ],
+      "end_ms": 914,
+      "clear": false,
+      "lower_mm": null,
+      "sill_mm": 316.7977,
+      "z_mm": 329.3015
+    },
+    "1": {
+      "extra": [
+        "reach"
+      ],
+      "impact_ms": 732,
+      "radial_mm": 1.3529,
+      "launch_mps": [
+        0.911076,
+        -0.106826,
+        2.041638
+      ],
+      "end_ms": 948,
+      "clear": true,
+      "lower_mm": 11.01767,
+      "sill_mm": 308.7767,
+      "z_mm": 346.8063
+    },
+    "2": {
+      "extra": [
+        "lift"
+      ],
+      "impact_ms": 734,
+      "radial_mm": 19.9317,
+      "launch_mps": [
+        0.901408,
+        -0.105011,
+        1.993678
+      ],
+      "end_ms": 914,
+      "clear": false,
+      "lower_mm": null,
+      "sill_mm": 316.7977,
+      "z_mm": 329.1991
+    },
+    "3": {
+      "extra": [
+        "reach",
+        "lift"
+      ],
+      "impact_ms": 732,
+      "radial_mm": 1.3193,
+      "launch_mps": [
+        0.911289,
+        -0.106926,
+        2.042285
+      ],
+      "end_ms": 948,
+      "clear": true,
+      "lower_mm": 11.10855,
+      "sill_mm": 308.7767,
+      "z_mm": 346.9461
+    },
+    "4": {
+      "extra": [
+        "pitch"
+      ],
+      "impact_ms": 734,
+      "radial_mm": 20.2561,
+      "launch_mps": [
+        0.79066,
+        -0.105289,
+        2.036427
+      ],
+      "end_ms": 986,
+      "clear": true,
+      "lower_mm": 16.14642,
+      "sill_mm": 300.1689,
+      "z_mm": 331.6579
+    },
+    "5": {
+      "extra": [
+        "reach",
+        "pitch"
+      ],
+      "impact_ms": 732,
+      "radial_mm": 1.41,
+      "launch_mps": [
+        0.80047,
+        -0.107408,
+        2.087847
+      ],
+      "end_ms": 978,
+      "clear": true,
+      "lower_mm": 30.58263,
+      "sill_mm": 301.9392,
+      "z_mm": 351.7339
+    },
+    "6": {
+      "extra": [
+        "lift",
+        "pitch"
+      ],
+      "impact_ms": 734,
+      "radial_mm": 20.4273,
+      "launch_mps": [
+        0.790483,
+        -0.105316,
+        2.03591
+      ],
+      "end_ms": 986,
+      "clear": true,
+      "lower_mm": 16.0422,
+      "sill_mm": 300.1689,
+      "z_mm": 331.5276
+    },
+    "7": {
+      "extra": [
+        "reach",
+        "lift",
+        "pitch"
+      ],
+      "impact_ms": 732,
+      "radial_mm": 1.4379,
+      "launch_mps": [
+        0.800658,
+        -0.107507,
+        2.08847
+      ],
+      "end_ms": 978,
+      "clear": true,
+      "lower_mm": 30.6951,
+      "sill_mm": 301.9392,
+      "z_mm": 351.8873
+    }
+  }
+}

@@ -1,0 +1,1088 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <title>过了窗，还剩几毫米？ · Robot Shift</title>
+    <style>
+      :root {
+        --ink: #102b33;
+        --muted: #53686b;
+        --paper: #f7f6f2;
+        --line: #c5cfcc;
+        --navy: #0a202c;
+        --teal: #087761;
+        --gold: #ad5309;
+        --lost: #7b888b;
+        --mint: #76f1c3;
+        --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        margin: 0;
+        font:
+          16px/1.6 "Noto Sans SC",
+          "PingFang SC",
+          "Microsoft YaHei",
+          system-ui,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      button,
+      a,
+      input {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      a {
+        text-underline-offset: 0.24em;
+        text-decoration-thickness: 1px;
+      }
+      a:hover {
+        color: var(--teal);
+      }
+      button {
+        background: none;
+        border: 0;
+        padding: 0;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      summary:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #1594d7;
+        outline-offset: 4px;
+      }
+      main {
+        width: min(92%, 1110px);
+        margin: auto;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure {
+        margin: 0;
+      }
+      .flex {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+        padding: 18px 0;
+        font-size: 14px;
+      }
+      .brand {
+        font: 700 16px var(--mono);
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .brand:before {
+        content: "";
+        display: block;
+        width: 18px;
+        height: 22px;
+        border: 3px solid var(--teal);
+        transform: skewY(-12deg);
+        background: radial-gradient(circle at 50%, #ed7734 4px, transparent 5px);
+      }
+      nav {
+        display: flex;
+        gap: 20px;
+      }
+      .title {
+        margin: 26px 0 17px;
+      }
+      h1 {
+        font-size: clamp(27px, 3.6vw, 46px);
+        letter-spacing: -0.04em;
+        line-height: 1.35;
+      }
+      .sub {
+        font-size: 15px;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+      #goals {
+        display: flex;
+        border: 1px solid var(--line);
+        border-radius: 32px;
+        padding: 4px;
+        align-self: center;
+      }
+      #goals button {
+        min-width: 78px;
+        height: 39px;
+        line-height: 1;
+        border-radius: 24px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      #goals button:hover {
+        background: #e2e8e6;
+      }
+      #goals button[aria-pressed="true"] {
+        background: var(--ink);
+        color: white;
+      }
+      .chart {
+        background: var(--navy);
+        color: white;
+        border-radius: 18px;
+        padding: 21px 28px 15px;
+        display: grid;
+        grid-template-columns: minmax(185px, 1fr) 3fr;
+        gap: 30px;
+        align-items: center;
+      }
+      .reading {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .reading label {
+        font-size: 15px;
+        color: #d6e2e5;
+      }
+      #value {
+        font: 600 58px/1 var(--mono);
+        letter-spacing: -0.06em;
+        color: var(--mint);
+      }
+      #value small {
+        font-size: 23px;
+        letter-spacing: -0.04em;
+        margin-left: 8px;
+      }
+      #presets {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      #presets button {
+        border: 1px solid #49636a;
+        color: #edf5f5;
+        min-width: 38px;
+        padding: 5px 9px;
+        font: 600 13px/1.65 var(--mono);
+        border-radius: 8px;
+      }
+      #presets button[aria-pressed="true"],
+      #presets button:hover {
+        border-color: var(--mint);
+        color: var(--mint);
+        background: #164340;
+      }
+      .axis {
+        height: 108px;
+        position: relative;
+        margin: 11px 11px 42px 40px;
+        touch-action: pan-y;
+        cursor: crosshair;
+      }
+      .axis svg {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        overflow: visible;
+      }
+      .tick,
+      .height {
+        color: #adc1c8;
+        position: absolute;
+        font: 12px/1 var(--mono);
+        pointer-events: none;
+      }
+      .height {
+        right: calc(100% + 13px);
+        transform: translateY(-50%);
+      }
+      .tick {
+        top: calc(100% + 24px);
+        transform: translateX(-50%);
+      }
+      #limit {
+        accent-color: var(--mint);
+        position: absolute;
+        top: 100%;
+        left: -10px;
+        width: calc(100% + 20px);
+        height: 32px;
+        transform: translateY(-28%);
+        margin: 0;
+        cursor: ew-resize;
+        touch-action: none;
+      }
+      #guide {
+        position: absolute;
+        width: 1px;
+        background: #e5eef3;
+        top: -4px;
+        bottom: 0;
+      }
+      .mark {
+        width: 13px;
+        height: 13px;
+        position: absolute;
+        border: 2px solid var(--navy);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        background: var(--color);
+      }
+      .key {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        font-size: 13px;
+      }
+      .label {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        white-space: nowrap;
+      }
+      .swatch {
+        width: 25px;
+        flex: none;
+        border-top: 3px var(--style) var(--color);
+      }
+      .lede {
+        font-size: 14px;
+        color: var(--muted);
+        margin: 16px 0 11px;
+        gap: 8px;
+      }
+      .legend {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        flex-wrap: wrap;
+        font-size: 13px;
+      }
+      .legend span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .legend i,
+      .point:before {
+        display: block;
+        content: "";
+        width: 13px;
+        height: 13px;
+      }
+      .good:before,
+      .legend .good {
+        background: var(--teal);
+        border-radius: 50%;
+      }
+      .thin:before,
+      .legend .thin {
+        border-radius: 50%;
+        border: 2px solid var(--gold);
+        box-sizing: border-box;
+      }
+      .fail:before,
+      .legend .fail {
+        border-radius: 2px;
+        background:
+          linear-gradient(45deg, transparent 41%, var(--lost) 42%, var(--lost) 57%, transparent 58%),
+          linear-gradient(-45deg, transparent 41%, var(--lost) 42%, var(--lost) 57%, transparent 58%);
+      }
+      #cards {
+        display: grid;
+        grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+        gap: 16px;
+        align-items: start;
+      }
+      #cards.single {
+        grid-template-columns: minmax(0, 620px);
+        justify-content: center;
+      }
+      .card {
+        background: white;
+        border: 1px solid #d5ddda;
+        border-radius: 16px;
+        padding: 20px 24px 17px;
+      }
+      .card h2 {
+        font-size: 19px;
+        line-height: 1.28;
+      }
+      .stat {
+        font: 700 39px/1.26 var(--mono);
+        letter-spacing: -0.075em;
+      }
+      .stat small {
+        font-size: 19px;
+        color: var(--muted);
+        letter-spacing: -0.04em;
+        font-weight: 500;
+      }
+      .pct {
+        font: 600 17px var(--mono);
+        color: var(--teal);
+        white-space: nowrap;
+      }
+      .group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .scoreline {
+        display: flex;
+        gap: 10px;
+        align-items: baseline;
+        justify-content: flex-end;
+      }
+      .counts {
+        margin: 9px 0 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #dde3e0;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 14px;
+      }
+      .counts b {
+        margin-left: 4px;
+        font: 600 15px var(--mono);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(16, minmax(0, 1fr));
+        width: 100%;
+        max-width: 473px;
+        margin: auto;
+      }
+      .point {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 1;
+        width: 100%;
+        border-radius: 5px;
+        position: relative;
+      }
+      .point:before {
+        width: 58%;
+        height: 58%;
+        max-width: 17px;
+        max-height: 17px;
+      }
+      .point:hover {
+        background: #e4edeb;
+      }
+      .point[aria-pressed="true"] {
+        outline: 2px solid #102b33;
+        outline-offset: -1px;
+      }
+      .point:focus-visible {
+        outline: 2px solid #1688ca;
+        outline-offset: 0;
+        z-index: 1;
+      }
+      .select {
+        margin: 15px 0 9px;
+        padding-top: 12px;
+        border-top: 1px solid #dde3e0;
+        font-size: 13px;
+        gap: 5px;
+      }
+      .select .tools {
+        display: flex;
+        gap: 8px;
+      }
+      .tools button {
+        line-height: 1.6;
+        padding: 4px 10px;
+        font-size: 13px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+      }
+      .tools button:hover {
+        background: #eef4f2;
+        border-color: var(--ink);
+      }
+      .tools button:disabled {
+        opacity: 0.46;
+        cursor: default;
+      }
+      .index {
+        font: 600 15px var(--mono);
+        white-space: nowrap;
+      }
+      .inspect {
+        font-size: 14px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+        margin-bottom: 6px;
+      }
+      .wind {
+        border-radius: 9px;
+        background: #eff4f2;
+        padding: 9px 12px;
+      }
+      .wind span {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .wind b {
+        font: 600 17px/1.7 var(--mono);
+        white-space: nowrap;
+      }
+      .wind.exc {
+        background: #fff2df;
+        color: #8a4600;
+      }
+      .wind.stop {
+        background: #f1f1f1;
+        color: #524f51;
+      }
+      .wind.stop b {
+        font-weight: 600;
+        line-height: 1.9;
+        font-family: inherit;
+        font-size: 14px;
+      }
+      details {
+        margin-top: 10px;
+        font-size: 13px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--teal);
+        font-weight: 600;
+      }
+      code {
+        font-family: var(--mono);
+        overflow-wrap: anywhere;
+      }
+      .cmd {
+        padding: 12px;
+        background: #f1f4f4;
+        margin: 9px 0 6px;
+        border-radius: 8px;
+        user-select: all;
+        white-space: pre-wrap;
+      }
+      .copy {
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        color: var(--teal);
+      }
+      .notes {
+        margin: 24px 0 28px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .notes b {
+        display: block;
+        font-size: 15px;
+        color: var(--ink);
+        margin-bottom: 3px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 13px;
+        padding: 18px 0 32px;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      @media (max-width: 1060px) {
+        #cards:not(.single) {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .chart {
+          grid-template-columns: 185px 1fr;
+          gap: 16px;
+        }
+        .card {
+          padding: 18px;
+        }
+        .scoreline {
+          gap: 8px;
+        }
+      }
+      @media (max-width: 760px) {
+        h1 {
+          font-size: 32px;
+        }
+        .title {
+          margin: 18px 0 15px;
+          gap: 13px;
+        }
+        .sub {
+          font-size: 14px;
+        }
+        .chart {
+          grid-template-columns: 1fr;
+          gap: 16px;
+          padding: 17px 19px 13px;
+        }
+        .reading {
+          display: grid;
+          grid-template-columns: auto 1fr;
+          align-items: center;
+          gap: 4px 15px;
+        }
+        .reading label {
+          grid-column: 1/3;
+          font-size: 13px;
+        }
+        #presets {
+          justify-content: flex-end;
+        }
+        #value {
+          font-size: 40px;
+        }
+        #value small {
+          font-size: 17px;
+        }
+        #presets button {
+          min-width: 33px;
+          padding: 5px;
+        }
+        .axis {
+          height: 93px;
+        }
+        .card {
+          padding: 15px;
+        }
+        .notes,
+        #cards:not(.single) {
+          grid-template-columns: 1fr;
+        }
+        .notes {
+          gap: 15px;
+        }
+        .key {
+          justify-content: space-between;
+        }
+        .point:before {
+          width: 60%;
+          height: 60%;
+        }
+        .stats {
+          flex-wrap: nowrap;
+        }
+        .stat {
+          font-size: 34px;
+        }
+        .select {
+          font-size: 12px;
+        }
+        .legend {
+          gap: 12px;
+        }
+      }
+      @media (max-width: 440px) {
+        header {
+          padding: 14px 0;
+        }
+        nav {
+          gap: 12px;
+          font-size: 13px;
+        }
+        .brand {
+          font-size: 14px;
+        }
+        h1 {
+          font-size: 29px;
+        }
+        .title {
+          gap: 11px;
+        }
+        .sub {
+          font-size: 13px;
+        }
+        #goals {
+          width: 100%;
+        }
+        #goals button {
+          min-width: 0;
+          flex: 1;
+          height: 33px;
+        }
+        .chart {
+          padding: 15px 14px 11px;
+        }
+        .axis {
+          height: 82px;
+          margin-left: 37px;
+        }
+        #value {
+          font-size: 33px;
+        }
+        .key {
+          font-size: 12px;
+          gap: 4px 10px;
+        }
+        .swatch {
+          width: 18px;
+        }
+        .reading {
+          gap: 6px 0;
+        }
+        #presets {
+          gap: 4px;
+        }
+        #presets button {
+          min-width: 30px;
+        }
+        .stat {
+          font-size: 30px;
+        }
+        .pct {
+          font-size: 14px;
+        }
+        .card h2 {
+          font-size: 17px;
+        }
+        .card {
+          padding: 14px 12px 13px;
+        }
+        .tools button {
+          padding: 6px;
+        }
+        .counts {
+          gap: 6px;
+          font-size: 13px;
+        }
+        .wind {
+          padding: 8px;
+        }
+        .wind b {
+          font-size: 15px;
+        }
+        .wind span {
+          font-size: 12px;
+        }
+        .point:before {
+          width: 55%;
+          height: 55%;
+        }
+        .lede {
+          margin-top: 13px;
+        }
+      }
+      @media (max-width: 350px) {
+        .key {
+          gap: 3px;
+        }
+        #value {
+          font-size: 27px;
+        }
+        #value small {
+          font-size: 14px;
+          margin-left: 3px;
+        }
+        .stats {
+          gap: 4px;
+        }
+        .stat small {
+          font-size: 15px;
+        }
+        .tools {
+          gap: 4px;
+        }
+        .wind {
+          padding: 6px;
+        }
+        .counts b {
+          margin-left: 2px;
+          font-size: 13px;
+        }
+      }
+      /* section style */
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="flex">
+        <div class="brand">ROBOT SHIFT</div>
+        <nav><a href="../media/window-rally.html">分屏回放 ↗</a><a href="../docs/endurance.md">长局记录</a></nav>
+      </header>
+      <section class="flex title">
+        <div>
+          <h1>过了窗，还剩几毫米？</h1>
+          <p class="sub">同一布局打两局，风向相反。拖动滑块，看有多少对每一次都能留足余量。</p>
+        </div>
+        <div id="goals" role="group" aria-label="连续回击目标">
+          <button data-goal="8">8 次</button><button data-goal="24">24 次</button
+          ><button data-goal="64">64 次</button>
+        </div>
+      </section>
+      <section class="chart" aria-label="各组双向通过率随余量要求变化">
+        <div class="reading">
+          <label for="limit">每次过窗至少留出</label>
+          <output id="value" for="limit"></output>
+          <div id="presets" role="group" aria-label="穿窗余量，单位为毫米">
+            <button data-mm="0">0</button><button data-mm="2">2</button><button data-mm="5">5</button
+            ><button data-mm="10">10</button><button data-mm="20">20</button>
+          </div>
+        </div>
+        <figure>
+          <div class="axis">
+            <span class="height" style="top: 0%">100%</span><span class="height" style="top: 50%">50%</span
+            ><span class="height" style="top: 100%">0%</span>
+            <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+              <path
+                d="M0 0H1000 M0 50H1000 M0 100H1000 M250 0V100 M500 0V100 M750 0V100"
+                stroke="#294451"
+                fill="none"
+                vector-effect="non-scaling-stroke"
+              />
+              <g id="paths"></g>
+            </svg>
+            <div id="guide" aria-hidden="true"></div>
+            <div id="marks" aria-hidden="true"></div>
+            <input type="range" min="0" max="20" step="0.5" value="5" id="limit" />
+            <span class="tick" style="left: 0%">0</span><span class="tick" style="left: 25%">5</span
+            ><span class="tick" style="left: 50%">10</span><span class="tick" style="left: 75%">15</span
+            ><span class="tick" style="left: 100%">20</span>
+          </div>
+          <figcaption class="key"></figcaption>
+        </figure>
+      </section>
+      <div class="flex lede">
+        <p>一格一对，按抽样顺序排列。点选任意一格查看两局。</p>
+        <div class="legend">
+          <span><i class="good"></i>达到要求</span><span><i class="thin"></i>过关但余量不足</span
+          ><span><i class="fail"></i>原局未过</span>
+        </div>
+      </div>
+      <p id="announce" class="sr" aria-live="polite"></p>
+      <div id="cards"></div>
+      <aside class="notes">
+        <p><b>怎样读这张图</b><span id="subset"></span></p>
+        <p>
+          <b>这是对已有记录的事后分析</b>取两局里更小的球面到窗边间隙下界，按归档的 0.001 mm 精度比较。调到
+          0 mm 即为原成绩。没有改变窗口、重新仿真或测量实体机械臂。
+        </p>
+      </aside>
+      <footer class="flex">
+        <span>Robot Shift　/　双拍穿窗</span>
+        <nav>
+          <a href="../results/rally/trials.jsonl">首轮逐局记录</a
+          ><a href="../results/endurance/trials.jsonl">长局逐局记录</a
+          ><a href="../rally/run.py">间隙算法</a>
+        </nav>
+      </footer>
+    </main>
+    <dialog id="section" aria-labelledby="section-title">
+      <div class="flex top">
+        <div>
+          <p id="who"></p>
+          <h2 id="section-title">穿窗剖面</h2>
+        </div>
+        <button class="close" aria-label="关闭剖面" autofocus>×</button>
+      </div>
+      <div class="inner">
+        <div class="board">
+          <div class="model">
+            <svg
+              id="screen"
+              viewBox="-100 -100 200 200"
+              role="img"
+              aria-label="从窗框正面观察球在最小间隙时的截面和运动范围"
+            ></svg>
+            <div id="dimensions"></div>
+          </div>
+          <div class="meter">
+            <div class="flip-picker" role="group" aria-label="风向">
+              <button data-wind="0">A 局</button><button data-wind="1">B 局</button>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <p id="index"></p>
+              <div id="um"></div>
+              <p id="edge"></p>
+              <p id="ms"></p>
+            </div>
+            <p id="result"></p>
+          </div>
+        </div>
+        <div class="track">
+          <div class="flex tracktop"><b>每次穿窗的余量下界</b><span id="target"></span></div>
+          <div class="bars">
+            <svg id="attempts" viewBox="0 0 640 104" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <input id="step" type="range" aria-label="第几次穿窗尝试" min="1" step="1" />
+          </div>
+          <div class="flex controls">
+            <button id="prev">← 上一次</button><button id="minimum">最小余量</button
+            ><button id="next">下一次 →</button>
+          </div>
+        </div>
+        <p class="footnote">
+          橙圆表示这 2
+          毫秒内球穿过窗框的最大截面。白色虚线框计入球和窗口的移动上界，橙色虚线对应所选门槛。余量是保守下界，原始值不大于零即判负。横轴向右为
+          +Y，竖轴向上为 +Z。
+        </p>
+      </div>
+    </dialog>
+    <script>
+      "use strict";
+      const source = __TRIALS__;
+      const names = {
+        standard: ["常规", "#a3b9ff", "solid", ""],
+        stress: ["压力", "#76f1c3", "solid", ""],
+        shift: ["变频", "#ffbb6b", "dashed", "7 4"],
+      };
+      const notes = {
+        8: "首轮常规、压力和变频各 256 对。这里只看持续读图的参考策略。变频组还叠加了更强的相机干扰，不能把差距全归于频率变化。",
+        24: "首轮只把压力组的前 128 对延长到 24 次。这些布局也出现在 8 次页中。对数不能跨页累加。",
+        64: "压力组和变频组各另抽 128 对，两局都连续打满 64 次才算通过。变频组还增加了相机噪声、延迟和图像丢球概率。它与 8 次、24 次页的布局不同。",
+      };
+      const $ = (s, el = document) => el.querySelector(s);
+      const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+      const limit = $("#limit"),
+        cards = $("#cards");
+      let goal, groups;
+      const fmt = (u) => (u / 1000).toFixed(3);
+      function desc(record) {
+        const [n, um, reason] = record;
+        if (reason === "pass") return fmt(um) + " mm";
+        return (reason === "window" ? "未过窗" : "擦拍边") + " · " + n + " 次";
+      }
+      function curve(group) {
+        const values = group.list
+          .filter((v) => v.um !== null)
+          .map((v) => v.um)
+          .sort((a, b) => a - b);
+        let wins = values.length;
+        const y = () => 100 * (1 - wins / group.list.length);
+        let d = "M0 " + y();
+        for (const um of values) {
+          if (um >= 20000) break;
+          wins--;
+          d += " H" + um / 20 + " V" + y();
+        }
+        return d + " H1000";
+      }
+      function inspect(g, i, focus = false) {
+        const { list, el, mode, points } = g,
+          item = list[i];
+        if (g.i !== undefined) {
+          points[g.i].tabIndex = -1;
+          points[g.i].setAttribute("aria-pressed", "false");
+        }
+        g.i = i;
+        points[i].tabIndex = 0;
+        points[i].setAttribute("aria-pressed", "true");
+        if (focus) points[i].focus();
+        $(".index", el).textContent = "#" + String(i + 1).padStart(3, "0");
+        $(".inspect", el).innerHTML = [item.a, item.b]
+          .map((r, j) => {
+            const done = r[2] === "pass";
+            const cls = !done ? "stop" : r[1] < +limit.value * 1000 ? "exc" : "";
+            return `<div class="wind ${cls}"><span>${"AB"[j]} 局 · ${done ? "最小余量下界" : "中断前回击"}</span><b>${desc(r)}</b></div>`;
+          })
+          .join("");
+        $("summary", el).textContent = "复现第 " + (i + 1) + " 对 · " + item.seed;
+        $(".cmd", el).textContent =
+          "python -m rally.replay " + item.seed + " --mode " + mode + " --goal " + goal;
+        $(".copy", el).textContent = "复制命令";
+      }
+      function card(g) {
+        const { mode, list } = g,
+          [name] = names[mode];
+        const el = (g.el = document.createElement("section"));
+        el.dataset.group = mode;
+        el.className = "card";
+        el.innerHTML = `
+ <div class="flex stats">
+ <div class="group"><h2>${name}组</h2></div>
+ <div class="scoreline"><div class="stat"></div><span class="pct"></span></div>
+ </div>
+ <div class="counts"></div>
+ <div class="grid" role="group" aria-label="${name}组全部布局，方向键移动，首尾键跳转"></div>
+ <div class="flex select">
+ <span class="index"></span>
+ <div class="tools">
+ <button type="button" class="near">最小余量</button>
+ <button type="button" class="first">首个失误</button>
+ </div>
+ </div>
+ <div class="inspect" aria-live="polite"></div>
+<button class="section-launch" type="button">逐球看穿窗剖面 <span aria-hidden="true">↗</span></button>
+ <details>
+ <summary></summary>
+ <div class="cmd" style="font-family:var(--mono)"></div>
+ <button class="copy" type="button">复制命令</button>
+ <span>在 robot-shift 目录运行。回放会写入 work 目录。</span>
+ </details>`;
+        $(".section-launch", el).addEventListener("click", () => openSection(g));
+        const grid = $(".grid", el);
+        g.points = list.map(({ seed, a, b }, i) => {
+          const p = document.createElement("button");
+          p.tabIndex = -1;
+          p.setAttribute("aria-pressed", "false");
+          p.title = `第 ${i + 1} 对　A 局 ${desc(a)}　B 局 ${desc(b)}`;
+          p.addEventListener("click", () => inspect(g, i));
+          p.addEventListener("keydown", (event) => {
+            let next = {
+              ArrowLeft: i - 1,
+              ArrowRight: i + 1,
+              ArrowUp: i - 16,
+              ArrowDown: i + 16,
+              Home: 0,
+              End: list.length - 1,
+            }[event.key];
+            if (next === undefined) return;
+            event.preventDefault();
+            inspect(g, Math.min(list.length - 1, Math.max(0, next)), true);
+          });
+          grid.append(p);
+          return p;
+        });
+        const near = list.reduce(
+          (best, row, i) => (row.um !== null && (best < 0 || row.um < list[best].um) ? i : best),
+          -1,
+        );
+        const fail = list.findIndex((x) => x.um === null);
+        $(".near", el).addEventListener("click", () => inspect(g, near, true));
+        $(".first", el).disabled = fail < 0;
+        $(".first", el).addEventListener("click", () => inspect(g, fail, true));
+        $(".copy", el).addEventListener("click", async (e) => {
+          const button = e.currentTarget,
+            code = $(".cmd", el),
+            text = code.textContent;
+          try {
+            await navigator.clipboard.writeText(text);
+            if (code.textContent === text) button.textContent = "已复制";
+          } catch {
+            const range = document.createRange();
+            range.selectNodeContents(code);
+            const s = window.getSelection();
+            s.removeAllRanges();
+            s.addRange(range);
+            button.textContent = "已选中，请手动复制";
+          }
+        });
+        cards.append(el);
+        inspect(g, near);
+      }
+      function update() {
+        const mm = +limit.value;
+        $("#value").innerHTML = mm + "<small>mm</small>";
+        limit.setAttribute("aria-valuetext", mm + " 毫米");
+        for (const b of $$("#presets button")) b.setAttribute("aria-pressed", +b.dataset.mm === mm);
+        $("#guide").style.left = mm * 5 + "%";
+        const marks = [],
+          labels = [],
+          ann = [];
+        for (const g of groups) {
+          const { mode, list, el, points } = g;
+          const [name, color, style] = names[mode];
+          const counts = { good: 0, thin: 0, fail: 0 };
+          list.forEach(({ um }, i) => {
+            const state = um === null ? "fail" : um < mm * 1000 ? "thin" : "good";
+            counts[state]++;
+            points[i].className = "point " + state;
+            points[i].setAttribute(
+              "aria-label",
+              points[i].title +
+                "，" +
+                { fail: "原局未过", thin: "过关但余量不足", good: "达到要求" }[state],
+            );
+          });
+          const { good, thin, fail } = counts;
+          const pct = (good / list.length) * 100;
+          $(".stat", el).innerHTML = `${good}<small> / ${list.length} 对</small>`;
+          $(".pct", el).textContent = pct.toFixed(1) + "%";
+          $(".counts", el).innerHTML =
+            `<span>原通过<b>${good + thin}</b></span><span style="color:var(--gold)">余量不足<b>${thin}</b></span><span>原未过<b>${fail}</b></span>`;
+          for (const [j, r] of [list[g.i].a, list[g.i].b].entries()) {
+            $$(".wind", el)[j].classList.toggle("exc", r[2] === "pass" && r[1] < mm * 1000);
+          }
+          marks.push(
+            `<span class="mark" style="--color:${color};left:${5 * mm}%;top:${100 - pct}%"></span>`,
+          );
+          labels.push(
+            `<span class="label"><i class="swatch" style="--color:${color};--style:${style}"></i>${name} ${pct.toFixed(1)}%</span>`,
+          );
+          ann.push(name + "组 " + good + " / " + list.length + " 对");
+        }
+        $("#marks").innerHTML = marks.join("");
+        $(".key").innerHTML = labels.join("");
+        $("#announce").textContent = "连续 " + goal + " 次，每次至少 " + mm + " 毫米，" + ann.join("，");
+      }
+      function setGoal(n) {
+        goal = n;
+        for (const button of $$("#goals button"))
+          button.setAttribute("aria-pressed", +button.dataset.goal === n);
+        $("#subset").textContent = notes[n];
+        groups = Object.entries(source[n]).map(([mode, data]) => ({
+          mode,
+          list: data.map(([seed, a, b]) => ({
+            seed,
+            a,
+            b,
+            um: a[0] === n && b[0] === n ? Math.min(a[1], b[1]) : null,
+          })),
+        }));
+        $("#paths").innerHTML = groups
+          .map((g) => {
+            const [, color, , dash] = names[g.mode];
+            return `<path d="${curve(g)}" fill="none" stroke="${color}" stroke-width="2.25" stroke-dasharray="${dash || "none"}" vector-effect="non-scaling-stroke"/>`;
+          })
+          .join("");
+        cards.style.setProperty("--n", groups.length);
+        cards.classList.toggle("single", groups.length === 1);
+        cards.replaceChildren();
+        for (const g of groups) card(g);
+        update();
+      }
+      for (const b of $$("#goals button")) b.addEventListener("click", () => setGoal(+b.dataset.goal));
+      for (const b of $$("#presets button"))
+        b.addEventListener("click", () => {
+          limit.value = b.dataset.mm;
+          update();
+        });
+      limit.addEventListener("input", update);
+      const axis = $(".axis");
+      function change(e) {
+        const rect = axis.getBoundingClientRect();
+        limit.value = Math.round((40 * (e.clientX - rect.left)) / rect.width) / 2;
+        update();
+      }
+      axis.addEventListener("pointerdown", (e) => {
+        if (e.target === limit || e.button !== 0) return;
+        axis.setPointerCapture(e.pointerId);
+        change(e);
+      });
+      axis.addEventListener("pointermove", (e) => {
+        if (axis.hasPointerCapture(e.pointerId)) change(e);
+      });
+      /* section script */
+      setGoal(64);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,132 @@
+{
+  "layouts": 256,
+  "episodes": 5632,
+  "five_vs_zero": {
+    "both": 30,
+    "new_only": 195,
+    "zero_only": 0,
+    "neither": 31,
+    "difference": 0.76171875
+  },
+  "one_vs_zero": {
+    "both": 28,
+    "new_only": 3,
+    "zero_only": 2,
+    "neither": 223,
+    "difference": 0.00390625
+  },
+  "metrics": {
+    "full": {
+      "paired_hit": 256,
+      "paired_clear": 256,
+      "paired_clear_5mm": 255,
+      "cleared_episodes": 512
+    },
+    "tape": {
+      "paired_hit": 213,
+      "paired_clear": 0,
+      "paired_clear_5mm": 0,
+      "cleared_episodes": 1
+    },
+    "0": {
+      "paired_hit": 256,
+      "paired_clear": 30,
+      "paired_clear_5mm": 10,
+      "cleared_episodes": 168
+    },
+    "1": {
+      "paired_hit": 256,
+      "paired_clear": 31,
+      "paired_clear_5mm": 9,
+      "cleared_episodes": 174
+    },
+    "2": {
+      "paired_hit": 256,
+      "paired_clear": 39,
+      "paired_clear_5mm": 15,
+      "cleared_episodes": 198
+    },
+    "3": {
+      "paired_hit": 256,
+      "paired_clear": 56,
+      "paired_clear_5mm": 25,
+      "cleared_episodes": 241
+    },
+    "4": {
+      "paired_hit": 256,
+      "paired_clear": 87,
+      "paired_clear_5mm": 47,
+      "cleared_episodes": 307
+    },
+    "5": {
+      "paired_hit": 256,
+      "paired_clear": 225,
+      "paired_clear_5mm": 208,
+      "cleared_episodes": 478
+    },
+    "6": {
+      "paired_hit": 256,
+      "paired_clear": 249,
+      "paired_clear_5mm": 245,
+      "cleared_episodes": 505
+    },
+    "7": {
+      "paired_hit": 256,
+      "paired_clear": 252,
+      "paired_clear_5mm": 249,
+      "cleared_episodes": 508
+    },
+    "8": {
+      "paired_hit": 256,
+      "paired_clear": 255,
+      "paired_clear_5mm": 253,
+      "cleared_episodes": 511
+    }
+  },
+  "single_episodes_zero_not_one": [
+    [
+      61949457318400,
+      true
+    ],
+    [
+      32798368844255,
+      false
+    ],
+    [
+      55271195698208,
+      false
+    ],
+    [
+      58825295911469,
+      true
+    ],
+    [
+      22723901413571,
+      true
+    ],
+    [
+      29409862786669,
+      true
+    ],
+    [
+      48529187064900,
+      false
+    ],
+    [
+      29464159853299,
+      false
+    ],
+    [
+      1996821565874,
+      false
+    ]
+  ],
+  "stop_counts_before_clear": {
+    "window": 1954,
+    "rim": 75
+  },
+  "sha256": {
+    "plan": "b9b7f08a912dce2e41693c29e6cdba29ce4e76a0eeb8886a9a0216d38af4f07a",
+    "trials": "8fb16bbd35730ca6f5022d9f3d27e7b2614f41e199560d3093dcf6f5a6de1efd"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "plan_sha256": "82f40047d7fe630a14fa36121526192f02d2086c348b55b5d35507619ff4ab11",
+  "trials_sha256": "fb59ba7830115f70298cc7c60ed87feed8c7f379a134029b07e4d993987b2987",
+  "total": 4096,
+  "groups": [
+    {
+      "set": "edge",
+      "pairs": 512,
+      "adaptive": {
+        "both": 488,
+        "passed": 1000,
+        "wilson95": [
+          0.931201,
+          0.968301
+        ],
+        "failures": {
+          "end_stop": 24
+        },
+        "median_success_recovery_s": 1.52,
+        "max_tilt_deg": 8.886
+      },
+      "extra": {
+        "both": 492,
+        "passed": 997,
+        "wilson95": [
+          0.940437,
+          0.974573
+        ],
+        "failures": {
+          "end_stop": 14,
+          "early_drift": 13
+        },
+        "median_success_recovery_s": 1.52,
+        "max_tilt_deg": 8.919
+      },
+      "delta": {
+        "gained": 14,
+        "lost": 10
+      }
+    },
+    {
+      "set": "shift_edge",
+      "pairs": 512,
+      "adaptive": {
+        "both": 261,
+        "passed": 772,
+        "wilson95": [
+          0.466553,
+          0.552833
+        ],
+        "failures": {
+          "end_stop": 250,
+          "early_drift": 2
+        },
+        "median_success_recovery_s": 1.52,
+        "max_tilt_deg": 8.893
+      },
+      "extra": {
+        "both": 298,
+        "passed": 801,
+        "wilson95": [
+          0.538853,
+          0.623988
+        ],
+        "failures": {
+          "end_stop": 213,
+          "early_drift": 10
+        },
+        "median_success_recovery_s": 1.52,
+        "max_tilt_deg": 8.916
+      },
+      "delta": {
+        "gained": 62,
+        "lost": 25
+      }
+    }
+  ]
+}

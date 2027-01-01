@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#061822" />
+    <title>第 38 次穿窗 · Robot Shift</title>
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <b><i></i> ROBOT SHIFT <span> / 04</span></b>
+      <nav>
+        <a href="../media/robot-shift.mp4">88 秒正片 ↗</a><a href="../media/follow.html">四种策略 ↗</a>
+      </nav>
+    </header>
+    <main>
+      <figure>
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster="../media/point38.jpg"
+          src="../media/point38.mp4"
+          aria-label="第 38 次穿窗，34 秒竖屏版"
+        ></video>
+        <figcaption>
+          <a href="../media/point38.mp4">MP4 ↗</a><span>1080 × 1920　/　00:34</span
+          ><a href="../media/point38.en.srt">EN · SRT ↗</a>
+        </figcaption>
+      </figure>
+      <article>
+        <section class="opening">
+          <span class="kicker">双拍穿窗　/　变频组第 5 对 · A 局</span>
+          <h1>第 38 次穿窗</h1>
+          <p>
+            同一阵风，两种策略看到相同的正面和俯视画面。接球前，其中一种用刚收到的图像重算拍面侧倾。两条球路从此分开。
+          </p>
+          <div id="jumpers">
+            <button data-at="0"><span>00:00</span>窗边</button>
+            <button data-at="5.3"><span>00:05</span>指令</button>
+            <button data-at="14.2"><span>00:14</span>慢放</button>
+            <button data-at="23.5"><span>00:23</span>对照</button>
+            <button data-at="29"><span>00:29</span>复测</button>
+          </div>
+          <a id="linked" href="../media/late-roll.html#clip=3&t=16.484"
+            ><span id="moment">看原策略在哪一球停下</span><b>↗</b></a
+          >
+        </section>
+        <section class="map" id="map" aria-label="独立复测的逐对结果">
+          <div class="topline">
+            <h2>再换 <span id="size"></span> 对</h2>
+            <a href="../docs/holdout.md">复测记录 ↗</a>
+          </div>
+          <p>
+            这轮只用合并策略，代码保持不变。每格代表一个没见过的布局，两种风向都打满 64
+            次才过。点格子查看原始读数。
+          </p>
+          <div class="stats">
+            <div><b id="total"></b><span> 对通过</span></div>
+            <div><b id="percent"></b><span id="interval"></span></div>
+          </div>
+          <div id="matrix" tabindex="0" role="group" aria-label="逐对结果。用方向键选择布局。"></div>
+          <div id="legend">
+            <button data-kind="2">≥ 5 mm　<b></b></button>
+            <button data-kind="1">通过但有球 &lt; 5 mm　<b></b></button>
+            <button data-kind="0">失败　<b></b></button>
+          </div>
+          <div id="stops" role="group" aria-label="按首次失误的回合轮看布局" hidden>
+            <span>失误在哪一球？</span>
+          </div>
+          <div class="pick">
+            <div class="choose">
+              <button id="prev" aria-label="上一个布局">‹</button
+              ><select id="pair" aria-label="复测编号"></select
+              ><button id="next" aria-label="下一个布局">›</button>
+            </div>
+            <span id="number"></span>
+          </div>
+          <div class="read">
+            <div class="row titles">
+              <span>风向</span><span>回击</span><span>最低余量</span><span>终局时间</span>
+            </div>
+            <div id="a" class="row"></div>
+            <div id="b" class="row"></div>
+            <div class="profile">
+              <b id="label"></b
+              ><input id="scrub" type="range" min="1" max="64" step="1" aria-label="第几次尝试" /><button
+                id="focus"
+              >
+                最紧一球
+              </button>
+            </div>
+            <div id="at" aria-live="polite"></div>
+          </div>
+          <div class="links">
+            <a id="limit" href="../media/limit.html">看复测分屏 ↗</a>
+            <a id="single" href="../media/limit.html">看单局 ↗</a>
+            <button id="featured">回到示例布局</button>
+          </div>
+          <details>
+            <summary>怎样读图和复现当前布局</summary>
+            <p>
+              方格按片尾顺序排列。点颜色按钮轮看对应布局，也可以用方向键切换。失误按两局中较早中止的那一球分组，每个布局只算一次。再次点同一组就会跳到组内下一对。“最低余量”取整局每次穿窗余量下界中的最小值，滑杆按回击序号对齐。读数精确到归档的
+              0.001 mm。改变查看位置不影响原判断。
+            </p>
+            <p>在项目根目录安装依赖后，复制这条命令生成完整的双向回放。</p>
+            <code id="command"></code>
+            <a id="permalink" href="#map">把当前布局和回合写入地址栏</a>
+          </details>
+        </section>
+        <footer>MuJoCo 本地仿真 · 手写视觉反馈 · 未做实机验证</footer>
+      </article>
+    </main>
+    <script id="records" type="application/json">
+      /*JSON*/
+    </script>
+    <script>
+      /*JS*/
+    </script>
+  </body>
+</html>

@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102d2c">
+<title>窗前那条缝 · 借光</title>
+<style>
+:root{
+  --read:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  --book:"Songti SC","Noto Serif CJK SC","Source Han Serif CN","Songti TC",STSong,serif;
+  --tab:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --tone:#102d2c;--paper:#f6f1e4;--rust:#a93623;
+}
+*{box-sizing:border-box}
+html{color-scheme:light;color:var(--tone);background:var(--paper)}
+body{margin:0;font:17px/1.85 var(--book)}
+main{max-width:1270px;margin:auto;min-height:98vh;min-height:98svh;display:grid;gap:4%;padding:4vh 4vw;
+  grid-template-columns:34% 62%;align-content:center;align-items:center}
+h1,p{margin:0}
+h1{font:700 clamp(36px,3.9vw,52px)/1.42 var(--book);margin:1.04em 0 .65em -.025em;letter-spacing:.04em}
+header{display:flex;align-items:center;gap:12px;font:600 15px/1.6 var(--read);letter-spacing:.14em;color:var(--rust)}
+header svg{width:74px;fill:currentColor}
+header i{display:block;flex:auto;border-top:1px solid #bbb8a7}
+header small{font:13px/1.6 var(--tab);letter-spacing:.06em}
+#copy p{max-width:18em;text-wrap:pretty}
+#copy .credit{max-width:23em;font:14px/1.7 var(--read);color:#53605a;margin-top:2em;border-left:2px solid #a93623;padding-left:13px}
+#port{margin:0;min-width:0}
+@media(max-width:850px) and (orientation:portrait),(max-width:537px),(max-width:680px) and (min-height:541px){
+  main{display:block;max-width:650px;padding:0 0 28px;min-height:0}
+  #copy{padding:22px max(6%,18px)}
+  h1{font-size:clamp(23px,6.55vw,36px);line-height:1.4;margin:.8em 0 .42em;letter-spacing:0}
+  h1 br{display:none}
+  #copy p{font-size:16px;line-height:1.77;max-width:none}
+  #copy .credit{font-size:13px;margin-top:1.1em;max-width:none}
+  header{font-size:14px}header svg{width:56px}header small{font-size:12px}
+}
+@media(min-width:538px) and (max-height:540px) and (orientation:landscape){
+  main{padding:10px 3vw;gap:3%;grid-template-columns:41% 56%}
+  h1{font-size:26px;margin:.7em 0 .5em}
+  #copy p,#copy .credit,header{font-size:14px;line-height:1.64}
+  #copy .credit{margin-top:16px}
+  header svg{width:52px}
+  header small{font-size:11px}
+}
+@media(min-width:538px) and (max-width:680px) and (max-height:540px) and (orientation:landscape){
+  main{grid-template-columns:46% 51%;padding:5px 2vw}
+  h1{font-size:21px;margin:.52em 0 .38em}
+  #copy p,#copy .credit,header{font-size:13px}#copy .credit{margin-top:9px}
+  header{gap:6px}header svg{width:43px}
+}
+@media(max-width:360px) and (orientation:portrait){
+  #copy{padding-block:14px}#copy p{font-size:15px}#copy .credit{margin-top:9px}
+  h1{margin-block:.51em .42em;font-size:22px}
+}
+@media print{main{display:block}#copy{padding-bottom:18pt}#port{max-width:14cm}}
+</style>
+<!-- print -->
+<style>
+#port{display:block;--pool:#0c2225;--leaf:#cbf1e3;--lamp:#ffc089;--cream:#fbf3dd;--rail:#557771;
+  background:var(--pool);color:var(--cream);font:15px/1.6 var(--read);break-inside:avoid}
+#port[hidden]{display:none}
+#port [hidden]{display:none!important}
+main article #port{margin-block:1.5em}
+#port button{color:inherit;cursor:pointer;background:none;font:inherit;border:0;padding:0;touch-action:manipulation}
+#port :is(button,input):focus-visible{outline:3px solid var(--lamp);outline-offset:-3px}
+#port .turn-photo{position:relative;background:#0a1215;isolation:isolate;overflow:hidden}
+#port canvas{display:block;width:100%;height:auto;aspect-ratio:3/2;cursor:ew-resize;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+#port .turn-head{display:flex;align-items:center;padding:10px 21px;gap:12px;min-height:48px;line-height:1.4}
+#port .turn-head::before{content:"";width:9px;height:9px;border-radius:50%;background:#ff836c;box-shadow:0 0 8px #f3564475}
+#port[data-take="live"] .turn-head::before{background:#93f6dc;box-shadow:0 0 8px #80ffe680}
+#port .turn-head b{font-size:15px;letter-spacing:.07em}
+#port .turn-head span{margin-left:auto;color:#b8cbc5;font-size:13px;letter-spacing:.09em}
+#port .turn-rail{display:flex;padding:2px 10px 0;gap:12px;align-items:center;min-height:48px;background:#091b1d}
+#port .turn-rail button{font:14px var(--read);min-height:44px;min-width:52px;color:var(--leaf)}
+#port .turn-rail button:hover{color:var(--lamp)}
+#port .turn-rail input{cursor:ew-resize;appearance:none;-webkit-appearance:none;min-width:0;display:block;color:var(--leaf);
+  margin:0;flex:1;height:44px;touch-action:pan-y;--pos:0%;
+  background:linear-gradient(to right,currentColor var(--pos),var(--rail) var(--pos)) center/100% 2px no-repeat,
+    repeating-linear-gradient(90deg,#79958c 0 1px,transparent 1px calc(5% - .05px)) center/100% 8px no-repeat}
+#port .turn-rail input::-webkit-slider-thumb{appearance:none;width:14px;height:24px;border:2px solid var(--pool);
+  border-radius:3px;background:linear-gradient(to right,var(--leaf) 4px,#396560 4px 6px,var(--leaf) 6px)}
+#port .turn-rail input::-moz-range-thumb{border:2px solid var(--pool);width:11px;height:20px;border-radius:3px;background:var(--leaf)}
+#port .turn-rail input::-moz-range-track{background:none}
+#port .turn-foot{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:18px 20px;
+  font:15px/1.68 var(--read);color:inherit}
+#port .turn-foot span{flex:auto;text-wrap:pretty;max-width:26em;min-height:3.36em;display:flex;align-items:center}
+#port #pivot{flex:none;display:flex;justify-content:center;align-items:center;gap:11px;font:600 15px/1.5 var(--read);
+  color:#102d2c;background:var(--leaf);min-height:48px;min-width:10.1em;padding:9px 14px}
+#port #pivot:hover{background:var(--cream)}
+#port #pivot:focus-visible{outline:2px solid var(--pool);outline-offset:-5px}
+#port #pivot svg{flex:none;width:23px;height:23px;stroke-width:1.6}
+#port #pivot b{font:inherit;letter-spacing:.03em}
+@media(max-width:660px){
+  #port .turn-head{padding:7px 17px;min-height:42px;gap:8px}
+  #port .turn-head b{font-size:14px}
+  #port .turn-head span{font-size:12px;letter-spacing:.04em}
+  #port .turn-rail{padding-inline:6px;gap:7px}
+  #port .turn-foot{flex-direction:column;gap:10px;align-items:stretch;padding:11px 18px 18px}
+  #port .turn-foot span{max-width:none}
+}
+@media(max-height:540px) and (orientation:landscape){
+  #port .turn-head{padding:4px 11px;min-height:30px}
+  #port .turn-head b{font-size:13px}
+  #port .turn-head span{font-size:11px}
+  #port .turn-foot{flex-direction:row;padding:8px 11px;gap:11px;font-size:13px;line-height:1.54}
+  #port #pivot{font-size:13px;min-width:8em;min-height:44px;padding:5px 8px;gap:5px}
+  #port .turn-foot span{min-height:3.2em}
+}
+@media(max-height:560px) and (orientation:landscape){
+  main>#port{width:min(100%,max(238px,calc(150svh - 277px)));margin-inline:auto}
+  main article #port:not([hidden]){width:auto;margin-inline:calc(-1 * var(--spread));display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(170px,35%);grid-template-rows:auto 1fr auto auto;
+    justify-items:stretch;align-items:stretch}
+  main article #port .turn-head{grid-row:1;grid-column:2;flex-wrap:wrap;padding:9px 11px 0}
+  main article #port .turn-head span{display:none}
+  main article #port .turn-photo{grid-row:1/-1;grid-column:1;align-self:center}
+  main article #port .turn-rail{grid-row:4;grid-column:2;padding:0;gap:0}
+  main article #port .turn-foot{flex-direction:column;grid-row:2/4;grid-column:2;gap:6px;align-items:stretch;justify-content:center}
+  main article #port .turn-foot span{min-height:4.4em}
+  main article #port .turn-rail button{min-width:44px}
+  main article #port canvas{height:auto;max-height:calc(100svh - var(--bar) - 26px);object-fit:contain}
+  #port .turn-foot{font-size:12px;min-height:76px}
+}
+@media(max-height:333px) and (orientation:landscape){
+  main>#port .turn-foot{gap:7px;padding:7px;font-size:12px;min-height:66px}
+  main>#port #pivot{font-size:12px;padding-inline:5px}
+  main>#port .turn-head{gap:7px}
+  main>#port .turn-rail{padding-top:0;min-height:44px}
+}
+@media print{
+  #port .turn-rail,#port #pivot,#port .turn-head::before{display:none}
+  #port,#port .turn-head span,#port .turn-foot{color:black;background:white}
+}
+</style>
+<!-- /print -->
+</head>
+<body>
+<main>
+<div id="copy">
+<header>
+  <svg aria-hidden="true" viewBox="0 0 102 44" fill="currentColor">
+        <path id="swift" transform="translate(24,22) scale(21)" d="M.794-.127Q.698-.171.582-.179.481-.293.298-.228.224-.254.088-.423-.148-.752-.603-1.002-.37-.702-.298-.524-.276-.412-.257-.309-.2-.147-.172-.131-.418-.017-.606-.057-.778-.099-1.053-.127-.791-.027-.655.065-.564.14-.499.166-.574.306-.687.397-.826.581-.931.646-.576.549-.393.36-.236.21-.089.194-.104.348-.118.482-.135.72-.296.942.077.72.195.466.271.318.293.176.313.095.292.076.473.044.558-.062.627-.1.794-.127Z"/>
+        <use href="#swift" transform="translate(102) scale(-1 1)" color="#006259" />
+        <circle cx="51" cy="19" r="4.5" fill="#bf752a"/>
+      </svg>
+  双燕球社<i></i><small>借光　00′40″</small>
+</header>
+<h1>明明还有缝，<br>怎么就停了？</h1>
+<p>风向变了。青拍照着上一局挥拍，也打中了。可球还没碰到窗框，红灯就亮了。</p>
+<p class="credit">定住球和窗。转到正面，再换个打法。</p>
+</div>
+<noscript>请启用 JavaScript 查看画面。照搬动作的球心已经偏出窗口。用视觉反馈调整后，回球通过了窗口。</noscript>
+<!-- plate -->
+<figure id="port" class="bleed" aria-label="定格转看两种回球" hidden>
+  <div class="turn-head"><b id="who-turn">照搬动作</b><span>仿真定格　/　只转镜头</span></div>
+  <div class="turn-photo">
+    <canvas id="port-photo" width="1152" height="768" role="img" aria-label="红灯刚亮，球和窗框之间还有一条缝。"></canvas>
+  </div>
+  <div class="turn-rail">
+    <button type="button" id="from-side" aria-label="照搬动作，转回侧面">侧面</button>
+    <input type="range" min="0" max="60" value="0" step="1" id="hand-wheel"
+        aria-label="照搬动作，转动镜头" aria-controls="port-photo">
+    <button type="button" id="from-front" aria-label="照搬动作，转到正面">正面</button>
+  </div>
+  <figcaption class="turn-foot">
+    <span id="turn-story" role="status" aria-atomic="true">沿着这道缝看，球还没到窗前。</span>
+    <button type="button" id="pivot" aria-controls="port-photo">
+      <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <g id="arc-symbol"><ellipse cx="12" cy="12" rx="3.3" ry="3.3" fill="currentColor" stroke="none"/><path d="M6.1 7.6C3.6 8.5 1.5 9.9 1.5 12.1c0 3 5 5.6 10.6 5.6s10.4-2.6 10.4-5.6c0-2.4-3.2-4.3-6.6-5.2m2.4-3.2-3.6 3.1 2.7 4"/></g>
+        <path id="pair-symbol" style="display:none" d="M2 7h19l-5-5m6 15H3l5 5"/>
+      </svg>
+      <b>转到正面</b>
+    </button>
+  </figcaption>
+</figure>
+<!-- /plate -->
+</main>
+<!-- projector -->
+<script type="application/json" id="window-views">@@SLIDES@@</script>
+<script>
+(()=>{
+  "use strict";
+  const port=document.getElementById("port");
+  const get=k=>port.querySelector(k);
+  const dial=get("#hand-wheel"),photo=get("#port-photo"),btn=get("#pivot");
+  const who=get("#who-turn"),caption=get("#turn-story");
+  const copies=JSON.parse(document.getElementById("window-views").textContent);
+  const development=photo.getContext("2d",{alpha:false});
+  const still=matchMedia("(prefers-reduced-motion: reduce)");
+  const texts=[
+    ["从侧面看，球还没挨上窗框。","红灯刚亮。侧面看，窗框与球之间有一条很细的暗缝。"],
+    ["球没动。我们正绕到青拍打球的那一边。","镜头逐渐转向窗的正面，球正在画面的右边。"],
+    ["球心偏到窗外了。再往前可能碰框，仿真停在这里。","从青拍这边看，球心在窗口右边，挡住了红色窗框的一小段。"],
+    ["同一刻，同一阵风。青拍又挪又转，球随后整个穿过窗。","同一时刻，球落在视野里窗口中央稍偏上的位置。"]
+  ];
+  const cache=new Map();
+  let frame=-1, asked=0, ticket=0, clock=0, drag=null;
+  function picture(i){
+    if(cache.has(i))return cache.get(i);
+    const job=new Promise((resolve,reject)=>{
+      const im=new Image();
+      im.decoding="async";
+      im.onload=()=>resolve(im);
+      im.onerror=()=>reject(new Error("WebP"));
+      im.src="data:image/webp;base64,"+copies[i];
+    });
+    cache.set(i,job);
+    if(cache.size>9)cache.delete(cache.keys().next().value);
+    return job;
+  }
+  function show(i,im){
+    if(frame===i)return;
+    const k=i===0?0:i<60?1:i===60?2:3;
+    development.drawImage(im,0,0);
+    frame=i;
+    const pose=Math.min(i,60);
+    dial.value=pose;
+    dial.style.setProperty("--pos",(pose/60*100)+"%");
+    dial.setAttribute("aria-valuetext",i===0?"侧面":i===61?"正面，看球调整":i===60?"正面，照搬动作":"转到第 "+i+" 格，共 60 格");
+    if(caption.textContent!==texts[k][0])caption.textContent=texts[k][0];
+    photo.setAttribute("aria-label",texts[k][1]);
+    const next=clock?"暂停转动":i===61?"换回照搬动作":i===60?"换成看球调整":"转到正面";
+    if(btn.querySelector("b").textContent!==next)btn.querySelector("b").textContent=next;
+    get("#arc-symbol").style.display=i>=60?"none":"";
+    get("#pair-symbol").style.display=i>=60?"":"none";
+    who.textContent=i===61?"看球调整":"照搬动作";
+    port.dataset.take=i===61?"live":"tape";
+    port.dataset.plate=i;
+  }
+  function error(){
+    caption.textContent="浏览器未能显示照片。请用新版浏览器打开完整文件。";
+  }
+  function request(i){
+    const id=++ticket;
+    asked=i;
+    picture(i).then(im=>{if(id===ticket)show(i,im)}).catch(error);
+  }
+  function stop(){
+    ++ticket;
+    cancelAnimationFrame(clock);
+    clock=0;
+    btn.querySelector("b").textContent=frame===61?"换回照搬动作":frame===60?"换成看球调整":"转到正面";
+  }
+  function travel(end){
+    stop();
+    const start=Math.max(0,Math.min(frame,60));
+    const distance=Math.abs(start-end);
+    if(still.matches || distance<=1){request(end);return}
+    btn.querySelector("b").textContent="暂停转动";
+    let played=0,prev=null;
+    const duration=distance*32;
+    // Limit the number of frames traversed if a browser stalls. Do not
+    // let a delayed decode swap the caption to the wrong photograph.
+    const id=ticket;
+    const tick=now=>{
+      if(id!==ticket)return;
+      played+=prev==null?0:Math.min(55,now-prev);
+      prev=now;
+      const u=Math.min(1,played/duration);
+      const i=Math.round(start+(end-start)*(.45*u+.55*u*u*(3-2*u)));
+      const goal=i===end;
+      asked=i;
+      picture(i).then(im=>{
+        if(id!==ticket)return;
+        if(goal)clock=0;
+        show(i,im);
+        if(goal){stop();return}
+        clock=requestAnimationFrame(tick);
+      }).catch(error);
+      for(let k=1;k<4;k++){
+        const j=i+Math.sign(end-start)*k;
+        if(j>=0 && j<=60)picture(j).catch(()=>{});
+      }
+    };
+    clock=requestAnimationFrame(tick);
+  }
+  function advance(){
+    if(clock){stop();return}
+    if(frame>=60)request(frame===60?61:60);
+    else travel(60);
+  }
+  port.hidden=false;
+  request(0);
+  btn.addEventListener("click",advance);
+  get("#from-side").addEventListener("click",()=>travel(0));
+  get("#from-front").addEventListener("click",()=>travel(60));
+  dial.addEventListener("input",()=>{stop();request(+dial.value)});
+  dial.addEventListener("pointerdown",stop);
+  dial.addEventListener("keydown",stop);
+  photo.addEventListener("pointerdown",e=>{
+    if(!e.isPrimary || e.button!==0)return;
+    const running=!!clock;
+    stop();
+    drag={id:e.pointerId,x:e.clientX,i:Math.min(60,Math.max(0,frame)),moved:false,running};
+    photo.setPointerCapture(e.pointerId);
+  });
+  photo.addEventListener("pointermove",e=>{
+    if(drag?.id!==e.pointerId)return;
+    const dx=e.clientX-drag.x;
+    if(!drag.moved && Math.abs(dx)<5)return;
+    drag.moved=true;
+    const i=Math.min(60,Math.max(0,Math.round(drag.i+dx*90/photo.clientWidth)));
+    if(frame!==i || asked!==i)request(i);
+  });
+  photo.addEventListener("pointerup",e=>{
+    if(drag?.id!==e.pointerId)return;
+    if(!drag.moved && !drag.running)advance();
+    drag=null;
+  });
+  photo.addEventListener("lostpointercapture",()=>{drag=null});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden && clock)stop()});
+  window.addEventListener("hashchange",()=>{if(clock)stop()});
+})();
+</script>
+<!-- /projector -->
+</body>
+</html>

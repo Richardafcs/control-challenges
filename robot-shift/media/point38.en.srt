@@ -1,0 +1,63 @@
+1
+00:00:00,033 --> 00:00:01,966
+Attempt 38. Will it fit?
+
+2
+00:00:02,000 --> 00:00:03,366
+Clearance bound −0.124 mm.
+
+3
+00:00:03,400 --> 00:00:05,266
+Rewind to the first return.
+
+4
+00:00:05,300 --> 00:00:07,166
+Same images, different commands.
+
+5
+00:00:07,200 --> 00:00:09,166
+Target roll differs by 0.30°.
+
+6
+00:00:09,200 --> 00:00:12,266
+Above, the plan stays fixed.
+Below, roll updates before impact.
+
+7
+00:00:12,300 --> 00:00:14,166
+Same wind, same clock.
+
+8
+00:00:14,200 --> 00:00:17,166
+Back to attempt 38.
+Watch the window at 1/5 speed.
+
+9
+00:00:17,200 --> 00:00:20,166
+Above, the rally ends. Below,
+the ball clears by 25.219 mm.
+
+10
+00:00:20,200 --> 00:00:23,466
+Updating roll gets to 64 returns.
+The original stopped at 37.
+
+11
+00:00:23,500 --> 00:00:26,166
+128 layouts. Both winds
+must last 64 returns.
+
+12
+00:00:26,200 --> 00:00:28,966
+Baseline, serve only,
+roll only, then both.
+
+13
+00:00:29,000 --> 00:00:31,400
+Both changes.
+1,024 fresh layouts.
+
+14
+00:00:31,433 --> 00:00:33,866
+Green kept at least 5 mm
+on every pass. Simulation only.

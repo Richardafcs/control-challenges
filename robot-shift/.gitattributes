@@ -1,0 +1,24 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.gif binary
+*.gz binary
+*.mp4 binary
+*.m4a binary
+*.ttf binary
+*.npz binary
+*.csv text eol=lf
+*.html -text -diff linguist-generated=true
+results/trials.jsonl -diff linguist-generated=true
+viewer/meshes.json -diff linguist-generated=true
+results/confirmation/trials.jsonl -diff linguist-generated=true
+results/guard/trials.jsonl -diff linguist-generated=true
+results/adaptive/trials.jsonl -diff linguist-generated=true
+results/rally/trials.jsonl -diff linguist-generated=true
+results/rally/vision.json -diff linguist-generated=true
+results/endurance/trials.jsonl -diff linguist-generated=true
+results/follow/trials.jsonl -diff linguist-generated=true
+results/holdout/trials.jsonl -diff linguist-generated=true
+results/reserve/trials.jsonl -diff linguist-generated=true
+viewer/crossings.jsonl -diff linguist-generated=true
+results/look/trials.jsonl -diff linguist-generated=true

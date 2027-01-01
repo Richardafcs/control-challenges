@@ -1,0 +1,198 @@
+{
+  "plan_sha256": "2a87376ff282f79812bc74194fd981a5c1973253173bcb628b97f6c88d6dab27",
+  "trials_sha256": "ec1bb6191a686ee4f6b980393c4bb03b9a33042e4e891d248203b34d86968554",
+  "total": 512,
+  "groups": [
+    {
+      "mode": "stress",
+      "full": {
+        "pairs": 128,
+        "both": 121,
+        "wilson95": [
+          0.891415,
+          0.97326
+        ],
+        "episodes": 256,
+        "passed": 249,
+        "mean_completed": 63.1602,
+        "median_s": 28.916,
+        "min_win_clearance_mm": 2.132,
+        "max_contact_offset_mm": 23.994,
+        "max_plane_error_mm": 2.906,
+        "failures": {
+          "window": 7
+        }
+      },
+      "checkpoints": [
+        {
+          "goal": 8,
+          "pairs": 128,
+          "both": 128,
+          "wilson95": [
+            0.970863,
+            1
+          ],
+          "episodes": 256,
+          "passed": 256,
+          "median_s": 3.81
+        },
+        {
+          "goal": 16,
+          "pairs": 128,
+          "both": 127,
+          "wilson95": [
+            0.957074,
+            0.99862
+          ],
+          "episodes": 256,
+          "passed": 255,
+          "median_s": 7.4
+        },
+        {
+          "goal": 24,
+          "pairs": 128,
+          "both": 126,
+          "wilson95": [
+            0.944819,
+            0.995705
+          ],
+          "episodes": 256,
+          "passed": 254,
+          "median_s": 10.98
+        },
+        {
+          "goal": 32,
+          "pairs": 128,
+          "both": 125,
+          "wilson95": [
+            0.933356,
+            0.991998
+          ],
+          "episodes": 256,
+          "passed": 253,
+          "median_s": 14.572
+        },
+        {
+          "goal": 48,
+          "pairs": 128,
+          "both": 122,
+          "wilson95": [
+            0.901502,
+            0.978342
+          ],
+          "episodes": 256,
+          "passed": 250,
+          "median_s": 21.737000000000002
+        },
+        {
+          "goal": 64,
+          "pairs": 128,
+          "both": 121,
+          "wilson95": [
+            0.891415,
+            0.97326
+          ],
+          "episodes": 256,
+          "passed": 249,
+          "median_s": 28.916
+        }
+      ]
+    },
+    {
+      "mode": "shift",
+      "full": {
+        "pairs": 128,
+        "both": 76,
+        "wilson95": [
+          0.50714,
+          0.674897
+        ],
+        "episodes": 256,
+        "passed": 186,
+        "mean_completed": 52.8945,
+        "median_s": 28.878999999999998,
+        "min_win_clearance_mm": 0.084,
+        "max_contact_offset_mm": 45.517,
+        "max_plane_error_mm": 2.877,
+        "failures": {
+          "window": 69,
+          "rim": 1
+        }
+      },
+      "checkpoints": [
+        {
+          "goal": 8,
+          "pairs": 128,
+          "both": 112,
+          "wilson95": [
+            0.806574,
+            0.921574
+          ],
+          "episodes": 256,
+          "passed": 232,
+          "median_s": 3.798
+        },
+        {
+          "goal": 16,
+          "pairs": 128,
+          "both": 106,
+          "wilson95": [
+            0.75346,
+            0.883669
+          ],
+          "episodes": 256,
+          "passed": 224,
+          "median_s": 7.379
+        },
+        {
+          "goal": 24,
+          "pairs": 128,
+          "both": 100,
+          "wilson95": [
+            0.702016,
+            0.844095
+          ],
+          "episodes": 256,
+          "passed": 217,
+          "median_s": 10.956
+        },
+        {
+          "goal": 32,
+          "pairs": 128,
+          "both": 94,
+          "wilson95": [
+            0.651847,
+            0.803245
+          ],
+          "episodes": 256,
+          "passed": 211,
+          "median_s": 14.536
+        },
+        {
+          "goal": 48,
+          "pairs": 128,
+          "both": 83,
+          "wilson95": [
+            0.562498,
+            0.725727
+          ],
+          "episodes": 256,
+          "passed": 199,
+          "median_s": 21.694
+        },
+        {
+          "goal": 64,
+          "pairs": 128,
+          "both": 76,
+          "wilson95": [
+            0.50714,
+            0.674897
+          ],
+          "episodes": 256,
+          "passed": 186,
+          "median_s": 28.878999999999998
+        }
+      ]
+    }
+  ]
+}

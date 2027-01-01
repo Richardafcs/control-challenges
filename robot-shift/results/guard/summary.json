@@ -1,0 +1,209 @@
+{
+  "total": 20480,
+  "archived_matched": 2048,
+  "plan_sha256": "e4067b6017d0956ea972a49936506786f75a06e35e6db3db905c8a24e7e1277b",
+  "trials_sha256": "ce81faf04a61c499a0b59464d64f82e25f42a8ccd4a49d9680e3afd6b030b04b",
+  "groups": [
+    {
+      "set": "old_standard",
+      "pairs": 768,
+      "trials_per_policy": 1536,
+      "gained": 0,
+      "lost": 0,
+      "trials_gained": 0,
+      "trials_lost": 0,
+      "braking": {
+        "passed": 1536,
+        "both": 768,
+        "wilson95": [
+          0.995023,
+          1
+        ],
+        "failures": {},
+        "success_recovery_s": 1.14,
+        "max_tilt_deg": 8.726
+      },
+      "guard": {
+        "passed": 1536,
+        "both": 768,
+        "wilson95": [
+          0.995023,
+          1
+        ],
+        "failures": {},
+        "success_recovery_s": 1.1,
+        "max_tilt_deg": 8.864
+      }
+    },
+    {
+      "set": "old_stress",
+      "pairs": 768,
+      "trials_per_policy": 1536,
+      "gained": 8,
+      "lost": 0,
+      "trials_gained": 8,
+      "trials_lost": 0,
+      "braking": {
+        "passed": 1528,
+        "both": 760,
+        "wilson95": [
+          0.979581,
+          0.994712
+        ],
+        "failures": {
+          "end_stop": 8
+        },
+        "success_recovery_s": 1.43,
+        "max_tilt_deg": 8.738
+      },
+      "guard": {
+        "passed": 1536,
+        "both": 768,
+        "wilson95": [
+          0.995023,
+          1
+        ],
+        "failures": {},
+        "success_recovery_s": 1.41,
+        "max_tilt_deg": 8.873
+      }
+    },
+    {
+      "set": "stress",
+      "pairs": 2048,
+      "trials_per_policy": 4096,
+      "gained": 24,
+      "lost": 1,
+      "trials_gained": 24,
+      "trials_lost": 1,
+      "braking": {
+        "passed": 4071,
+        "both": 2023,
+        "wilson95": [
+          0.982041,
+          0.991718
+        ],
+        "failures": {
+          "end_stop": 25
+        },
+        "success_recovery_s": 1.42,
+        "max_tilt_deg": 8.735
+      },
+      "guard": {
+        "passed": 4094,
+        "both": 2046,
+        "wilson95": [
+          0.996446,
+          0.999732
+        ],
+        "failures": {
+          "end_stop": 2
+        },
+        "success_recovery_s": 1.41,
+        "max_tilt_deg": 8.881
+      }
+    },
+    {
+      "set": "standard",
+      "pairs": 512,
+      "trials_per_policy": 1024,
+      "gained": 0,
+      "lost": 0,
+      "trials_gained": 0,
+      "trials_lost": 0,
+      "braking": {
+        "passed": 1024,
+        "both": 512,
+        "wilson95": [
+          0.992553,
+          1.0
+        ],
+        "failures": {},
+        "success_recovery_s": 1.14,
+        "max_tilt_deg": 8.723
+      },
+      "guard": {
+        "passed": 1024,
+        "both": 512,
+        "wilson95": [
+          0.992553,
+          1.0
+        ],
+        "failures": {},
+        "success_recovery_s": 1.1,
+        "max_tilt_deg": 8.868
+      }
+    },
+    {
+      "set": "edge",
+      "pairs": 512,
+      "trials_per_policy": 1024,
+      "gained": 438,
+      "lost": 0,
+      "trials_gained": 438,
+      "trials_lost": 0,
+      "braking": {
+        "passed": 537,
+        "both": 25,
+        "wilson95": [
+          0.033289,
+          0.071087
+        ],
+        "failures": {
+          "end_stop": 487
+        },
+        "success_recovery_s": 1.53,
+        "max_tilt_deg": 8.731
+      },
+      "guard": {
+        "passed": 975,
+        "both": 463,
+        "wilson95": [
+          0.875721,
+          0.926851
+        ],
+        "failures": {
+          "end_stop": 49
+        },
+        "success_recovery_s": 1.5,
+        "max_tilt_deg": 8.882
+      }
+    },
+    {
+      "set": "shift",
+      "pairs": 512,
+      "trials_per_policy": 1024,
+      "gained": 8,
+      "lost": 14,
+      "trials_gained": 8,
+      "trials_lost": 23,
+      "braking": {
+        "passed": 1011,
+        "both": 499,
+        "wilson95": [
+          0.957047,
+          0.985103
+        ],
+        "failures": {
+          "end_stop": 13
+        },
+        "success_recovery_s": 1.45,
+        "max_tilt_deg": 8.732
+      },
+      "guard": {
+        "passed": 996,
+        "both": 493,
+        "wilson95": [
+          0.942771,
+          0.976116
+        ],
+        "failures": {
+          "early_drift": 16,
+          "end_stop": 12
+        },
+        "success_recovery_s": 1.44,
+        "max_tilt_deg": 8.859
+      }
+    }
+  ]
+}

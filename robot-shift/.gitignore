@@ -1,0 +1,18 @@
+work/
+node_modules/
+__pycache__/
+.venv/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+._*
+.AppleDouble
+*.local.sh
+*.local.md
+.ruff_cache/
+cinema/shutter*.so
+
+# Local film masters are optional and excluded from the public collection.
+/media/borrowed-light.mp4
+/media/one-shot.mp4

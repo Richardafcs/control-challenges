@@ -1,0 +1,1004 @@
+{
+  "plan_sha256": "7914c957f44ca864ab8b62f645235aa934808ffa01161146b08cc502a48412d6",
+  "trials_sha256": "7ff8ae7097e4d3e9eea9a80b8246f1e9a0317e606b7bcecc9c4d8cc2954ffaab",
+  "total": 2048,
+  "groups": {
+    "stress": {
+      "controls": {
+        "player": {
+          "mode": "stress",
+          "full": {
+            "pairs": 128,
+            "both": 121,
+            "wilson95": [
+              0.891415,
+              0.97326
+            ],
+            "episodes": 256,
+            "passed": 249,
+            "mean_completed": 62.9414,
+            "median_s": 28.848,
+            "min_win_clearance_mm": 0.97,
+            "max_contact_offset_mm": 26.495,
+            "max_plane_error_mm": 2.859,
+            "failures": {
+              "window": 7
+            }
+          },
+          "checkpoints": [
+            {
+              "goal": 8,
+              "pairs": 128,
+              "both": 127,
+              "wilson95": [
+                0.957074,
+                0.99862
+              ],
+              "episodes": 256,
+              "passed": 255,
+              "median_s": 3.812
+            },
+            {
+              "goal": 16,
+              "pairs": 128,
+              "both": 126,
+              "wilson95": [
+                0.944819,
+                0.995705
+              ],
+              "episodes": 256,
+              "passed": 254,
+              "median_s": 7.3870000000000005
+            },
+            {
+              "goal": 24,
+              "pairs": 128,
+              "both": 125,
+              "wilson95": [
+                0.933356,
+                0.991998
+              ],
+              "episodes": 256,
+              "passed": 253,
+              "median_s": 10.964
+            },
+            {
+              "goal": 32,
+              "pairs": 128,
+              "both": 124,
+              "wilson95": [
+                0.922402,
+                0.987782
+              ],
+              "episodes": 256,
+              "passed": 252,
+              "median_s": 14.551
+            },
+            {
+              "goal": 48,
+              "pairs": 128,
+              "both": 121,
+              "wilson95": [
+                0.891415,
+                0.97326
+              ],
+              "episodes": 256,
+              "passed": 249,
+              "median_s": 21.702
+            },
+            {
+              "goal": 64,
+              "pairs": 128,
+              "both": 121,
+              "wilson95": [
+                0.891415,
+                0.97326
+              ],
+              "episodes": 256,
+              "passed": 249,
+              "median_s": 28.848
+            }
+          ],
+          "median_paired_mm": 12.349,
+          "both_at_least_mm": {
+            "0": 121,
+            "5": 108,
+            "10": 84
+          },
+          "failed_before_wind": 0
+        },
+        "serve": {
+          "mode": "stress",
+          "full": {
+            "pairs": 128,
+            "both": 117,
+            "wilson95": [
+              0.852659,
+              0.951337
+            ],
+            "episodes": 256,
+            "passed": 245,
+            "mean_completed": 62.8438,
+            "median_s": 28.838,
+            "min_win_clearance_mm": 0.865,
+            "max_contact_offset_mm": 18.412,
+            "max_plane_error_mm": 2.856,
+            "failures": {
+              "window": 11
+            }
+          },
+          "checkpoints": [
+            {
+              "goal": 8,
+              "pairs": 128,
+              "both": 127,
+              "wilson95": [
+                0.957074,
+                0.99862
+              ],
+              "episodes": 256,
+              "passed": 255,
+              "median_s": 3.812
+            },
+            {
+              "goal": 16,
+              "pairs": 128,
+              "both": 127,
+              "wilson95": [
+                0.957074,
+                0.99862
+              ],
+              "episodes": 256,
+              "passed": 255,
+              "median_s": 7.386
+            },
+            {
+              "goal": 24,
+              "pairs": 128,
+              "both": 126,
+              "wilson95": [
+                0.944819,
+                0.995705
+              ],
+              "episodes": 256,
+              "passed": 254,
+              "median_s": 10.963000000000001
+            },
+            {
+              "goal": 32,
+              "pairs": 128,
+              "both": 125,
+              "wilson95": [
+                0.933356,
+                0.991998
+              ],
+              "episodes": 256,
+              "passed": 253,
+              "median_s": 14.54
+            },
+            {
+              "goal": 48,
+              "pairs": 128,
+              "both": 119,
+              "wilson95": [
+                0.871765,
+                0.96257
+              ],
+              "episodes": 256,
+              "passed": 247,
+              "median_s": 21.698
+            },
+            {
+              "goal": 64,
+              "pairs": 128,
+              "both": 117,
+              "wilson95": [
+                0.852659,
+                0.951337
+              ],
+              "episodes": 256,
+              "passed": 245,
+              "median_s": 28.838
+            }
+          ],
+          "median_paired_mm": 12.435,
+          "both_at_least_mm": {
+            "0": 117,
+            "5": 104,
+            "10": 76
+          },
+          "failed_before_wind": 0
+        },
+        "roll": {
+          "mode": "stress",
+          "full": {
+            "pairs": 128,
+            "both": 128,
+            "wilson95": [
+              0.970863,
+              1
+            ],
+            "episodes": 256,
+            "passed": 256,
+            "mean_completed": 64,
+            "median_s": 28.854,
+            "min_win_clearance_mm": 3.743,
+            "max_contact_offset_mm": 18.077,
+            "max_plane_error_mm": 2.859,
+            "failures": {}
+          },
+          "checkpoints": [
+            {
+              "goal": 8,
+              "pairs": 128,
+              "both": 128,
+              "wilson95": [
+                0.970863,
+                1
+              ],
+              "episodes": 256,
+              "passed": 256,
+              "median_s": 3.8120000000000003
+            },
+            {
+              "goal": 16,
+              "pairs": 128,
+              "both": 128,
+              "wilson95": [
+                0.970863,
+                1
+              ],
+              "episodes": 256,
+              "passed": 256,
+              "median_s": 7.385
+            },
+            {
+              "goal": 24,
+              "pairs": 128,
+              "both": 128,
+              "wilson95": [
+                0.970863,
+                1
+              ],
+              "episodes": 256,
+              "passed": 256,
+              "median_s": 10.962
+            },
+            {
+              "goal": 32,
+              "pairs": 128,
+              "both": 128,
+              "wilson95": [
+                0.970863,
+                1
+              ],
+              "episodes": 256,
+              "passed": 256,
+              "median_s": 14.547
+            },
+            {
+              "goal": 48,
+              "pairs": 128,
+              "both": 128,
+              "wilson95": [
+                0.970863,
+                1
+              ],
+              "episodes": 256,
+              "passed": 256,
+              "median_s": 21.700000000000003
+            },
+            {
+              "goal": 64,
+              "pairs": 128,
+              "both": 128,
+              "wilson95": [
+                0.970863,
+                1
+              ],
+              "episodes": 256,
+              "passed": 256,
+              "median_s": 28.854
+            }
+          ],
+          "median_paired_mm": 19.189,
+          "both_at_least_mm": {
+            "0": 128,
+            "5": 127,
+            "10": 125
+          },
+          "failed_before_wind": 0
+        },
+        "follow": {
+          "mode": "stress",
+          "full": {
+            "pairs": 128,
+            "both": 128,
+            "wilson95": [
+              0.970863,
+              1
+            ],
+            "episodes": 256,
+            "passed": 256,
+            "mean_completed": 64,
+            "median_s": 28.857,
+            "min_win_clearance_mm": 5.595,
+            "max_contact_offset_mm": 16.406,
+            "max_plane_error_mm": 2.852,
+            "failures": {}
+          },
+          "checkpoints": [
+            {
+              "goal": 8,
+              "pairs": 128,
+              "both": 128,
+              "wilson95": [
+                0.970863,
+                1
+              ],
+              "episodes": 256,
+              "passed": 256,
+              "median_s": 3.8120000000000003
+            },
+            {
+              "goal": 16,
+              "pairs": 128,
+              "both": 128,
+              "wilson95": [
+                0.970863,
+                1
+              ],
+              "episodes": 256,
+              "passed": 256,
+              "median_s": 7.384
+            },
+            {
+              "goal": 24,
+              "pairs": 128,
+              "both": 128,
+              "wilson95": [
+                0.970863,
+                1
+              ],
+              "episodes": 256,
+              "passed": 256,
+              "median_s": 10.963000000000001
+            },
+            {
+              "goal": 32,
+              "pairs": 128,
+              "both": 128,
+              "wilson95": [
+                0.970863,
+                1
+              ],
+              "episodes": 256,
+              "passed": 256,
+              "median_s": 14.543
+            },
+            {
+              "goal": 48,
+              "pairs": 128,
+              "both": 128,
+              "wilson95": [
+                0.970863,
+                1
+              ],
+              "episodes": 256,
+              "passed": 256,
+              "median_s": 21.703000000000003
+            },
+            {
+              "goal": 64,
+              "pairs": 128,
+              "both": 128,
+              "wilson95": [
+                0.970863,
+                1
+              ],
+              "episodes": 256,
+              "passed": 256,
+              "median_s": 28.857
+            }
+          ],
+          "median_paired_mm": 19.411,
+          "both_at_least_mm": {
+            "0": 128,
+            "5": 128,
+            "10": 125
+          },
+          "failed_before_wind": 0
+        }
+      },
+      "versus_player": {
+        "serve": [
+          {
+            "min_mm": 0,
+            "both_pass": 116,
+            "gained": 1,
+            "lost": 5,
+            "neither": 6,
+            "difference_pp": -3.125,
+            "exact_two_sided": 0.21875
+          },
+          {
+            "min_mm": 5,
+            "both_pass": 98,
+            "gained": 6,
+            "lost": 10,
+            "neither": 14,
+            "difference_pp": -3.125,
+            "exact_two_sided": 0.454498291015625
+          },
+          {
+            "min_mm": 10,
+            "both_pass": 70,
+            "gained": 6,
+            "lost": 14,
+            "neither": 38,
+            "difference_pp": -6.25,
+            "exact_two_sided": 0.11531829833984375
+          }
+        ],
+        "roll": [
+          {
+            "min_mm": 0,
+            "both_pass": 121,
+            "gained": 7,
+            "lost": 0,
+            "neither": 0,
+            "difference_pp": 5.4688,
+            "exact_two_sided": 0.015625
+          },
+          {
+            "min_mm": 5,
+            "both_pass": 108,
+            "gained": 19,
+            "lost": 0,
+            "neither": 1,
+            "difference_pp": 14.8438,
+            "exact_two_sided": 3.814697265625e-06
+          },
+          {
+            "min_mm": 10,
+            "both_pass": 84,
+            "gained": 41,
+            "lost": 0,
+            "neither": 3,
+            "difference_pp": 32.0312,
+            "exact_two_sided": 9.094947017729282e-13
+          }
+        ],
+        "follow": [
+          {
+            "min_mm": 0,
+            "both_pass": 121,
+            "gained": 7,
+            "lost": 0,
+            "neither": 0,
+            "difference_pp": 5.4688,
+            "exact_two_sided": 0.015625
+          },
+          {
+            "min_mm": 5,
+            "both_pass": 108,
+            "gained": 20,
+            "lost": 0,
+            "neither": 0,
+            "difference_pp": 15.625,
+            "exact_two_sided": 1.9073486328125e-06
+          },
+          {
+            "min_mm": 10,
+            "both_pass": 84,
+            "gained": 41,
+            "lost": 0,
+            "neither": 3,
+            "difference_pp": 32.0312,
+            "exact_two_sided": 9.094947017729282e-13
+          }
+        ]
+      }
+    },
+    "shift": {
+      "controls": {
+        "player": {
+          "mode": "shift",
+          "full": {
+            "pairs": 128,
+            "both": 64,
+            "wilson95": [
+              0.414652,
+              0.585348
+            ],
+            "episodes": 256,
+            "passed": 165,
+            "mean_completed": 49.7461,
+            "median_s": 28.846,
+            "min_win_clearance_mm": 0.36,
+            "max_contact_offset_mm": 43.458,
+            "max_plane_error_mm": 2.877,
+            "failures": {
+              "window": 91
+            }
+          },
+          "checkpoints": [
+            {
+              "goal": 8,
+              "pairs": 128,
+              "both": 110,
+              "wilson95": [
+                0.788648,
+                0.90916
+              ],
+              "episodes": 256,
+              "passed": 231,
+              "median_s": 3.802
+            },
+            {
+              "goal": 16,
+              "pairs": 128,
+              "both": 99,
+              "wilson95": [
+                0.693573,
+                0.837368
+              ],
+              "episodes": 256,
+              "passed": 219,
+              "median_s": 7.362
+            },
+            {
+              "goal": 24,
+              "pairs": 128,
+              "both": 92,
+              "wilson95": [
+                0.635366,
+                0.789387
+              ],
+              "episodes": 256,
+              "passed": 209,
+              "median_s": 10.948
+            },
+            {
+              "goal": 32,
+              "pairs": 128,
+              "both": 86,
+              "wilson95": [
+                0.586564,
+                0.74717
+              ],
+              "episodes": 256,
+              "passed": 199,
+              "median_s": 14.52
+            },
+            {
+              "goal": 48,
+              "pairs": 128,
+              "both": 69,
+              "wilson95": [
+                0.45283,
+                0.623019
+              ],
+              "episodes": 256,
+              "passed": 178,
+              "median_s": 21.669
+            },
+            {
+              "goal": 64,
+              "pairs": 128,
+              "both": 64,
+              "wilson95": [
+                0.414652,
+                0.585348
+              ],
+              "episodes": 256,
+              "passed": 165,
+              "median_s": 28.846
+            }
+          ],
+          "median_paired_mm": 8.0585,
+          "both_at_least_mm": {
+            "0": 64,
+            "5": 44,
+            "10": 21
+          },
+          "failed_before_wind": 14
+        },
+        "serve": {
+          "mode": "shift",
+          "full": {
+            "pairs": 128,
+            "both": 72,
+            "wilson95": [
+              0.475981,
+              0.645377
+            ],
+            "episodes": 256,
+            "passed": 182,
+            "mean_completed": 53.7539,
+            "median_s": 28.85,
+            "min_win_clearance_mm": 0.214,
+            "max_contact_offset_mm": 49.471,
+            "max_plane_error_mm": 2.913,
+            "failures": {
+              "window": 72,
+              "drop": 2
+            }
+          },
+          "checkpoints": [
+            {
+              "goal": 8,
+              "pairs": 128,
+              "both": 118,
+              "wilson95": [
+                0.862153,
+                0.957013
+              ],
+              "episodes": 256,
+              "passed": 245,
+              "median_s": 3.802
+            },
+            {
+              "goal": 16,
+              "pairs": 128,
+              "both": 108,
+              "wilson95": [
+                0.770952,
+                0.896516
+              ],
+              "episodes": 256,
+              "passed": 233,
+              "median_s": 7.364
+            },
+            {
+              "goal": 24,
+              "pairs": 128,
+              "both": 98,
+              "wilson95": [
+                0.685165,
+                0.830606
+              ],
+              "episodes": 256,
+              "passed": 220,
+              "median_s": 10.948
+            },
+            {
+              "goal": 32,
+              "pairs": 128,
+              "both": 95,
+              "wilson95": [
+                0.660131,
+                0.810131
+              ],
+              "episodes": 256,
+              "passed": 214,
+              "median_s": 14.526
+            },
+            {
+              "goal": 48,
+              "pairs": 128,
+              "both": 82,
+              "wilson95": [
+                0.554523,
+                0.718533
+              ],
+              "episodes": 256,
+              "passed": 198,
+              "median_s": 21.671
+            },
+            {
+              "goal": 64,
+              "pairs": 128,
+              "both": 72,
+              "wilson95": [
+                0.475981,
+                0.645377
+              ],
+              "episodes": 256,
+              "passed": 182,
+              "median_s": 28.85
+            }
+          ],
+          "median_paired_mm": 7.182,
+          "both_at_least_mm": {
+            "0": 72,
+            "5": 47,
+            "10": 17
+          },
+          "failed_before_wind": 0
+        },
+        "roll": {
+          "mode": "shift",
+          "full": {
+            "pairs": 128,
+            "both": 121,
+            "wilson95": [
+              0.891415,
+              0.97326
+            ],
+            "episodes": 256,
+            "passed": 242,
+            "mean_completed": 60.5,
+            "median_s": 28.821,
+            "min_win_clearance_mm": 1.577,
+            "max_contact_offset_mm": 20.241,
+            "max_plane_error_mm": 2.905,
+            "failures": {
+              "window": 14
+            }
+          },
+          "checkpoints": [
+            {
+              "goal": 8,
+              "pairs": 128,
+              "both": 121,
+              "wilson95": [
+                0.891415,
+                0.97326
+              ],
+              "episodes": 256,
+              "passed": 242,
+              "median_s": 3.801
+            },
+            {
+              "goal": 16,
+              "pairs": 128,
+              "both": 121,
+              "wilson95": [
+                0.891415,
+                0.97326
+              ],
+              "episodes": 256,
+              "passed": 242,
+              "median_s": 7.364
+            },
+            {
+              "goal": 24,
+              "pairs": 128,
+              "both": 121,
+              "wilson95": [
+                0.891415,
+                0.97326
+              ],
+              "episodes": 256,
+              "passed": 242,
+              "median_s": 10.945
+            },
+            {
+              "goal": 32,
+              "pairs": 128,
+              "both": 121,
+              "wilson95": [
+                0.891415,
+                0.97326
+              ],
+              "episodes": 256,
+              "passed": 242,
+              "median_s": 14.518
+            },
+            {
+              "goal": 48,
+              "pairs": 128,
+              "both": 121,
+              "wilson95": [
+                0.891415,
+                0.97326
+              ],
+              "episodes": 256,
+              "passed": 242,
+              "median_s": 21.665
+            },
+            {
+              "goal": 64,
+              "pairs": 128,
+              "both": 121,
+              "wilson95": [
+                0.891415,
+                0.97326
+              ],
+              "episodes": 256,
+              "passed": 242,
+              "median_s": 28.821
+            }
+          ],
+          "median_paired_mm": 15.895,
+          "both_at_least_mm": {
+            "0": 121,
+            "5": 111,
+            "10": 103
+          },
+          "failed_before_wind": 14
+        },
+        "follow": {
+          "mode": "shift",
+          "full": {
+            "pairs": 128,
+            "both": 128,
+            "wilson95": [
+              0.970863,
+              1
+            ],
+            "episodes": 256,
+            "passed": 256,
+            "mean_completed": 64,
+            "median_s": 28.822000000000003,
+            "min_win_clearance_mm": 0.746,
+            "max_contact_offset_mm": 21.815,
+            "max_plane_error_mm": 2.876,
+            "failures": {}
+          },
+          "checkpoints": [
+            {
+              "goal": 8,
+              "pairs": 128,
+              "both": 128,
+              "wilson95": [
+                0.970863,
+                1
+              ],
+              "episodes": 256,
+              "passed": 256,
+              "median_s": 3.801
+            },
+            {
+              "goal": 16,
+              "pairs": 128,
+              "both": 128,
+              "wilson95": [
+                0.970863,
+                1
+              ],
+              "episodes": 256,
+              "passed": 256,
+              "median_s": 7.3629999999999995
+            },
+            {
+              "goal": 24,
+              "pairs": 128,
+              "both": 128,
+              "wilson95": [
+                0.970863,
+                1
+              ],
+              "episodes": 256,
+              "passed": 256,
+              "median_s": 10.945
+            },
+            {
+              "goal": 32,
+              "pairs": 128,
+              "both": 128,
+              "wilson95": [
+                0.970863,
+                1
+              ],
+              "episodes": 256,
+              "passed": 256,
+              "median_s": 14.524999999999999
+            },
+            {
+              "goal": 48,
+              "pairs": 128,
+              "both": 128,
+              "wilson95": [
+                0.970863,
+                1
+              ],
+              "episodes": 256,
+              "passed": 256,
+              "median_s": 21.666
+            },
+            {
+              "goal": 64,
+              "pairs": 128,
+              "both": 128,
+              "wilson95": [
+                0.970863,
+                1
+              ],
+              "episodes": 256,
+              "passed": 256,
+              "median_s": 28.822000000000003
+            }
+          ],
+          "median_paired_mm": 15.8375,
+          "both_at_least_mm": {
+            "0": 128,
+            "5": 123,
+            "10": 107
+          },
+          "failed_before_wind": 0
+        }
+      },
+      "versus_player": {
+        "serve": [
+          {
+            "min_mm": 0,
+            "both_pass": 56,
+            "gained": 16,
+            "lost": 8,
+            "neither": 48,
+            "difference_pp": 6.25,
+            "exact_two_sided": 0.15158963203430176
+          },
+          {
+            "min_mm": 5,
+            "both_pass": 36,
+            "gained": 11,
+            "lost": 8,
+            "neither": 73,
+            "difference_pp": 2.3438,
+            "exact_two_sided": 0.6476058959960938
+          },
+          {
+            "min_mm": 10,
+            "both_pass": 11,
+            "gained": 6,
+            "lost": 10,
+            "neither": 101,
+            "difference_pp": -3.125,
+            "exact_two_sided": 0.454498291015625
+          }
+        ],
+        "roll": [
+          {
+            "min_mm": 0,
+            "both_pass": 64,
+            "gained": 57,
+            "lost": 0,
+            "neither": 7,
+            "difference_pp": 44.5312,
+            "exact_two_sided": 1.3877787807814457e-17
+          },
+          {
+            "min_mm": 5,
+            "both_pass": 44,
+            "gained": 67,
+            "lost": 0,
+            "neither": 17,
+            "difference_pp": 52.3438,
+            "exact_two_sided": 1.3552527156068805e-20
+          },
+          {
+            "min_mm": 10,
+            "both_pass": 21,
+            "gained": 82,
+            "lost": 0,
+            "neither": 25,
+            "difference_pp": 64.0625,
+            "exact_two_sided": 4.1359030627651384e-25
+          }
+        ],
+        "follow": [
+          {
+            "min_mm": 0,
+            "both_pass": 64,
+            "gained": 64,
+            "lost": 0,
+            "neither": 0,
+            "difference_pp": 50.0,
+            "exact_two_sided": 1.0842021724855044e-19
+          },
+          {
+            "min_mm": 5,
+            "both_pass": 44,
+            "gained": 79,
+            "lost": 0,
+            "neither": 5,
+            "difference_pp": 61.7188,
+            "exact_two_sided": 3.308722450212111e-24
+          },
+          {
+            "min_mm": 10,
+            "both_pass": 21,
+            "gained": 86,
+            "lost": 0,
+            "neither": 21,
+            "difference_pp": 67.1875,
+            "exact_two_sided": 2.5849394142282115e-26
+          }
+        ]
+      }
+    }
+  }
+}

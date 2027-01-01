@@ -1,0 +1,556 @@
+{
+  "plan_sha256": "40328aabbdfe625a9bb32b75a66a05add340f2dfbdc41e4435a2dde9b13d76ca",
+  "trials_sha256": "096bb7c50123c71755c5edd68d0776dace66c64ef2d7b742dee9f3936fb68ef3",
+  "physical_runs": 53248,
+  "regressions": 10240,
+  "groups": [
+    {
+      "set": "replay/old_standard",
+      "pairs": 768,
+      "braking": {
+        "both": 768,
+        "passed": 1536,
+        "wilson95": [
+          0.995023,
+          1
+        ],
+        "failures": {},
+        "median_success_recovery_s": 1.14,
+        "max_tilt_deg": 8.726
+      },
+      "guard": {
+        "both": 768,
+        "passed": 1536,
+        "wilson95": [
+          0.995023,
+          1
+        ],
+        "failures": {},
+        "median_success_recovery_s": 1.1,
+        "max_tilt_deg": 8.864
+      },
+      "adaptive": {
+        "both": 768,
+        "passed": 1536,
+        "wilson95": [
+          0.995023,
+          1
+        ],
+        "failures": {},
+        "median_success_recovery_s": 1.14,
+        "max_tilt_deg": 8.863
+      },
+      "vs_braking": {
+        "gained": 0,
+        "lost": 0
+      },
+      "vs_guard": {
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    {
+      "set": "replay/old_stress",
+      "pairs": 768,
+      "braking": {
+        "both": 760,
+        "passed": 1528,
+        "wilson95": [
+          0.979581,
+          0.994712
+        ],
+        "failures": {
+          "end_stop": 8
+        },
+        "median_success_recovery_s": 1.43,
+        "max_tilt_deg": 8.738
+      },
+      "guard": {
+        "both": 768,
+        "passed": 1536,
+        "wilson95": [
+          0.995023,
+          1
+        ],
+        "failures": {},
+        "median_success_recovery_s": 1.41,
+        "max_tilt_deg": 8.873
+      },
+      "adaptive": {
+        "both": 768,
+        "passed": 1536,
+        "wilson95": [
+          0.995023,
+          1
+        ],
+        "failures": {},
+        "median_success_recovery_s": 1.42,
+        "max_tilt_deg": 8.859
+      },
+      "vs_braking": {
+        "gained": 8,
+        "lost": 0
+      },
+      "vs_guard": {
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    {
+      "set": "replay/stress",
+      "pairs": 2048,
+      "braking": {
+        "both": 2023,
+        "passed": 4071,
+        "wilson95": [
+          0.982041,
+          0.991718
+        ],
+        "failures": {
+          "end_stop": 25
+        },
+        "median_success_recovery_s": 1.42,
+        "max_tilt_deg": 8.735
+      },
+      "guard": {
+        "both": 2046,
+        "passed": 4094,
+        "wilson95": [
+          0.996446,
+          0.999732
+        ],
+        "failures": {
+          "end_stop": 2
+        },
+        "median_success_recovery_s": 1.41,
+        "max_tilt_deg": 8.881
+      },
+      "adaptive": {
+        "both": 2048,
+        "passed": 4096,
+        "wilson95": [
+          0.998128,
+          1
+        ],
+        "failures": {},
+        "median_success_recovery_s": 1.42,
+        "max_tilt_deg": 8.886
+      },
+      "vs_braking": {
+        "gained": 25,
+        "lost": 0
+      },
+      "vs_guard": {
+        "gained": 2,
+        "lost": 0
+      }
+    },
+    {
+      "set": "replay/standard",
+      "pairs": 512,
+      "braking": {
+        "both": 512,
+        "passed": 1024,
+        "wilson95": [
+          0.992553,
+          1.0
+        ],
+        "failures": {},
+        "median_success_recovery_s": 1.14,
+        "max_tilt_deg": 8.723
+      },
+      "guard": {
+        "both": 512,
+        "passed": 1024,
+        "wilson95": [
+          0.992553,
+          1.0
+        ],
+        "failures": {},
+        "median_success_recovery_s": 1.1,
+        "max_tilt_deg": 8.868
+      },
+      "adaptive": {
+        "both": 512,
+        "passed": 1024,
+        "wilson95": [
+          0.992553,
+          1.0
+        ],
+        "failures": {},
+        "median_success_recovery_s": 1.13,
+        "max_tilt_deg": 8.863
+      },
+      "vs_braking": {
+        "gained": 0,
+        "lost": 0
+      },
+      "vs_guard": {
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    {
+      "set": "replay/edge",
+      "pairs": 512,
+      "braking": {
+        "both": 25,
+        "passed": 537,
+        "wilson95": [
+          0.033289,
+          0.071087
+        ],
+        "failures": {
+          "end_stop": 487
+        },
+        "median_success_recovery_s": 1.53,
+        "max_tilt_deg": 8.731
+      },
+      "guard": {
+        "both": 463,
+        "passed": 975,
+        "wilson95": [
+          0.875721,
+          0.926851
+        ],
+        "failures": {
+          "end_stop": 49
+        },
+        "median_success_recovery_s": 1.5,
+        "max_tilt_deg": 8.882
+      },
+      "adaptive": {
+        "both": 486,
+        "passed": 997,
+        "wilson95": [
+          0.926634,
+          0.965113
+        ],
+        "failures": {
+          "end_stop": 25,
+          "early_drift": 2
+        },
+        "median_success_recovery_s": 1.52,
+        "max_tilt_deg": 8.888
+      },
+      "vs_braking": {
+        "gained": 461,
+        "lost": 0
+      },
+      "vs_guard": {
+        "gained": 36,
+        "lost": 13
+      }
+    },
+    {
+      "set": "replay/shift",
+      "pairs": 512,
+      "braking": {
+        "both": 499,
+        "passed": 1011,
+        "wilson95": [
+          0.957047,
+          0.985103
+        ],
+        "failures": {
+          "end_stop": 13
+        },
+        "median_success_recovery_s": 1.45,
+        "max_tilt_deg": 8.732
+      },
+      "guard": {
+        "both": 493,
+        "passed": 996,
+        "wilson95": [
+          0.942771,
+          0.976116
+        ],
+        "failures": {
+          "early_drift": 16,
+          "end_stop": 12
+        },
+        "median_success_recovery_s": 1.44,
+        "max_tilt_deg": 8.859
+      },
+      "adaptive": {
+        "both": 512,
+        "passed": 1024,
+        "wilson95": [
+          0.992553,
+          1.0
+        ],
+        "failures": {},
+        "median_success_recovery_s": 1.44,
+        "max_tilt_deg": 8.859
+      },
+      "vs_braking": {
+        "gained": 13,
+        "lost": 0
+      },
+      "vs_guard": {
+        "gained": 19,
+        "lost": 0
+      }
+    },
+    {
+      "set": "stress",
+      "pairs": 4096,
+      "braking": {
+        "both": 4039,
+        "passed": 8135,
+        "wilson95": [
+          0.982014,
+          0.989243
+        ],
+        "failures": {
+          "end_stop": 57
+        },
+        "median_success_recovery_s": 1.43,
+        "max_tilt_deg": 8.737
+      },
+      "guard": {
+        "both": 4093,
+        "passed": 8189,
+        "wilson95": [
+          0.997849,
+          0.999751
+        ],
+        "failures": {
+          "end_stop": 3
+        },
+        "median_success_recovery_s": 1.41,
+        "max_tilt_deg": 8.886
+      },
+      "adaptive": {
+        "both": 4095,
+        "passed": 8191,
+        "wilson95": [
+          0.998618,
+          0.999957
+        ],
+        "failures": {
+          "end_stop": 1
+        },
+        "median_success_recovery_s": 1.42,
+        "max_tilt_deg": 8.916
+      },
+      "vs_braking": {
+        "gained": 56,
+        "lost": 0
+      },
+      "vs_guard": {
+        "gained": 2,
+        "lost": 0
+      }
+    },
+    {
+      "set": "standard",
+      "pairs": 512,
+      "braking": {
+        "both": 512,
+        "passed": 1024,
+        "wilson95": [
+          0.992553,
+          1.0
+        ],
+        "failures": {},
+        "median_success_recovery_s": 1.15,
+        "max_tilt_deg": 8.725
+      },
+      "guard": {
+        "both": 512,
+        "passed": 1024,
+        "wilson95": [
+          0.992553,
+          1.0
+        ],
+        "failures": {},
+        "median_success_recovery_s": 1.1,
+        "max_tilt_deg": 8.874
+      },
+      "adaptive": {
+        "both": 512,
+        "passed": 1024,
+        "wilson95": [
+          0.992553,
+          1.0
+        ],
+        "failures": {},
+        "median_success_recovery_s": 1.15,
+        "max_tilt_deg": 8.871
+      },
+      "vs_braking": {
+        "gained": 0,
+        "lost": 0
+      },
+      "vs_guard": {
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    {
+      "set": "shift",
+      "pairs": 1024,
+      "braking": {
+        "both": 992,
+        "passed": 2016,
+        "wilson95": [
+          0.956218,
+          0.977778
+        ],
+        "failures": {
+          "end_stop": 29,
+          "unstable": 3
+        },
+        "median_success_recovery_s": 1.44,
+        "max_tilt_deg": 8.731
+      },
+      "guard": {
+        "both": 984,
+        "passed": 1987,
+        "wilson95": [
+          0.947246,
+          0.971184
+        ],
+        "failures": {
+          "early_drift": 40,
+          "end_stop": 21
+        },
+        "median_success_recovery_s": 1.43,
+        "max_tilt_deg": 8.879
+      },
+      "adaptive": {
+        "both": 1018,
+        "passed": 2040,
+        "wilson95": [
+          0.987276,
+          0.997312
+        ],
+        "failures": {
+          "end_stop": 5,
+          "early_drift": 3
+        },
+        "median_success_recovery_s": 1.43,
+        "max_tilt_deg": 8.918
+      },
+      "vs_braking": {
+        "gained": 28,
+        "lost": 2
+      },
+      "vs_guard": {
+        "gained": 37,
+        "lost": 3
+      }
+    },
+    {
+      "set": "edge",
+      "pairs": 1024,
+      "braking": {
+        "both": 36,
+        "passed": 1060,
+        "wilson95": [
+          0.025501,
+          0.048286
+        ],
+        "failures": {
+          "end_stop": 988
+        },
+        "median_success_recovery_s": 1.53,
+        "max_tilt_deg": 8.736
+      },
+      "guard": {
+        "both": 939,
+        "passed": 1962,
+        "wilson95": [
+          0.898495,
+          0.932372
+        ],
+        "failures": {
+          "end_stop": 84,
+          "early_drift": 2
+        },
+        "median_success_recovery_s": 1.5,
+        "max_tilt_deg": 8.89
+      },
+      "adaptive": {
+        "both": 968,
+        "passed": 1989,
+        "wilson95": [
+          0.929649,
+          0.957648
+        ],
+        "failures": {
+          "end_stop": 53,
+          "early_drift": 6
+        },
+        "median_success_recovery_s": 1.52,
+        "max_tilt_deg": 8.888
+      },
+      "vs_braking": {
+        "gained": 932,
+        "lost": 0
+      },
+      "vs_guard": {
+        "gained": 56,
+        "lost": 27
+      }
+    },
+    {
+      "set": "shift_edge",
+      "pairs": 512,
+      "braking": {
+        "both": 3,
+        "passed": 509,
+        "wilson95": [
+          0.001995,
+          0.017084
+        ],
+        "failures": {
+          "end_stop": 509,
+          "unstable": 5,
+          "early_drift": 1
+        },
+        "median_success_recovery_s": 1.55,
+        "max_tilt_deg": 8.727
+      },
+      "guard": {
+        "both": 183,
+        "passed": 673,
+        "wilson95": [
+          0.317114,
+          0.399854
+        ],
+        "failures": {
+          "end_stop": 328,
+          "early_drift": 23
+        },
+        "median_success_recovery_s": 1.51,
+        "max_tilt_deg": 8.877
+      },
+      "adaptive": {
+        "both": 262,
+        "passed": 771,
+        "wilson95": [
+          0.468495,
+          0.554768
+        ],
+        "failures": {
+          "end_stop": 248,
+          "unstable": 1,
+          "early_drift": 3,
+          "excursion": 1
+        },
+        "median_success_recovery_s": 1.52,
+        "max_tilt_deg": 8.912
+      },
+      "vs_braking": {
+        "gained": 259,
+        "lost": 0
+      },
+      "vs_guard": {
+        "gained": 123,
+        "lost": 44
+      }
+    }
+  ]
+}
